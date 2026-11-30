@@ -1,0 +1,14 @@
+/* source: Custom code Hostinger, snapshot 2026-11-30, element 6 */
+/* ===== ZMAR : traduction + RTL de la section boutique sur /ar ===== */
+html[data-zmar] .category-list,
+html[data-zmar] .product-list__header,
+html[data-zmar] .product-list-sorting,
+html[data-zmar] .product-list__total-count,
+html[data-zmar] .block-product-list__category,
+html[data-zmar] .product-list-item__details,
+html[data-zmar] .product-list-item__button-wrapper{direction:rtl}
+html[data-zmar] .category-list__title,
+html[data-zmar] .zmf-gt,
+html[data-zmar] .block-product-list__category,
+html[data-zmar] .product-list-item__title,
+html[data-zmar] .product-list-item__price-wrapper{text-align:right}

@@ -1,0 +1,134 @@
+// source: Custom code Hostinger, snapshot 2026-11-30, element 24
+(function(){
+  if(window.__zmb) return; window.__zmb=1;
+  var AR=location.pathname.indexOf('/ar')===0;
+  var U='https://images.unsplash.com/photo-';
+  var KF={r:'Notre rayon :',m:'Outillage pour :',a:'ZED Mi Toolz'}, KA={r:'قسم :',m:'أدوات :',a:'ZED Mi Toolz'};
+  /* id: [type, photo, position, nomFR, descFR, nomAR, descAR] */
+  var C={
+    '':['a','1731694411560-050e5b91e943','center','Tous nos outils','Plus de 10 000 références d’outillage professionnel et de bricolage, livrées dans les 69 wilayas avec paiement à la livraison.','كل أدواتنا','أكثر من 10 000 منتج من العدّة الاحترافية وأدوات البريكولاج، مع التوصيل إلى 69 ولاية والدفع عند الاستلام.'],
+    'pcol_01M5ATEZJT7X1MT8NE0DAFEWRJ':['r','1670645948769-aee9ff92d59f','center','Outillage à main','Tournevis, pinces, clés, scies et cutters : l’outillage à main de qualité pour l’atelier, le chantier et la maison.','أدوات يدوية','مفكّات، كمّاشات، مفاتيح، مناشير وقاطعات: أدوات يدوية بجودة عالية للورشة والبناء والمنزل.'],
+    'pcol_01M5ATEF311YVS30BV6Q6Y121E':['r','1581166397057-235af2b3c6dd','center','Tournevis','Plats, cruciformes, Torx, isolés 1000V ou de précision : trouvez le tournevis adapté à chaque vis et à chaque métier.','مفكّات','مسطّحة، صليبية، توركس، معزولة 1000 فولت أو دقيقة: اختر المفكّ المناسب لكل برغي ولكل مهنة.'],
+    'pcol_01M7WNZ62PZR1W11G1MM0YYA97':['r','1645449781249-27c94448f6f7','center','Pinces','Pinces universelles, coupantes, à bec long, à dénuder ou multiprises : une prise sûre et une coupe nette.','كمّاشات','كمّاشات متعددة الاستعمال، قاطعة، بمنقار طويل، لتقشير الأسلاك أو قابلة للضبط: قبضة متينة وقصّ نظيف.'],
+    'pcol_01M843AMQF4YC8CZ27ZMV0ZYJS':['r','1630943092426-bd59e28aa361','center','Scies à main','Scies égoïnes, à métaux et à onglet pour des coupes droites et précises dans le bois, le métal et le PVC.','مناشير يدوية','مناشير للخشب والمعادن والزوايا لقصّ مستقيم ودقيق في الخشب والحديد والبلاستيك.'],
+    'pcol_01M842QE7MEFYWJYC1CJ5XB1KQ':['r','1760376789494-1fb4641cd596','center','Ciseaux et cutters','Cutters, lames de rechange et ciseaux robustes pour couper carton, câble, moquette et plastique.','مقصّات وقاطعات','قاطعات (كاتر)، شفرات احتياطية ومقصّات متينة لقصّ الكرتون والكوابل والموكيت والبلاستيك.'],
+    'pcol_01M86P1ASNR7KR7PA8Z5EC8ER4':['r','1672659605632-895c18f09563','center','Clés et douilles','Clés plates, mixtes, à cliquet et coffrets de douilles pour serrer et desserrer en toute confiance.','مفاتيح ورؤوس ربط','مفاتيح مسطّحة ومركّبة، مفاتيح بالسقاطة وعلب رؤوس ربط للشدّ والفكّ بكل ثقة.'],
+    'pcol_01M5HBJ2GC8FY36J911Q7YWTDH':['m','1621905251918-48416bd8575a','40% 30%','Électricien','Pinces isolées 1000V, dénudeuses, tournevis testeurs : l’équipement de l’électricien pour travailler vite et en sécurité.','الكهربائي','كمّاشات معزولة 1000 فولت، مقشّرات أسلاك ومفكّات اختبار: عدّة الكهربائي للعمل بسرعة وأمان.'],
+    'pcol_01M5HBMQJMKF2BP2RYT63KV9QT':['m','1581090466619-e945d2e2980e','center','Électronicien','Mini-pinces, tournevis de précision et outils fins pour la réparation de cartes, téléphones et petits appareils.','فنّي الإلكترونيك','كمّاشات صغيرة، مفكّات دقيقة وأدوات رفيعة لتصليح البطاقات الإلكترونية والهواتف والأجهزة الصغيرة.'],
+    'pcol_01M5HACKXDT9GPX2EMXS2F26SK':['m','1771340012319-0b4fca008b54','60% 50%','Mécanicien','Pinces à circlips, multiprises, clés et douilles : tout pour l’entretien et la réparation automobile.','الميكانيكي','كمّاشات الحلقات، كمّاشات قابلة للضبط، مفاتيح ورؤوس ربط: كل ما يلزم لصيانة وتصليح السيارات.'],
+    'pcol_01M5HBHC6M6K2SG17FWN6SYR3X':['m','1687422810663-c316494f725a','55% 40%','Menuisier','Tenailles, scies à main, tournevis et outils de précision pour la découpe, l’assemblage et la finition du bois.','النجّار','كلّابات، مناشير يدوية، مفكّات وأدوات دقيقة لقصّ وتركيب وتشطيب الخشب.'],
+    'pcol_01M5HAD7BXTCYFCMEVQZ0E0AFN':['m','1615774925655-a0e97fc85c14','center','Bobinier / Maintenance','Outils isolés et pinces de précision pour le rebobinage des moteurs et la maintenance industrielle.','البوبيناج والصيانة','أدوات معزولة وكمّاشات دقيقة لإعادة لفّ المحرّكات والصيانة الصناعية.'],
+    'pcol_01M5HBNDK869W67FW18KZT9Y0Z':['m','1728379891769-5429538b17fc','center','Artisan créateur','Tournevis de précision et petits outils pour les créations en bois, cuir et bijouterie.','الحرفي المبدع','مفكّات دقيقة وأدوات صغيرة لأعمال الخشب والجلد والمجوهرات.'],
+    'pcol_01M5HBNY7J12KPN0ZT2537WXZZ':['m','1646082276009-bb35409086ed','center','Plâtrier','Cutters, scies et outils de coupe pour plaques de plâtre, faux plafonds et finitions.','عامل الجبس','قاطعات، مناشير وأدوات قصّ لألواح الجبس والأسقف المستعارة والتشطيب.'],
+    'pcol_01M5HBGP8N19BYE6WND2JTSWGA':['m','1676210134188-4c05dd172f89','center','Plombier / Chauffagiste','Pinces multiprises, clés et outils de serrage pour les installations sanitaires et le chauffage.','السبّاك والتدفئة','كمّاشات قابلة للضبط، مفاتيح وأدوات شدّ لتركيبات السباكة والتدفئة.'],
+    'pcol_01M5HACXSM9FQXFMNQYD7WG3YP':['m','1738162837672-de9d735a9b90','center','Tôlier','Pinces, cisailles et outils de frappe pour le travail de la tôle et la carrosserie.','السمكري','كمّاشات، مقصّات صفائح وأدوات طرق لأعمال الصفائح وهيكل السيارات.'],
+    'pcol_01M8CP49T5E1EW2WEF3XSJ4MQP':['r','1771340012319-0b4fca008b54','center','Mécanique & Auto','Clés à filtre, outils de vidange et outillage d’atelier pour l’entretien et la réparation des véhicules.','الميكانيك والسيارات','مفاتيح الفلتر وأدوات تغيير الزيت وعدّة الورشة لصيانة السيارات وإصلاحها.'],
+    'pcol_01M8CP4F2YHBWEWB3J3SHHW6DF':['r','1771340012319-0b4fca008b54','center','Outils de vidange','Des outils pour vidanger l’huile moteur proprement et rapidement.','أدوات تغيير الزيت','أدوات لتغيير زيت المحرك بسرعة ونظافة.'],
+    'pcol_01M8CP45P298ZPCZM8S0GY73P0':['r','1771340012319-0b4fca008b54','center','Clés à filtre et à bougies','Des clés pour déposer et serrer filtres à huile et bougies sans abîmer les pièces.','مفاتيح الفلتر والشمعات','مفاتيح لفكّ فلاتر الزيت والشمعات وشدّها دون إتلاف القطع.'],
+    'pcol_01M8CP4CK33C6FNTQCX31ARN4M':['r','1770763233593-74dfd0da7bf0','center','Outillage électroportatif','Visseuses et outils électriques pour travailler plus vite à l’atelier comme sur chantier.','أدوات كهربائية محمولة','مفكّات كهربائية وأدوات كهربائية للعمل بسرعة في الورشة وفي الورش.'],
+    'pcol_01M8CP4S7PHSKT2BGGWJ1451ST':['r','1770763233593-74dfd0da7bf0','center','Visseuses et tournevis électriques','Visseuses et tournevis électriques pour visser et dévisser sans effort.','مفكّات براغي كهربائية','مفكّات براغي كهربائية للربط والفك دون جهد.'],
+    'pcol_01M8CP47B1CMG7GNY4ZE1J9MEX':['r','1522322512347-a0e57fd1744c','center','Consommables, Accessoires & Pièces','Embouts, douilles à choc, consommables de soudure et accessoires pour vos outils.','مستلزمات وملحقات وقطع الغيار','لقم ورؤوس صدم ومستلزمات اللحام وملحقات لأدواتك.'],
+    'pcol_01M8CP47RBMPZCAVH7R4NNZ735':['r','1522322512347-a0e57fd1744c','center','Embouts et douilles à choc','Embouts de vissage et douilles à choc pour visseuses et boulonneuses.','لقم ورؤوس صدم','لقم ربط ورؤوس صدم للمفكّات وآلات ربط البراغي.'],
+    'pcol_01M8CP46W86HWK16F9MDVVBAK7':['r','1522322512347-a0e57fd1744c','center','Consommables de soudure','Les consommables pour vos travaux de soudure, à l’atelier et sur chantier.','مستلزمات اللحام','مستلزمات أشغال اللحام في الورشة وفي الورش.'],
+    'pcol_01M8CP4PZ0MQGMFZ9KM3N7ARCS':['r','1672659605632-895c18f09563','center','Clés à cliquet','Clés à cliquet pour serrer et desserrer rapidement, même dans les endroits étroits.','مفاتيح السقاطة','مفاتيح سقاطة للشدّ والفكّ بسرعة حتى في الأماكن الضيّقة.'],
+    'pcol_01M8P4ND0MBK388GYX8JJ5X5FK':['r','1771340012319-0b4fca008b54','center','Câbles de démarrage','Boosters de démarrage et câbles pour relancer une batterie à plat, au garage comme sur la route.','كوابل التشغيل','معزّزات تشغيل وكوابل لإعادة تشغيل البطارية الفارغة، في الورشة أو على الطريق.'],
+    'pcol_01M8P4NDKH20W3VECTWV55YHYQ':['r','1522322512347-a0e57fd1744c','center','Disques, meules et abrasifs','Brosses métalliques, blocs de ponçage et abrasifs pour décaper, poncer et nettoyer les surfaces.','أقراص وأحجار وكاشطات','فرش معدنية وكتل صنفرة وكاشطات لإزالة الصدأ والطلاء وصنفرة الأسطح وتنظيفها.'],
+    'pcol_01M8PA2S1TG07H03C326GGM0F0':['r','1621905251918-48416bd8575a','center','Électricité','Adaptateurs, prises et accessoires électriques pour la maison et l’atelier.','الكهرباء','محوّلات ومآخذ وملحقات كهربائية للمنزل والورشة.'],
+    'pcol_01M8PA2RQM9GFJR3F3P8XHK757':['r','1764422743505-97c9ea0e43f2','center','Machines & Équipement lourd','Aspirateurs et machines d’atelier pour les gros travaux et le nettoyage du chantier.','الآلات والمعدات الثقيلة','مكانس كهربائية وآلات ورشة للأشغال الكبيرة وتنظيف الورش.'],
+    'pcol_01M8P4NE666ZWNAZ5EY0R9TD3X':['r','1774365294150-5d6051b6c53a','center','Maison, Jardin & Saisons','Outils de jardin, rangement et petits équipements pour la maison et l’extérieur.','المنزل والحديقة والمواسم','أدوات الحديقة والترتيب وتجهيزات صغيرة للمنزل والفضاء الخارجي.'],
+    'pcol_01M8P6BF2SXY9VYHJQJY0V7DDG':['r','1522322512347-a0e57fd1744c','center','Mandrins et adaptateurs','Adaptateurs hexagonaux, raccords rapides et accessoires pour équiper perceuses et visseuses.','ظروف ومحوّلات','محوّلات سداسية ووصلات سريعة وملحقات لتجهيز المثاقب والمفكات الكهربائية.'],
+    'pcol_01M8P4NETKYZ0TB8SYVE5NSBNE':['r','1670645948769-aee9ff92d59f','center','Mesure et traçage','Balances et instruments de mesure pour peser, mesurer et tracer avec précision.','قياس وتخطيط','موازين وأدوات قياس للوزن والقياس والتخطيط بدقة.'],
+    'pcol_01M8P6BF8YFEWZQW2MJKEPK2RK':['r','1774365294150-5d6051b6c53a','center','Outillage de jardin','Sécateurs et scies d’élagage pour tailler les arbres et entretenir le jardin.','أدوات البستنة','مقصّات ومناشير تقليم لتشذيب الأشجار والعناية بالحديقة.'],
+    'pcol_01M8P4NH8MPF8HHRGS576JC9F5':['r','1676210134188-4c05dd172f89','center','Plomberie & Sanitaire','Clés et pinces serre-tube, coupe-tubes et joints pour installer et réparer la plomberie.','السباكة والصحي','مفاتيح وكماشات الأنابيب وقواطع الأنابيب والجوانات لتركيب السباكة وإصلاحها.'],
+    'pcol_01M8P4NHX6V6MECN8E5ZPVRTF0':['r','1779791250933-a7f2d709ffc1','center','Protection & Sécurité (EPI)','Équipements de protection individuelle pour travailler en sécurité : pieds, oreilles et voies respiratoires.','الحماية والسلامة (معدات الوقاية)','معدات الحماية الفردية للعمل بأمان: حماية القدمين والأذنين والتنفس.'],
+    'pcol_01M8P4NJCQESDSKX6WRVSFZ0KM':['r','1564226591723-659ff3852b2a','center','Quincaillerie & Fixation','Cadenas, verrous et quincaillerie pour sécuriser portes, portails et rangements.','الخردوات والتثبيت','أقفال ومزاليج وخردوات لتأمين الأبواب والبوابات وأماكن التخزين.'],
+    'pcol_01M8P4NJXS74F9JCXQ75ZHR3X3':['r','1564226591723-659ff3852b2a','center','Serrures et verrous','Cadenas et verrous robustes pour sécuriser portes, portails et armoires.','أقفال ومزاليج','أقفال ومزاليج متينة لتأمين الأبواب والبوابات والخزائن.'],
+  };
+  window.__zmbC=C; /* lu par zmy (fil d'Ariane) */
+  /* rayons a venir: une photo par section du menu (index zmr), le nom vient de l'URL */
+  var S=['1661447133325-a4a73386b9e4','1670645948769-aee9ff92d59f','1770763233593-74dfd0da7bf0','1764422743505-97c9ea0e43f2','1522322512347-a0e57fd1744c','1779791250933-a7f2d709ffc1','1621905251918-48416bd8575a','1676210134188-4c05dd172f89','1564226591723-659ff3852b2a','1771340012319-0b4fca008b54','1562259949-e8e7689d7828','1774365294150-5d6051b6c53a'];
+  var WA='213556676694';
+  var SOON=AR
+    ? {k:'قسم قريباً :', d:'نحن نجهّز هذا القسم حالياً. إذا كنت تبحث عن منتج معيّن اطلبه منا على واتساب ونوفّره لك.', b:'💬 اطلب منتجاً عبر واتساب', t:'وفي انتظار ذلك، إليك أدواتنا المتوفرة :', w:'السلام عليكم ZED Mi Toolz، أبحث عن : '}
+    : {k:'Rayon bientôt disponible :', d:'Nous préparons ce rayon. Vous cherchez un produit précis ? Demandez-le-nous sur WhatsApp, nous vous le trouvons.', b:'💬 Demander un produit sur WhatsApp', t:'En attendant, voici nos outils disponibles :', w:'Bonjour ZED Mi Toolz, je recherche : '};
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function photo(id,w){ return U+id+String.fromCharCode(63)+'auto=format&fit=crop&q=70&w='+w; }
+  function cat(){ try{ return new URLSearchParams(location.search).get('category')||''; }catch(e){ return ''; } }
+  function soonParams(){
+    try{ var p=new URLSearchParams(location.search); var n=p.get('zmr'); if(n===null) return null;
+      var i=parseInt(n,10); if(isNaN(i)||i<0||i>=S.length) i=0;
+      var t=(p.get('t')||'').trim(); if(!t) return null;
+      return {i:i, t:t}; }catch(e){ return null; }
+  }
+  var ban=null, desc=null, shown=null;
+  function render(id,c){
+    var K=AR?KA:KF, name=AR?c[5]:c[3], d=AR?c[6]:c[4];
+    if(!ban){ ban=document.createElement('div'); ban.id='zmb'; if(AR) ban.className='rtl'; desc=document.createElement('p'); desc.id='zmb-d'; if(AR) desc.className='rtl'; }
+    ban.setAttribute('aria-label', name);
+    ban.innerHTML='<img alt="" src="'+photo(c[1],1400)+'" srcset="'+photo(c[1],800)+' 800w, '+photo(c[1],1400)+' 1400w" sizes="(max-width:920px) 100vw, 80vw" style="object-position:'+c[2]+'">'
+      +'<div class="zb-edge"></div><div class="zb-pan"></div>'
+      +'<div class="zb-tx"><div class="zb-k">'+esc(K[c[0]])+'</div><div class="zb-n">'+esc(name)+'</div></div>'
+      +'<div class="zb-w">ZED Mi</div>';
+    desc.textContent=d;
+    desc.className=(AR?'rtl':'');
+    shown=id;
+  }
+  function renderSoon(s){
+    var ph=S[s.i];
+    if(!ban){ ban=document.createElement('div'); ban.id='zmb'; if(AR) ban.className='rtl'; desc=document.createElement('p'); desc.id='zmb-d'; if(AR) desc.className='rtl'; }
+    ban.setAttribute('aria-label', s.t);
+    ban.innerHTML='<img alt="" src="'+photo(ph,1400)+'" srcset="'+photo(ph,800)+' 800w, '+photo(ph,1400)+' 1400w" sizes="(max-width:920px) 100vw, 80vw" style="object-position:center">'
+      +'<div class="zb-edge"></div><div class="zb-pan"></div>'
+      +'<div class="zb-tx"><div class="zb-n">'+esc(s.t)+'</div></div>'
+      +'<div class="zb-w">ZED Mi</div>';
+    desc.className='zmb-soon'+(AR?' rtl':'');
+    desc.innerHTML='<span class="zs-d">'+esc(SOON.d)+'</span>'
+      +'<a class="zs-b" target="_blank" rel="noopener" href="https://wa.me/'+WA+String.fromCharCode(63)+'text='+encodeURIComponent(SOON.w+s.t)+'">'+esc(SOON.b)+'</a>'
+      ;
+    shown='soon:'+s.i+':'+s.t;
+  }
+  var zmCaches=[];
+  function zmShow(){ for(var i=0;i<zmCaches.length;i++){ try{ zmCaches[i].style.removeProperty('display'); }catch(e){} } zmCaches=[]; }
+  function zmHide(box,h){
+    zmShow();
+    var k=box.children, i, el;
+    for(i=0;i<k.length;i++){ el=k[i]; if(el===ban||el===desc||el===h) continue; el.style.setProperty('display','none','important'); zmCaches.push(el); }
+    var w=box.parentElement, cl=w&&w.querySelector('.category-list');
+    if(cl){ cl.style.setProperty('display','none','important'); zmCaches.push(cl); }
+  }
+  function tick(){
+    var box=document.querySelector('.block-product-list__content-container');
+    var h=box && box.querySelector('.block-product-list__category');
+    if(!box || !h){ return; }
+    var sp=soonParams();
+    if(sp){
+      var key='soon:'+sp.i+':'+sp.t;
+      if(shown!==key) renderSoon(sp);
+      if(h.textContent!==sp.t) h.textContent=sp.t;
+      place(box,h);
+      zmHide(box,h);
+      return;
+    }
+    zmShow();
+    var id=cat(), c=C[id];
+    /* titre: enlever le prefixe "Metier :", "Empreinte :" ... */
+    var t=h.textContent;
+    if(t.indexOf(':')>-1){ var clean = c ? (AR?c[5]:c[3]) : t.split(':').slice(1).join(':').trim(); if(clean && t!==clean) h.textContent=clean; }
+    if(!c){ if(ban && ban.parentNode) ban.parentNode.removeChild(ban); if(desc && desc.parentNode) desc.parentNode.removeChild(desc); shown=null; return; }
+    if(shown!==id) render(id,c);
+    place(box,h);
+  }
+  function place(box,h){
+    if(window.innerWidth<=920 && box.parentElement){
+      /* telephone: le titre est cache et la recherche/tri passent avant -> banniere tout en haut */
+      var w=box.parentElement;
+      if(ban.parentNode!==w || w.firstElementChild!==ban) w.insertBefore(ban, w.firstElementChild);
+      if(ban.nextElementSibling!==desc) w.insertBefore(desc, ban.nextSibling);
+      return;
+    }
+    if(ban.parentNode!==box || ban.nextElementSibling!==h) box.insertBefore(ban,h);
+    if(desc.parentNode!==box || h.nextElementSibling!==desc) box.insertBefore(desc,h.nextSibling);
+  }
+  function go(){ zmEvery(tick,600); }
+  if(document.readyState==='complete') setTimeout(go,1000); else window.addEventListener('load',function(){ setTimeout(go,1000); });
+})();

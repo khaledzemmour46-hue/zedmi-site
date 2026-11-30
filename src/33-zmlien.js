@@ -1,0 +1,54 @@
+// source: Custom code Hostinger, snapshot 2026-11-30, element 33
+(function(){
+ if(window.__zmlien)return; window.__zmlien=1;
+ var API='https://api-ecommerce.hostinger.com/store/scha_01M3931K9MMVP784KCNSDE98X3', CACHE='zmc-data-v1';
+ var AR2FR={"آلات الكاروتاج": "Carotteuses", "آلات جزّ العشب": "Tondeuses à gazon", "آلات حفر الأخاديد": "Rainureuses", "آلات ربط البراغي": "Boulonneuses et clés à choc", "آلات قصّ الأعشاب": "Débroussailleuses", "آلة برشمة": "Riveteuses", "آليات صندوق الطرد": "Mécanismes de chasse d’eau", "أجراس": "Sonnettes et carillons", "أحزمة وسحب": "Sangles et remorquage", "أداة متعددة الوظائف": "Outils multi-fonctions", "أدوات إزالة البعج": "Outils de débosselage", "أدوات البستنة": "Outillage de jardin", "أدوات الفرامل": "Outils de freinage", "أدوات تغيير الزيت": "Outils de vidange", "أزرار وسكك أدراج": "Boutons et glissières de tiroir", "أسلاك كهربائية": "Fils électriques", "أشرطة وشريط لصق": "Bâches et rubans de masquage", "أغطية المراحيض": "Abattants WC", "أغلفة وأنابيب": "Gaines et tubes", "أقراص وأحجار وكاشطات": "Disques, meules et abrasifs", "أقفال ومزاليج": "Serrures et verrous", "أقماع وأوعية": "Entonnoirs et brocs", "أكواب قطع وتريبان": "Scies cloches et trépans", "أنابيب ألمنيوم": "Tubes aluminium", "أنابيب ووصلات PVC": "Tubes et raccords PVC", "أنابيب ووصلات متعددة الطبقات": "Tubes et raccords multicouche", "أنابيب ووصلات مجلفنة": "Tubes et raccords galvanisés", "الأمان المنزلي وسلامة الطفل": "Sécurité domestique et enfant", "التخييم": "Camping", "الحماية من السقوط": "Protection anti-chute", "الدخول المدرسي": "Rentrée scolaire", "الدقّة والحرف": "Précision et artisanat", "الربيع": "Printemps", "الري": "Arrosage", "السلامة المرورية": "Sécurité routière", "الشتاء والخريف": "Hiver et automne", "الصيف": "Été", "المولد النبوي": "El Mawlid", "براغي ثقيلة": "Tire-fonds", "براغي خشب وأغلو": "Vis à bois et agglo", "براغي ذاتية الثقب وصفائح": "Vis auto-perceuses et tôle", "براغي معدنية": "Vis à métaux", "براغي وصواميم وحلقات": "Boulons, écrous et rondelles", "بستاني": "Jardinier", "بطاريات وشواحن": "Batteries et chargeurs", "بناء وتبليط": "Maçonnerie et carrelage", "بنّاء": "Maçon", "تاجر": "Commerçant", "تنظيم وترتيب المنزل": "Rangement et organisation", "تيفلون": "Téflon", "جوانات": "Joints", "حقائب متعددة الأدوات": "Coffrets multi-outils", "حلقات رفع": "Anneaux de levage", "حماية التنفس": "Protection respiratoire", "حماية الجسم": "Protection du corps", "حماية الرأس": "Protection de la tête", "حماية الركبتين": "Protection des genoux", "حماية السمع": "Protection auditive", "حماية العينين": "Protection des yeux", "حماية القدمين": "Protection des pieds", "حماية اليدين": "Protection des mains", "حنفيات": "Robinets", "خراطيم التغذية": "Flexibles d’alimentation", "خراطيم الهواء": "Tuyaux d’air", "خرّاط / فرّاز": "Tourneur / Fraiseur", "خلاطات المياه": "Mitigeurs et mélangeurs", "خلّاط وعجّان": "Mélangeurs et malaxeurs", "خيوط الكتان": "Filasse", "دبابيس وزنبركات": "Goupilles et ressorts", "دبابيس ومسامير وبراشيم": "Agrafes, clous et rivets", "دهان خارجي": "Peinture extérieure", "دهان داخلي": "Peinture intérieure", "دهّان": "Peintre", "رؤوس حفر ومثاقب وأزاميل": "Forets, mèches et burins", "رؤوس دهان وفرشاة": "Rouleaux et pinceaux", "رؤوس فرز": "Fraises", "رؤوس وصواميم صدمية": "Embouts et douilles à choc", "رافعات وحوامل": "Crics et chandelles", "ربّاطات الستائر": "Embrasses", "زجّاج": "Vitrier", "زوايا وحوامل جدارية": "Équerres et consoles murales", "سلالم وسقالات": "Échelles et échafaudages", "سيفونات وسدادات": "Siphons et bondes", "شفرات مناشير": "Lames de scie", "صنفرة هوائية": "Ponceuses pneumatiques", "صنفرة وملمّعة": "Ponceuses et polisseuses", "ضواغط": "Compresseurs d’air", "ضواغط صغيرة 12 فولت": "Mini-compresseurs 12V", "ظروف ومحوّلات": "Mandrins et adaptateurs", "عجلات أثاث": "Roulettes de meubles", "علب التثبيت": "Boîtes d’encastrement", "علب التوصيل": "Boîtes de dérivation", "علّاقات احترافية": "Cintres professionnels", "عيد الأضحى": "Aïd Al-Adha", "عيد الفطر": "Aïd Al-Fitr", "غراء PVC": "Colle PVC", "غراء ومواد لاصقة": "Colles et adhésifs", "فرّاسة وآلات تشطيب": "Défonceuses et affleureuses", "فواصل وبراشيم": "Entretoises et rivets", "فوهات وقضبان": "Buses et tiges", "فيوزات": "Fusibles", "قاطع براغي": "Coupe-boulon", "قاطعات معادن": "Tronçonneuses à métaux", "قضبان الستائر": "Tringles à rideaux", "قضبان مسننة ووصلات": "Tiges filetées et manchons", "قطع الأسنان والتسنين": "Filetage et taraudage", "قوابس وموزّعات": "Fiches et multiprises", "قواطع تفاضلية": "Interrupteurs différentiels", "قواطع كهربائية": "Disjoncteurs", "قياس وتخطيط": "Mesure et traçage", "كاسرات هيكل": "Ventouses de carrosserie", "كرابين وحلقات": "Mousquetons et manilles", "كشّافات": "Projecteurs", "كوابل التشغيل": "Câbles de démarrage", "كوابل فولاذية": "Câbles en acier", "كوابل كهربائية": "Câbles électriques", "لحّام / حدّاد": "Soudeur / Ferronnier", "لوحات كهربائية": "Tableaux électriques", "مآخذ التيار": "Prises de courant", "ماكينات لحام الأنابيب (PPR)": "Soudeuses de tubes (PPR)", "مبارد ومساحج": "Limes, râpes et rabots", "مثاقيب": "Perceuses", "مثاقيب هوائية": "Perceuses pneumatiques", "مثقّبات وهدّامات": "Perforateurs et marteaux piqueurs", "مجاري وقوالب": "Goulottes et moulures", "مجالخ": "Meuleuses", "مجالخ طاولة الورشة": "Tourets à meuler d’établi", "مجالخ هوائية": "Meuleuses pneumatiques", "مجلخة طاولة": "Tourets à meuler", "محابس وصمامات": "Vannes et robinets d’arrêt", "محطات لحام": "Postes à souder", "مخفّفات ومذيبات": "Diluants et solvants", "مسامير تثبيت وأوتاد": "Chevilles et goujons d’ancrage", "مستلزمات الدهان": "Accessoires de peinture", "مستهلكات اللحام": "Consommables de soudure", "مسحج كهربائي": "Rabots électriques", "مسدس حراري": "Décapeurs thermiques", "مسدس دهان": "Pistolets de peinture", "مسدسات المسامير والدبابيس": "Cloueurs et agrafeuses manuels", "مسدسات المعجون والغراء": "Pistolets à mastic et à colle", "مشابك كوابل وشدّادات": "Serre-câbles et tendeurs", "مصابيح وأنابيب LED": "Ampoules et tubes LED", "مصلح إطارات": "Vulcanisateur", "مصمّم غرافيك": "Infographiste / Designer", "مضخات بمحرك": "Motopompes", "مضخات مياه ورافعات ضغط": "Pompes à eau et surpresseurs", "مطارق ومدقات": "Marteaux et maillets", "معجون الوصلات": "Pâte à joint", "مفاتيح الفلتر والشمعات": "Clés à filtre et à bougies", "مفاتيح صليبية وفكّ الإطارات": "Clés en croix et démonte-pneus", "مفاتيح كهربائية": "Interrupteurs", "مفاتيح ورؤوس ربط": "Clés et douilles", "مفتاح صدمي هوائي": "Clés à choc pneumatiques", "مفصّلات": "Charnières et paumelles", "مقابض وواجهات أبواب": "Poignées et entrées de porte", "مقصّات وقاطعات": "Ciseaux et cutters", "مكانس كهربائية": "Aspirateurs", "مكاوي لحام": "Fers à souder", "ملازم ومشابك": "Étaux et serre-joints", "ملاطة ومعجون هيكل": "Spatules et mastics carrosserie", "ملحقات التوصيل": "Accessoires de câblage", "ملحقات الحمّام": "Accessoires de salle de bain", "ملحقات الدوش": "Accessoires de douche", "مناشير شريطية": "Scies à ruban", "مناشير يدوية": "Scies à main", "منشار زاوية": "Scies à onglet", "منشار طاولة": "Scies sur table", "منشار كهربائي": "Scies électriques", "منظّفات ضغط عالي": "Nettoyeurs haute pression", "مولّدات كهربائية": "Groupes électrogènes", "نازعات ومستخرجات": "Arrache et extracteurs", "نحت وحفر وجلد": "Sculpture, gravure et cuir", "ورنيش ومضاد الصدأ": "Vernis et antirouille", "وصلات نحاسية": "Raccords en laiton", "وصلة سريعة": "Raccords rapides"};
+ var EXCL=["4|Boulonneuses", "4|Carotteuses", "4|Cloueurs et agrafeuses", "4|Compresseurs", "4|Débroussailleuses", "4|Décapeurs thermiques", "4|Défonceuses", "4|Groupes électrogènes", "4|Lamelleuses", "4|Meuleuses", "4|Motopompes", "4|Mélangeurs", "4|Nettoyeurs haute pression", "4|Outils multi-fonctions", "4|Perceuses", "4|Perforateurs", "4|Pistolets à peinture", "4|Ponceuses", "4|Postes à souder", "4|Raboteuses murales", "4|Rabots", "4|Rainureuses", "4|Scies circulaires", "4|Scies sabres", "4|Scies sauteuses", "4|Scies à chaîne", "4|Soudeuses PPR", "4|Tondeuses à gazon", "4|Visseuses", "4|آلات الكاروتاج", "4|آلات المسامير والدبابيس", "4|آلات جزّ العشب", "4|آلات حفر الأخاديد", "4|آلات ربط", "4|آلات قصّ الأعشاب", "4|أدوات متعددة الوظائف", "4|خلاطات", "4|صنفرة", "4|ضواغط", "4|فرّاسة", "4|ماكينات لحام PPR", "4|مثاقيب", "4|مثقّبات", "4|مجالخ", "4|محطات لحام", "4|مسدس حراري", "4|مسدسات دهان", "4|مضخات بمحرك", "4|مفكّات براغي", "4|مكاشط جدران", "4|منشار ترددية", "4|منشار جيكسو", "4|منشار دائرية", "4|منشار سلسلة", "4|منظّفات ضغط عالي", "4|مولّدات كهربائية"];
+ var D=null, NOM=null;
+ function norm(s){ return String(s||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase(); }
+ function charger(){
+  try{ var c=JSON.parse(sessionStorage.getItem(CACHE)||'null');
+       if(c&&c.m&&c.title&&Date.now()-c.t<600000){ D=c; return Promise.resolve(); } }catch(e){}
+  var prods=[];
+  function page(off){ return fetch(API+'/products?offset='+off+'&limit=200&exclude_types=subscription')
+    .then(function(r){return r.json();}).then(function(j){ prods=prods.concat(j.products||[]);
+      if((j.products||[]).length===200&&off<5000) return page(off+200); }); }
+  return Promise.all([page(0), fetch(API+'/collections').then(function(r){return r.json();})]).then(function(res){
+   var m={}, t={};
+   (res[1].collections||[]).forEach(function(c){ t[c.id]=c.title; m[c.id]=[]; });
+   prods.forEach(function(p){ (p.product_collections||[]).forEach(function(pc){ (m[pc.collection_id]=m[pc.collection_id]||[]).push(p.id); }); });
+   D={t:Date.now(), m:m, title:t};
+   try{ sessionStorage.setItem(CACHE, JSON.stringify(D)); }catch(e){}
+  });
+ }
+ function cible(href){
+  try{
+   var u=new URL(href, location.href), z=u.searchParams.get('zmr'), t=(u.searchParams.get('t')||'').trim();
+   if(z===null||!t||EXCL.indexOf(z+'|'+t)>=0) return null;
+   var id=NOM[norm(AR2FR[t]||t)]; if(!id) return null;
+   return (/^\/ar(\/|$)/.test(u.pathname)?'/ar/tournevis':'/tournevis')+'?category='+id;
+  }catch(e){ return null; }
+ }
+ var VU=window.WeakSet?new WeakSet():null; /* chaque lien n'est examine qu'une fois (34 ms -> ~1 ms par passage) */
+ function liens(doc){
+  try{ [].forEach.call(doc.querySelectorAll('a[href*="zmr="]'), function(a){
+   if(VU){ if(VU.has(a)) return; VU.add(a); }
+   var c=cible(a.getAttribute('href')); if(c) a.setAttribute('href', c); }); }catch(e){}
+ }
+ function tout(){
+  liens(document);
+  [].forEach.call(document.querySelectorAll('iframe'), function(f){
+   try{ if(f.contentDocument) liens(f.contentDocument);
+        if(!f.__zmlien){ f.__zmlien=1; f.addEventListener('load', function(){ try{ liens(f.contentDocument); }catch(e){} }); } }catch(e){}
+  });
+ }
+ charger().then(function(){
+  NOM={};
+  Object.keys(D.title).forEach(function(id){ if((D.m[id]||[]).length>0) NOM[norm(D.title[id])]=id; });
+  var ici=cible(location.href);
+  if(ici){ location.replace(ici); return; }
+  tout();
+  var w=null; new MutationObserver(function(){ clearTimeout(w); w=setTimeout(tout,300); })
+   .observe(document.documentElement, {childList:true, subtree:true});
+ }).catch(function(){});
+})();

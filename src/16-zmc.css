@@ -1,0 +1,6 @@
+/* source: Custom code Hostinger, snapshot 2026-11-30, element 16 */
+.zmf-wrap [data-zmc="off"]{display:none!important}
+.zmf-wrap>a[data-zmc="up"]{font-size:14px!important;padding-top:6px!important;padding-bottom:6px!important;opacity:.85}
+.zmf-wrap>a[data-zmc="up"]::before{content:"\2039\00a0"}
+html[lang="ar"] .zmf-wrap>a[data-zmc="up"]::before{content:"\203a\00a0"}
+.zmf-wrap>a[data-zmc="kid"]{margin-inline-start:12px!important;width:calc(100% - 12px)!important;font-size:15px!important;border-inline-start:3px solid #FF9900!important}

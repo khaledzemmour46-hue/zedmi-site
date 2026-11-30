@@ -1,0 +1,17 @@
+/* source: Custom code Hostinger, snapshot 2026-11-30, element 4 */
+/* ===== ZMF : mise en forme du filtre lateral "Parcourir par" ===== */
+.zmf-wrap{margin-top:2px}
+.zmf-wrap>a{display:block;text-align:center;padding:8px 10px;border:1px solid #e6e9ed;border-radius:10px;font-size:13px;font-weight:600;color:#55606b!important;text-decoration:none;background:#fff;margin-bottom:8px}
+.zmf-wrap>a:hover{border-color:#FF9900;color:#FF9900!important}
+.zmf-wrap>a[data-zmf=on]{background:#FF9900;border-color:#FF9900;color:#fff!important}
+.zmf-grp{margin:0 0 15px}
+.zmf-grp:first-of-type{margin-top:6px}
+.zmf-gt{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#99a2ab;margin:0 0 7px}
+.zmf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.zmf-chips>a{display:inline-block;padding:5px 11px;border:1px solid #e6e9ed;border-radius:999px;font-size:12.5px;line-height:1.35;color:#3d4650!important;text-decoration:none;background:#fff;white-space:nowrap;transition:.15s}
+.zmf-chips>a:hover{border-color:#FF9900;color:#FF9900!important;background:#fff8ee}
+.zmf-chips>a[data-zmf=on]{background:#FF9900;border-color:#FF9900;color:#fff!important;font-weight:600}
+.zmf-rows>.zmf-chips{flex-direction:column;gap:2px}
+.zmf-rows>.zmf-chips>a{border:0;border-radius:8px;padding:6px 9px;white-space:normal;background:transparent}
+.zmf-rows>.zmf-chips>a:hover{background:#fff4e3}
+.zmf-rows>.zmf-chips>a[data-zmf=on]{background:#FF9900;color:#fff!important}

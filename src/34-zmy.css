@@ -1,0 +1,21 @@
+/* zmy (2026-11-30): H1 accueil, fil d'Ariane, barre d'achat fixe sur telephone */
+.zmy-h1{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.zmy-bc{font:600 13px/1.5 Lato,Arial,sans-serif;color:#777;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.zmy-bc a{color:#555;text-decoration:none}
+.zmy-bc a:hover{color:#E68A00;text-decoration:underline}
+.zmy-bc .zy-sep{color:#bbb}
+.zmy-bc .zy-cur{color:#999;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zmy-bc.rtl{direction:rtl}
+#zmy-buy{position:fixed;left:0;right:0;bottom:0;z-index:2147481000;display:none;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.14);font-family:Lato,Arial,sans-serif;box-sizing:border-box}
+#zmy-buy *{box-sizing:border-box}
+#zmy-buy .zy-p{flex:1 1 auto;min-width:0;font:800 18px/1.1 Lato,Arial,sans-serif;color:#E68A00;white-space:nowrap}
+#zmy-buy .zy-p small{display:block;font:600 11px/1.2 Lato,Arial,sans-serif;color:#777;overflow:hidden;text-overflow:ellipsis}
+#zmy-buy button{border:0;border-radius:8px;height:46px;cursor:pointer;font:800 14px/1 Lato,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#zmy-buy .zy-add{flex:none;width:52px;background:#111;color:#fff;font-size:20px;text-transform:none}
+#zmy-buy .zy-buy{flex:none;padding:0 16px;background:#FF9900;color:#fff}
+#zmy-buy.rtl{direction:rtl}
+body.zmy-sbon #zmy-buy{display:flex}
+body.zmy-sbon{padding-bottom:70px}
+body.zmy-sbon #zma{bottom:84px!important}
+body.zmo-cart #zmy-buy{display:none!important}
+@media (min-width:768px){#zmy-buy{display:none!important}body.zmy-sbon{padding-bottom:0}}
