@@ -88,7 +88,7 @@
   }
 
   /* ---- 5. accueil sur telephone : bandeau orange compact + 4 cartes de confiance en 2x2 ---- */
-  var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line{display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
+  var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line:nth-of-type(n+3){display:none!important}.top-bar>.line:nth-of-type(-n+2){display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
   var ZT='@media (max-width:560px){.zmt{grid-template-columns:1fr 1fr!important;gap:8px!important;padding:6px 8px 4px!important}.zmt-i{min-height:0!important;padding:8px!important;gap:6px!important;align-items:flex-start!important}.zmt-ic{width:26px!important;height:26px!important;font-size:15px!important;flex:none}.zmt-t{font-size:12.5px!important;line-height:1.25!important}.zmt-a{font-size:11px!important;line-height:1.3!important}}';
   function inject(d,id,css){ if(!d || !d.head || d.getElementById(id)) return; var s=d.createElement('style'); s.id=id; s.textContent=css; d.head.appendChild(s); }
 

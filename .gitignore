@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# copie regeneree par verifier_live.py
+custom-code-live.html

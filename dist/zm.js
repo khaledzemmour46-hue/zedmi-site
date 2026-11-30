@@ -43,6 +43,29 @@ try{
 })();
 }catch(e){ if(window.console) console.warn("zm bundle: 00-scheduler.js", e); }
 
+/* ==== 000-early.js ==== */
+try{
+// 000-early (2026-11-30): les blocs attendent l'evenement « load », qui peut arriver 30-60 s apres l'affichage
+// (≈ 260 images postimg/ibb dans les rangees de l'accueil). Pendant l'execution du Custom code, chaque ecouteur
+// « load » ajoute par nos blocs est aussi declenche 3,5 s apres DOMContentLoaded si « load » n'est pas encore arrive
+// (une seule fois par ecouteur). 99-early-end.js remet window.addEventListener d'origine.
+(function(){
+  if(window.__zmEarly) return; window.__zmEarly=1;
+  var loaded=false, wrapped=[], orig=window.addEventListener;
+  orig.call(window,'load',function(){ loaded=true; });
+  window.__zmAEL=orig;
+  window.addEventListener=function(type, fn, opt){
+    if(type==='load' && typeof fn==='function' && window.__zmEarly===1){
+      var done=false, g=function(e){ if(done) return; done=true; return fn.call(window, e); };
+      wrapped.push(g); return orig.call(window, type, g, opt);
+    }
+    return orig.apply(window, arguments);
+  };
+  function fallback(){ setTimeout(function(){ if(loaded) return; window.__zmEarlyFired=wrapped.length; wrapped.forEach(function(g){ try{ g(new Event('load')); }catch(e){} }); }, 3500); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fallback); else fallback();
+})();
+}catch(e){ if(window.console) console.warn("zm bundle: 000-early.js", e); }
+
 /* ==== 03-social.js ==== */
 try{
 // source: Custom code Hostinger, snapshot 2026-11-30, element 3
@@ -2098,7 +2121,7 @@ try{
   }
 
   /* ---- 5. accueil sur telephone : bandeau orange compact + 4 cartes de confiance en 2x2 ---- */
-  var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line{display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
+  var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line:nth-of-type(n+3){display:none!important}.top-bar>.line:nth-of-type(-n+2){display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
   var ZT='@media (max-width:560px){.zmt{grid-template-columns:1fr 1fr!important;gap:8px!important;padding:6px 8px 4px!important}.zmt-i{min-height:0!important;padding:8px!important;gap:6px!important;align-items:flex-start!important}.zmt-ic{width:26px!important;height:26px!important;font-size:15px!important;flex:none}.zmt-t{font-size:12.5px!important;line-height:1.25!important}.zmt-a{font-size:11px!important;line-height:1.3!important}}';
   function inject(d,id,css){ if(!d || !d.head || d.getElementById(id)) return; var s=d.createElement('style'); s.id=id; s.textContent=css; d.head.appendChild(s); }
 
@@ -2158,3 +2181,54 @@ try{
   if(document.readyState==='complete') setTimeout(go,1200); else window.addEventListener('load',function(){ setTimeout(go,1200); });
 })();
 }catch(e){ if(window.console) console.warn("zm bundle: 34-zmy.js", e); }
+
+/* ==== 35-zmimg.js ==== */
+try{
+// 35-zmimg (2026-11-30) : les ≈ 268 images des rangees de l'accueil (postimg / ibb) ne sont plus telechargees d'un coup.
+// Les rangees sont des iframes « srcdoc » creees par Hostinger (Vue) apres l'affichage. On intercepte iframe.srcdoc :
+// dans le HTML d'une rangee (.product-card), chaque <img src="http..."> devient <img data-zsrc="...">. Un
+// IntersectionObserver remet src quand l'iframe arrive a 700 px de l'ecran : toute la rangee se charge d'un coup,
+// donc le defilement automatique des cartes ne montre pas de trous. La hauteur des images est fixe (.product-img
+// 110 px, 150 px sur ordinateur) : rien ne bouge a l'affichage. Le bloc des logos (.logo-track) n'est pas touche
+// (13-marques-logos lit les src pour dedoublonner).
+// Controle : window.__zmimgN = images differees, window.__zmimgLate = rangees rechargees en retard ; iframe reveillee : f.__zmimgOn.
+(function(){
+  if(window.__zmimg) return; window.__zmimg=1;
+  var P=window.HTMLIFrameElement && HTMLIFrameElement.prototype, D=P && Object.getOwnPropertyDescriptor(P,'srcdoc');
+  if(!D || !D.set || !D.configurable || !window.IntersectionObserver) return;
+  var RE=/<img\b([^>]*?)\ssrc=(["'])(https?:\/\/[^"'<>]+)\2/gi;
+  window.__zmimgN=0;
+  function tx(h){
+    if(typeof h!=='string' || h.indexOf('product-card')<0 || h.indexOf('logo-track')>=0) return h;
+    return h.replace(RE, function(m,a,q,u){ window.__zmimgN++; return '<img'+a+' data-zsrc='+q+u+q; });
+  }
+  function fill(f){ try{ var d=f.contentDocument; if(!d) return; var im=d.querySelectorAll('img[data-zsrc]');
+    for(var i=0;i<im.length;i++){ var m=im[i]; if(!m.getAttribute('src')) m.setAttribute('src', m.getAttribute('data-zsrc')); m.removeAttribute('data-zsrc'); } }catch(e){} }
+  function wake(f){ if(f.__zmimgOn) return; f.__zmimgOn=1; fill(f);
+    f.addEventListener('load', function(){ fill(f); setTimeout(function(){ fill(f); }, 1500); });
+    setTimeout(function(){ fill(f); }, 4000); }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); wake(e.target); } }); }, {rootMargin:'700px 0px'});
+  try{
+    Object.defineProperty(P,'srcdoc',{configurable:true, enumerable:D.enumerable, get:D.get, set:function(v){
+      if(this.__zmimgOn) return D.set.call(this, v);
+      var t=tx(v); if(t!==v && !this.__zmimgObs){ this.__zmimgObs=1; try{ io.observe(this); }catch(e){} }
+      return D.set.call(this, t); }});
+  }catch(e){ return; }
+  // Hostinger place le Custom code a la FIN du <body> : si la page (Vue) a deja cree des rangees avant ce script
+  // (frequent quand son JS est en cache), on recharge celles qui sont loin de l'ecran avec le HTML differe ;
+  // le document precedent et ses telechargements d'images en cours sont abandonnes. Rangees proches : on n'y touche pas.
+  window.__zmimgLate=0;
+  var fr=document.getElementsByTagName('iframe'), vh=window.innerHeight||800;
+  for(var i=0;i<fr.length;i++){ var f=fr[i], h; if(f.__zmimgObs || f.__zmimgOn) continue;
+    try{ h=D.get.call(f); }catch(e){ continue; }
+    if(!h || h.indexOf('product-card')<0 || h.indexOf('logo-track')>=0 || h.indexOf('data-zsrc')>=0) continue;
+    var r=f.getBoundingClientRect(); if((r.width || r.height) && r.bottom>-700 && r.top<vh+700) continue;
+    window.__zmimgLate++; f.srcdoc=h; }
+})();
+}catch(e){ if(window.console) console.warn("zm bundle: 35-zmimg.js", e); }
+
+/* ==== 99-early-end.js ==== */
+try{
+// 99-early-end (2026-11-30): fin du Custom code, on rend window.addEventListener d'origine (voir 000-early.js).
+(function(){ window.__zmEarly=2; if(window.__zmAEL) window.addEventListener=window.__zmAEL; })();
+}catch(e){ if(window.console) console.warn("zm bundle: 99-early-end.js", e); }
