@@ -116,6 +116,9 @@
   var PROD=null, plo=false;
   function prods(cb){
     if(PROD) return cb(PROD);
+    /* accueil : 36-zmrow telecharge deja tous les produits (cache localStorage 30 min) : on reutilise ses donnees */
+    if(window.__zmrowData){ PROD=window.__zmrowData.map(function(p){ return [p[0], (p[1]||'').toLowerCase(), (p[7]||'').toUpperCase()]; }); return cb(PROD); }
+    if(window.__zmrowReady && !window.__zmrowFailed){ if(!plo){ plo=true; window.__zmrowReady.then(function(ok){ plo=false; if(!ok) window.__zmrowFailed=1; prods(cb); }); } return; }
     try{ var c=JSON.parse(sessionStorage.getItem('zmo-p1')||'null'); if(c&&Date.now()-c.t<600000){ PROD=c.d; return cb(PROD); } }catch(e){}
     if(plo) return; plo=true; var all=[];
     (function pg(off){ fetch(API+'products?offset='+off+'&limit=200&exclude_types=subscription').then(function(r){return r.json();}).then(function(j){

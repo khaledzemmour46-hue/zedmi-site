@@ -16,11 +16,18 @@
     if(typeof h!=='string' || h.indexOf('product-card')<0 || h.indexOf('logo-track')>=0) return h;
     return h.replace(RE, function(m,a,q,u){ window.__zmimgN++; return '<img'+a+' data-zsrc='+q+u+q; });
   }
-  function fill(f){ try{ var d=f.contentDocument; if(!d) return; var im=d.querySelectorAll('img[data-zsrc]');
+  // 36-zmrow (vrais produits de la boutique) remplace d'abord les cartes de la rangee si sa categorie est assez remplie.
+  function fill(f){ try{ var d=f.contentDocument; if(!d || d.readyState==='loading') return;
+    if(window.__zmrowApply) window.__zmrowApply(d);
+    var im=d.querySelectorAll('img[data-zsrc]');
     for(var i=0;i<im.length;i++){ var m=im[i]; if(!m.getAttribute('src')) m.setAttribute('src', m.getAttribute('data-zsrc')); m.removeAttribute('data-zsrc'); } }catch(e){} }
-  function wake(f){ if(f.__zmimgOn) return; f.__zmimgOn=1; fill(f);
-    f.addEventListener('load', function(){ fill(f); setTimeout(function(){ fill(f); }, 1500); });
-    setTimeout(function(){ fill(f); }, 4000); }
+  // Reveil : on attend les produits de la boutique (36-zmrow) au plus 3 s, pour ne pas telecharger pour rien les
+  // images d'origine d'une rangee qui va etre convertie.
+  function wake(f){ if(f.__zmimgOn) return; f.__zmimgOn=1;
+    var parti=false, go=function(){ if(parti) return; parti=true; fill(f);
+      f.addEventListener('load', function(){ fill(f); setTimeout(function(){ fill(f); }, 1500); });
+      setTimeout(function(){ fill(f); }, 4000); };
+    var R=window.__zmrowReady; if(R && R.then){ R.then(go, go); setTimeout(go, 3000); } else go(); }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); wake(e.target); } }); }, {rootMargin:'700px 0px'});
   try{
     Object.defineProperty(P,'srcdoc',{configurable:true, enumerable:D.enumerable, get:D.get, set:function(v){
