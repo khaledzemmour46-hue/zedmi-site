@@ -3,35 +3,29 @@
 Tout le code ajouté au site Hostinger (barre sociale, menus, bannières, fiche produit, commande WhatsApp, traductions…)
 vit ici, découpé en petits fichiers dans `src/`.
 
-## Situation au 2026-11-30 (soir)
+## Situation depuis le 2026-11-30 (soir)
 
-- Le code est **encore collé** dans **Hostinger > More > Integrations > Custom code** (≈ 259 000 caractères).
-  Hostinger le répète 4 fois dans chaque page (≈ 1 Mo de HTML en plus par page).
-- `src/` correspond **exactement** au Custom code en ligne : `python -I verifier_live.py` le vérifie bloc par bloc
-  et enregistre la copie exacte du Custom code dans `custom-code-live.html`.
-- Étape suivante prévue : héberger `dist/zm.css` + `dist/zm.js` sur jsDelivr (dépôt GitHub public
-  `khaledzemmour46-hue/zedmi-site`) et ne laisser que 2 lignes dans le Custom code. **En attente de l'accord du
-  propriétaire** pour créer le dépôt public (le code est déjà public sur le site, mais c'est sa décision).
+- **Hostinger > More > Integrations > Custom code** ne contient plus que 3 lignes (848 caractères) : un commentaire,
+  `dist/zm.css` et `dist/zm.js` chargés depuis jsDelivr, épinglés sur un commit
+  (`https://cdn.jsdelivr.net/gh/khaledzemmour46-hue/zedmi-site@<commit>/dist/zm.js`). Si `cdn.jsdelivr.net` ne
+  répond pas, le navigateur retente sur `fastly.jsdelivr.net`.
+- Effet mesuré : HTML de la page d'accueil 3,26 Mo → 1,0 Mo (Hostinger répétait le code collé dans plusieurs
+  propriétés de chaque page) ; les 2 fichiers (≈ 100 Ko compressés) sont gardés en cache 1 an par les visiteurs.
+- `python -I verifier_live.py` vérifie que le site exécute bien `dist/` du commit cité dans le Custom code.
 
-## Modifier le site (tant que le code est collé dans Hostinger)
+## Modifier le site
 
-1. Modifier le fichier concerné dans `src/`.
-2. `python -I build.py` (assemble `dist/` et vérifie la syntaxe de chaque bloc).
-3. Remplacer **uniquement le bloc modifié** dans le Custom code (insertion par JavaScript, sans presse-papiers),
-   Save, Update website.
+1. Modifier ou ajouter un fichier dans `src/` (ordre d'exécution = ordre alphabétique : `NN-nom.css` / `NN-nom.js`,
+   le nouveau bloc avant `99-early-end.js`). Un fichier JS ne doit pas déclarer `let`/`const`/`class` au niveau global :
+   toujours une fonction auto-exécutée `(function(){ ... })();`. Pour une tâche répétée, `zmEvery(fn, ms)` plutôt que `setInterval`.
+2. `python -I build.py` (assemble `dist/` et vérifie la syntaxe de chaque bloc), puis `git commit` + `git push`.
+3. `python -I custom_code.py` affiche les 3 lignes du Custom code pour le nouveau commit : les mettre à la place du
+   Custom code dans Hostinger, Save, Update website (≈ 1 min avant d'être en ligne).
 4. `python -I verifier_live.py` doit afficher « OK ».
 
-Ordre en ligne : `000-early` en tête, blocs `01`…`33`, section `zmy` (`00-scheduler` + `34-zmy`), `35-zmimg`,
-`99-early-end` en dernier. (Dans `dist/`, l'ordre est alphabétique : l'ordonnanceur passe en premier, sans effet.)
-
-## Modifier le site (après passage à jsDelivr)
-
-1. Modifier ou ajouter un fichier dans `src/` (ordre d'exécution = ordre alphabétique : `NN-nom.css` / `NN-nom.js`).
-   Un fichier JS ne doit pas déclarer `let`/`const`/`class` au niveau global : toujours une fonction auto-exécutée `(function(){ ... })();`.
-2. `python -I build.py`, puis `git commit` + `git push`.
-3. Dans le Custom code Hostinger, remplacer l'identifiant de commit dans les 2 URL
-   (`https://cdn.jsdelivr.net/gh/khaledzemmour46-hue/zedmi-site@<commit>/dist/zm.js`), Save, Publish.
-   Une URL avec un commit précis ne change jamais : retour arrière = remettre l'ancien commit.
+Retour arrière : remettre dans le Custom code les lignes d'un commit précédent (`python -I custom_code.py <commit>`).
+Une URL avec un commit précis ne change jamais. En dernier recours, `custom-code-inline-2026-11-30.html` est la copie
+exacte de l'ancien Custom code collé (≈ 259 000 caractères).
 
 ## Contenu de src/
 
