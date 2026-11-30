@@ -41,7 +41,14 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   + JSON-LD BreadcrumbList, accueil compact sur téléphone, bandeau d'accueil en français sur la version FR.
 - `35-zmimg` : les images des rangées de l'accueil (≈ 270, postimg / ibb) ne sont téléchargées que quand la rangée
   approche de l'écran (interception de `iframe.srcdoc` + IntersectionObserver). Le bloc des logos (`.logo-track`)
-  n'est pas touché.
+  n'est pas touché. Avant de charger une rangée, il attend les produits de `36-zmrow` (3 s au plus).
+- `36-zmrow` : chaque rangée de l'accueil est liée à une ou plusieurs catégories de la boutique (tableau `ROWS`).
+  Quand la catégorie contient assez de produits disponibles (autant que de cartes dans la rangée), la rangée montre
+  les vrais produits : photo Hostinger redimensionnée, prix réel, titre arabe (`subtitle`) sur /ar, clic → fiche,
+  « Voir plus » → `/tournevis?category=…`. Sinon elle garde ses cartes d'origine et bascule toute seule quand la
+  catégorie se remplit. Choix renouvelé chaque jour, un produit par rangée au plus. Catalogue : une requête
+  (`limit=500`), gardé 30 min dans `localStorage` (`zmrow-p1`), réutilisé par `28-zmo`.
+  État visible dans la console : `__zmrowState` (au 2026-11-30 : 8 rangées sur 30 converties).
 
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
-zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zs.
+zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zs.
