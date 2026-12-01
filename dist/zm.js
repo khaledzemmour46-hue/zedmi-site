@@ -2237,6 +2237,13 @@ try{
 })();
 }catch(e){ if(window.console) console.warn("zm bundle: 35-zmimg.js", e); }
 
+/* ==== 36-zmrow-mains.js ==== */
+try{
+// 36-zmrow-mains : produits dont la photo principale montre la main (genere par mains.py, ne pas modifier a la main).
+// 177 produits a la main, 123 sans main (Sans Gemini), sur 435 produits de la boutique.
+(function(){ var M=window.__zmMains={}; ["prod_01M7JZECKF8XAWE7KQA7YN75KN", "prod_01M7JZECKF9NXH6E7SEYPQ2ATQ", "prod_01M7JZECKFTXVJ3FNC8JEYWQBJ", "prod_01M7JZECKG0CQ9DR867FSYPMJ1", "prod_01M7JZECKG1HB1747CHJP6XXJH", "prod_01M7JZECKG2YVTZZT39RCDWDN7", "prod_01M7JZECKG859G7TEKXBZ68G0H", "prod_01M7JZECKGB6KDVJYT70GBKX9V", "prod_01M7JZECKGGSC8TE0ZZV9JV82C", "prod_01M7JZECKH5ADHCBH4FSSXS7WX", "prod_01M7JZECKHF7XCFN0E0PG7A9Q5", "prod_01M7JZECKHK4D9WVSNDYZ9X6CX", "prod_01M7JZECKHM5MJVDKYED0B9HGK", "prod_01M7JZECKHSRT0GYRSCC5ADG1J", "prod_01M7JZECKHVN5K8J42KBE7XHBT", "prod_01M7JZECKJD6BZYS0A4T72WETX", "prod_01M7JZECKJS9HCY6N58MTM0ZF0", "prod_01M7JZECKJW8VG7FVQ2E4PXDCW", "prod_01M7JZECKJWTPBEY10JVHVF9ZH", "prod_01M7JZECKJY4ASRHFJY9RQCRXG", "prod_01M7JZECKKFMTYKCANFHT3JQ9J", "prod_01M83RGY246AT7S6Y2QWN0W1ZA", "prod_01M83RGY247J4MNJ4HDNCQ38WR", "prod_01M83RGY24AST9CG4YVX2A3PHQ", "prod_01M83RGY24S3D38247N0XV1D54", "prod_01M83RGY25663ADZWYY1Q99TC9", "prod_01M83RGY2579MPT8QGY774C6KV", "prod_01M83RGY257B6TRYC3G5QEF9YW", "prod_01M83RGY257RQ7KRRY8JP5WZD5", "prod_01M83RGY25BD5RC137WWY3QT8H", "prod_01M83RGY25FQGV5JDFD912XE5R", "prod_01M83RGY25GX0TTC4R570N92ZE", "prod_01M83RGY25JHBNBGG92ZHXK1ZJ", "prod_01M83RGY25KH4PBNJR6DVBQ0NK", "prod_01M83RGY25M9CJ5FFVB23F6MS1", "prod_01M83RGY25RBFT6VJ2CPHAZMC0", "prod_01M83RGY25TCGGC6GG1MC9DGV1", "prod_01M83RGY25YH1DZB2MVG1KR8SS", "prod_01M83RGY2636K2ZNGGY8MT8HWT", "prod_01M83RGY269809BP92G07MGAEF", "prod_01M83RGY269ESA4ZZ4CK2VJ1A7", "prod_01M83RGY26AHJR4TBV0RDHM7H8", "prod_01M83RGY26J3MQT7WYTEM65P7P", "prod_01M83RGY26KWGMRRMW26D8MH6V", "prod_01M83RGY26SW1P39DB37K8Z012", "prod_01M83RGY26VH8VTX2CC7FS3FEC", "prod_01M83RGY26XPH5PS4YW6T8S834", "prod_01M83RGY272B96CN6YZ417GQQ9", "prod_01M83RGY27K687TJCZ6TCHWKGY", "prod_01M83RGY27QP0CFCFJZBENKG6J", "prod_01M83RGY27QRK55VKRY8BE1ZZC", "prod_01M83RGY27T5YCC6MQ5RGF49FH", "prod_01M83RGY27V46893N0YHJNVX67", "prod_01M83RGY27VCYXP73EC1EQYDVY", "prod_01M83RGY27VJNV889R2NA9BASP", "prod_01M83RGY27WQNW1SSXN08THQH7", "prod_01M83RGY27ZRGZWSSWN9P00D6H", "prod_01M83RGY2808P08X4M3NSRT02C", "prod_01M83RGY282E50X6NKPVCXA00E", "prod_01M83RGY284ZKT37H33CCTVF8E", "prod_01M83RGY289DYX6FWK5W83WWFF", "prod_01M83RGY28AQ507QDPMXXBZ604", "prod_01M83RGY28HRWZKSQ98QA3XPSQ", "prod_01M83RGY28QDM06P3QGZZNQNHX", "prod_01M83RGY28RB929RFXR2B5WHNG", "prod_01M83RGY28RJMQA7TDQ7CZTA1D", "prod_01M83RGY28VBYVG0BTE047DWHM", "prod_01M83RGY28W0N8S3BZ1A3HVF33", "prod_01M83RGY28YF1D1MMNY6CBT4QJ", "prod_01M83RGY290NCF2AG5VP60C69G", "prod_01M83RGY290PMH24DH9N1QF9BZ", "prod_01M83RGY290Z0J010Y130NN83E", "prod_01M83RGY29393F0AX15YGXRP6R", "prod_01M83RGY294YF1NKDNN79WC0ZB", "prod_01M83RGY29B6RKXZWC94WANRCA", "prod_01M83RGY29CYHYSP0D72W5A3D0", "prod_01M83RGY29D8JXPCK5QWSJWQ28", "prod_01M83RGY29ERHACVPDV629ZH40", "prod_01M83RGY29P63SZQ5WV9XG8GBK", "prod_01M83RGY29PAHM03PVHNG3A2B9", "prod_01M83RGY29RRACWCXYXNM31CYG", "prod_01M83RGY29SCTEV1FR0CYXK906", "prod_01M83RGY29XRHYYDX1A5ZC6AZT", "prod_01M83RGY2A0ZM1ZV5ZEKG4TDKB", "prod_01M83RGY2A4Z82ZYS24MPM4GSA", "prod_01M83RGY2ACQ9N2Y695Z6GMZ9D", "prod_01M83RGY2AEH2ST7H8YVDWGERR", "prod_01M83RGY2AFAYRKKJ5C9W72XPY", "prod_01M83RGY2APNHXC00WXXRE34EZ", "prod_01M83RGY2AQ3SBFNAAXWSDHD70", "prod_01M83RGY2ARXCB8YWQV22793S8", "prod_01M83RGY2ATECDWWVPG8KNZ0F2", "prod_01M83RGY2AWCHYDE2JP1GM9EKC", "prod_01M83RGY2BSYSX1SDCDQ83ZAN2", "prod_01M83RGY2BY4Y5FFF8T2HRWN2J", "prod_01M83RGY2CCT7QYV56ZJ9MZ2MY", "prod_01M83RGY2CK6NYB9PMKDPD99BY", "prod_01M83RGY2CTWYSZKW59N0WC2FH", "prod_01M83RGY2D46JBK0VV4W311DXD", "prod_01M83RGY2D6WDGPFGSTR1V0GMX", "prod_01M83RGY2D75E1H4W0TPSGB158", "prod_01M83RGY2D98S097SDMX83CXGF", "prod_01M83RGY2D9SGDQ49103DCVJH9", "prod_01M83RGY2DK0WN3G85V2QH8PNK", "prod_01M83RGY2DSP7K4PW25Q68SGA0", "prod_01M86R4AWD9XB2R4CNQBQ0FRGX", "prod_01M86R4AWDBGEW4KMZRQP55HD9", "prod_01M86R4AWDCD86S9V40VHM3R7J", "prod_01M86R4AWDZXAEPBKESHN18YQD", "prod_01M86R4AWE7RZAHRHEYN6116BZ", "prod_01M86R4AWEVP995YS1HW0WJXK1", "prod_01M86R4AWF4V9CEQTN36379FMB", "prod_01M86R4AWFBW5G3ECEW96EGQSS", "prod_01M86R4AWFG6DMY45RR39E3FWX", "prod_01M86R4AWG0VQS1QWZV1Y5GXYB", "prod_01M86R4AWGMECJVMD9AKWWTV96", "prod_01M86R4AWH8EZPAG4CBT4CBT2C", "prod_01M899WDQ498K0HS7B0P78G1YP", "prod_01M899WDQ49Y65Q7S4FAZB1K8N", "prod_01M899WDQ4Q1GGGDMPRF18Z59R", "prod_01M8CKKZHVYHVG4Z9JMHW6FKQJ", "prod_01M8CKKZHVYWATTJ7JT0X4XRDF", "prod_01M8CKKZHW3KQXVC1X5QDNJWJF", "prod_01M8CKKZHW3MFCXMD89DN605GC", "prod_01M8CKKZHWC9NR1Y4EAG3Q013Y", "prod_01M8CKKZHWGKGNCYPWWGS87DC2", "prod_01M8CKKZHWGSQNJSG2QZND8HSG", "prod_01M8CKKZHWQS331M3TCARNTFA1", "prod_01M8P2MRFAWNND274T2BCRP8K7", "prod_01M8P2MRFB2RJ8T1A4X9MTWX9E", "prod_01M8P2MRFB4QDKFHKBP32YFWST", "prod_01M8P2MRFCAS690Y0ANC5SW8ZP", "prod_01M8P2MRFCFNS1JK55143RVJDN", "prod_01M8P2MRFD8DV20S61SJYRCMDP", "prod_01M8P2MRFDJBVV6P2PZJ0ZRG55", "prod_01M8P2MRFDK3QHWRSGJQZAW5C1", "prod_01M8P2MRFDNARQ9E9VAXWQQY5N", "prod_01M8P2MRFE8VP4EH3NW1WD95FH", "prod_01M8P2MRFETDWFXT3E53TMCVM6", "prod_01M8P2MRFEW47EBV0YX8K9XCFY", "prod_01M8P2MRFG4442K51G5RYA9B0Q", "prod_01M8P2MRFGJRA7ASHW5766VPMM", "prod_01M8P2MRFGXFYKS88NB0RSMV6V", "prod_01M8P2MRFH4HWBWA0RY7BJ08GN", "prod_01M8P2MRFHBRJMFD29HPR72RSB", "prod_01M8P2MRFHMYV76RQ3K09AYF9V", "prod_01M8P2MRFHTF9J142CMQN3CW2Z", "prod_01M8P2MRFJZY242EF34ZAPJ80E", "prod_01M8P2MRFK07TP6MY2MVX37KKF", "prod_01M8P2MRFK41CWM8003FWJDRM9", "prod_01M8P2MRFK6BR4W75XFK6Q06JS", "prod_01M8P2MRFKJ3ZJCH18YKGJVN4K", "prod_01M8PSWH8742NXHVG22SY3KHB8", "prod_01M8PSWH876GN4CKXGZC6XTMHH", "prod_01M8PSWH87C56DQCRKYQAXC9J4", "prod_01M8PSWH87DY8NX4Y7PFQY73AA", "prod_01M8PSWH87FW3YG30ZTEMYZZSC", "prod_01M8PSWH883D99NXDC87CBHD4M", "prod_01M8PSWH885GYBPQRQA4KHMEYG", "prod_01M8PSWH887DKV648CB9NJPPBM", "prod_01M8PSWH888YSN1K4ZEWJ6YS8V", "prod_01M8PSWH88ES4Q551YJ5HERWJH", "prod_01M8PSWH88M36HA2Z0PRWKT0Y6", "prod_01M8PSWH88QKQC4AC49Q65EEH9", "prod_01M8PSWH88RN85BPCGH82FXZW8", "prod_01M8PSWH88RSMDY5DW3GBXC8EA", "prod_01M8PSWH88X6Z5GSZMGW7A1X69", "prod_01M8PSWH88XP64VC8WJM4W8QM7", "prod_01M8PSWH88XXV85E0SZ6FXXCJY", "prod_01M8PSWH88Y9876AMHGHKJKTJV", "prod_01M8PSWH893JG0R07H5M050G95", "prod_01M8PSWH89B57YN9TQQFN63G65", "prod_01M8PSWH89D2MTF61NMJEHT8QW", "prod_01M8PSWH89G5X4QD9MH8VJRFGC", "prod_01M8PSWH89G6TM1Y4QQ4GG4EHD", "prod_01M8PSWH89GW3NH6R0Z821KYZ5", "prod_01M8PSWH89TR6TCN49XQ47F1S1"].forEach(function(id){ M[id]=1; }); })();
+}catch(e){ if(window.console) console.warn("zm bundle: 36-zmrow-mains.js", e); }
+
 /* ==== 36-zmrow.js ==== */
 try{
 // 36-zmrow (2026-11-30, demande du proprietaire « منتجات المتجر ») : les rangees de l'accueil montrent les VRAIS produits
@@ -2244,6 +2251,9 @@ try{
 // la categorie) des que la categorie liee a la rangee contient assez de produits disponibles. Sinon la rangee garde ses
 // cartes d'origine (images postimg/ibb differees par 35-zmimg) et bascule toute seule le jour ou la categorie est
 // assez remplie (aucune intervention : il suffit d'ajouter des produits a la categorie dans la boutique).
+// Priorite aux photos « a la main » (main gantee devant le mur ZED Mi, liste 36-zmrow-mains.js generee par mains.py),
+// demande du proprietaire 2026-12-01 ; toutes les collections d'une rangee restent conformes a son titre marketing.
+// Une rangee bascule des qu'elle a MIN (6) produits distincts de son theme ; les cases restantes repetent les premiers.
 // Le choix des produits change chaque jour (melange stable sur la date) ; un produit n'apparait que dans une rangee ;
 // les rangees aux plus petites categories choisissent en premier.
 // Donnees : un seul telechargement de la boutique, garde 30 min dans localStorage (zmrow-p1), partage avec 28-zmo.
@@ -2270,12 +2280,12 @@ try{
     ["Un Bon Outil Mérite un Bon Rangement.", "الأداة الجيدة تستحق تخزيناً جيداً.", 9, ['pcol_01M5HBFCQB5ZQMPT89ERRE8JKS'], []], // Conditionnement : Jeu / Coffret
     ["Ne Rachetez Pas du Neuf", "لا حاجة لشراء جهاز جديد", 6, ['pcol_01M8CP47B1CMG7GNY4ZE1J9MEX'], []], // Consommables, Accessoires & Pièces
     ["L'Insécurité Vous Inquiète ?", "هل يقلقك غياب الأمان؟", 9, ['pcol_01M8P4NJXS74F9JCXQ75ZHR3X3'], []], // Serrures et verrous
-    ["La Précision d'un Vrai Pro", "دقّة المحترفين الحقيقيين", 9, ['pcol_01M5HBPK56GV8RJKHX0J7CEKF7'], []], // Usage : De précision
-    ["Fini la Quincaillerie Peu Fiable.", "وداعاً للخردوات غير الموثوقة.", 9, ['pcol_01M8P4NJCQESDSKX6WRVSFZ0KM'], []], // Quincaillerie & Fixation
-    ["Fini les Fuites d'Eau.", "وداعاً لتسرّب المياه.", 9, ['pcol_01M8P4NH8MPF8HHRGS576JC9F5','pcol_01M8PT6FBVKCDY4FT26R7NVWTK','pcol_01M5HBGP8N19BYE6WND2JTSWGA'], []], // Plomberie & Sanitaire / Outils de plomberie / Métier : Plombier / Chauffagiste
+    ["La Précision d'un Vrai Pro", "دقّة المحترفين الحقيقيين", 9, ['pcol_01M5HBPK56GV8RJKHX0J7CEKF7','pcol_01M5HBMQJMKF2BP2RYT63KV9QT','pcol_01M7WPDNT6B7MFY904B5PETAJN','pcol_01M86P1QZCYM18CNWBSE949MSM'], []], // Usage : De précision / Métier : Électronicien / Type : Pince à bec long / Type : Pince à circlips
+    ["Fini la Quincaillerie Peu Fiable.", "وداعاً للخردوات غير الموثوقة.", 9, ['pcol_01M8P4NJCQESDSKX6WRVSFZ0KM','pcol_01M8PT6A1YJJ9R9BWN18EFEC03','pcol_01M8P4NJXS74F9JCXQ75ZHR3X3'], []], // Quincaillerie & Fixation / Cloueurs et agrafeuses manuels / Serrures et verrous
+    ["Fini les Fuites d'Eau.", "وداعاً لتسرّب المياه.", 9, ['pcol_01M8P4NH8MPF8HHRGS576JC9F5','pcol_01M8PT6FBVKCDY4FT26R7NVWTK','pcol_01M86P1N6GHTJ2397QHWTRC84J','pcol_01M5HBGP8N19BYE6WND2JTSWGA'], []], // Plomberie & Sanitaire / Outils de plomberie / Type : Clé à griffe / Métier : Plombier / Chauffagiste
     ["Fini le Véhicule Mal Équipé", "وداعاً للسيارة ناقصة التجهيز", 9, ['pcol_01M8CP49T5E1EW2WEF3XSJ4MQP'], []], // Mécanique & Auto
     ["Fini les Traces sur les Murs.", "وداعاً لآثار الطلاء على الجدران.", 9, ['pcol_01M8PT6GEQACMX6ME60XTMNQT1'], []], // Peinture & Droguerie
-    ["L'Artisanat Exige la Perfection.", "الحِرف اليدوية تتطلب الإتقان.", 9, ['pcol_01M5HBNDK869W67FW18KZT9Y0Z'], []], // Métier : Artisan Créateur
+    ["L'Artisanat Exige la Perfection.", "الحِرف اليدوية تتطلب الإتقان.", 9, ['pcol_01M5HBNDK869W67FW18KZT9Y0Z','pcol_01M842QE7MEFYWJYC1CJ5XB1KQ','pcol_01M843AMQF4YC8CZ27ZMV0ZYJS','pcol_01M5HBHC6M6K2SG17FWN6SYR3X'], []], // Métier : Artisan Créateur / Ciseaux et Cutters / Scies à main / Métier : Menuisier
     ["Le Détail qui Change Tout", "التفصيل الذي يغيّر كل شيء", 9, [], []], // pas encore de categorie
     ["Fini la Jungle dans Votre Cour.", "وداعاً لغابة الأعشاب في فناء منزلك.", 9, ['pcol_01M8P6BF8YFEWZQW2MJKEPK2RK','pcol_01M8P4NFTJ8CJS2XW78EKC30J5'], []], // Outillage de jardin / Métier : Jardinier
     ["L'À-Peu-Près Vous Coûte Cher.", "التقريب يكلّفك غالياً.", 9, ['pcol_01M8P4NETKYZ0TB8SYVE5NSBNE'], []], // Mesure et traçage
@@ -2287,7 +2297,7 @@ try{
     ["Stop aux Coins Sombres", "وداعاً للزوايا المظلمة", 9, ['pcol_01M8PA2S1TG07H03C326GGM0F0'], []], // Électricité
     ["Ne Soudez Plus de Travers.", "لا تلحم بشكل مائل بعد اليوم.", 9, ['pcol_01M8CP46W86HWK16F9MDVVBAK7'], []]  // Consommables de soudure
   ];
-  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, state={prod:0, rows:{}};
+  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
   window.__zmrowState=state;
   function norm(s){ s=String(s||'').toLowerCase(); try{ s=s.normalize('NFKD'); }catch(e){}
     return s.replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[^a-z0-9ء-ي]+/g,''); }
@@ -2319,14 +2329,21 @@ try{
     ROWS.map(function(r,i){ return [r[3].length ? DATA.filter(function(p){ return p[8] && has(p,r[3]) && !has(p,r[4]); }).length : -1, i]; })
       .filter(function(x){ if(x[0]<0) state.rows[x[1]]='sans categorie'; return x[0]>=0; })
       .sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; })
-      .forEach(function(x){ var i=x[1], r=ROWS[i], pick=[], seen={};
-        r[3].forEach(function(c){
-          DATA.filter(function(p){ return p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]; })
-            .sort(function(a,b){ return hash(a[0]+day)-hash(b[0]+day); })
-            .forEach(function(p){ if(pick.length<r[2] && !seen[p[0]]){ seen[p[0]]=1; pick.push(p); } });
-        });
-        if(pick.length===r[2]){ pick.forEach(function(p){ used[p[0]]=1; }); ASSIGN[i]=pick; state.rows[i]='ok'; }
-        else state.rows[i]='manque '+pick.length+'/'+r[2];
+      .forEach(function(x){ var i=x[1], r=ROWS[i], cand=[], seen={};
+        // candidats : toutes les collections de la rangee (toutes conformes a son titre) ; d'abord les photos
+        // « a la main » (36-zmrow-mains, demande du proprietaire 2026-12-01), puis l'ordre des collections, puis le melange du jour
+        r[3].forEach(function(c,ci){ DATA.forEach(function(p){
+          if(p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]){ seen[p[0]]=1; cand.push([p,ci]); } }); });
+        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hash(a[0][0]+day)-hash(b[0][0]+day); });
+        var pick=cand.slice(0,r[2]).map(function(c){ return c[0]; }), k=pick.length;
+        // une rangee bascule des qu'elle a MIN produits distincts de son theme ; les cases restantes repetent les
+        // premiers (comme les rangees d'origine, qui repetaient deja des cartes)
+        if(k>=Math.min(r[2],MIN)){
+          pick.forEach(function(p){ used[p[0]]=1; });
+          for(var j=k; j<r[2]; j++) pick.push(pick[j-k]);
+          ASSIGN[i]=pick; state.rows[i]='ok'+(k<r[2] ? ' ('+k+' produits)' : '');
+          state.mains+=pick.filter(function(p){ return MAINS[p[0]]; }).length;
+        } else state.rows[i]='manque '+k+'/'+Math.min(r[2],MIN);
       });
   }
   var CSS='.product-card[data-zmrow]{cursor:pointer}.product-card[data-zmrow] .product-img{background:#fff}'+

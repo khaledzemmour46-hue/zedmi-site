@@ -3,6 +3,9 @@
 // la categorie) des que la categorie liee a la rangee contient assez de produits disponibles. Sinon la rangee garde ses
 // cartes d'origine (images postimg/ibb differees par 35-zmimg) et bascule toute seule le jour ou la categorie est
 // assez remplie (aucune intervention : il suffit d'ajouter des produits a la categorie dans la boutique).
+// Priorite aux photos « a la main » (main gantee devant le mur ZED Mi, liste 36-zmrow-mains.js generee par mains.py),
+// demande du proprietaire 2026-12-01 ; toutes les collections d'une rangee restent conformes a son titre marketing.
+// Une rangee bascule des qu'elle a MIN (6) produits distincts de son theme ; les cases restantes repetent les premiers.
 // Le choix des produits change chaque jour (melange stable sur la date) ; un produit n'apparait que dans une rangee ;
 // les rangees aux plus petites categories choisissent en premier.
 // Donnees : un seul telechargement de la boutique, garde 30 min dans localStorage (zmrow-p1), partage avec 28-zmo.
@@ -29,12 +32,12 @@
     ["Un Bon Outil Mérite un Bon Rangement.", "الأداة الجيدة تستحق تخزيناً جيداً.", 9, ['pcol_01M5HBFCQB5ZQMPT89ERRE8JKS'], []], // Conditionnement : Jeu / Coffret
     ["Ne Rachetez Pas du Neuf", "لا حاجة لشراء جهاز جديد", 6, ['pcol_01M8CP47B1CMG7GNY4ZE1J9MEX'], []], // Consommables, Accessoires & Pièces
     ["L'Insécurité Vous Inquiète ?", "هل يقلقك غياب الأمان؟", 9, ['pcol_01M8P4NJXS74F9JCXQ75ZHR3X3'], []], // Serrures et verrous
-    ["La Précision d'un Vrai Pro", "دقّة المحترفين الحقيقيين", 9, ['pcol_01M5HBPK56GV8RJKHX0J7CEKF7'], []], // Usage : De précision
-    ["Fini la Quincaillerie Peu Fiable.", "وداعاً للخردوات غير الموثوقة.", 9, ['pcol_01M8P4NJCQESDSKX6WRVSFZ0KM'], []], // Quincaillerie & Fixation
-    ["Fini les Fuites d'Eau.", "وداعاً لتسرّب المياه.", 9, ['pcol_01M8P4NH8MPF8HHRGS576JC9F5','pcol_01M8PT6FBVKCDY4FT26R7NVWTK','pcol_01M5HBGP8N19BYE6WND2JTSWGA'], []], // Plomberie & Sanitaire / Outils de plomberie / Métier : Plombier / Chauffagiste
+    ["La Précision d'un Vrai Pro", "دقّة المحترفين الحقيقيين", 9, ['pcol_01M5HBPK56GV8RJKHX0J7CEKF7','pcol_01M5HBMQJMKF2BP2RYT63KV9QT','pcol_01M7WPDNT6B7MFY904B5PETAJN','pcol_01M86P1QZCYM18CNWBSE949MSM'], []], // Usage : De précision / Métier : Électronicien / Type : Pince à bec long / Type : Pince à circlips
+    ["Fini la Quincaillerie Peu Fiable.", "وداعاً للخردوات غير الموثوقة.", 9, ['pcol_01M8P4NJCQESDSKX6WRVSFZ0KM','pcol_01M8PT6A1YJJ9R9BWN18EFEC03','pcol_01M8P4NJXS74F9JCXQ75ZHR3X3'], []], // Quincaillerie & Fixation / Cloueurs et agrafeuses manuels / Serrures et verrous
+    ["Fini les Fuites d'Eau.", "وداعاً لتسرّب المياه.", 9, ['pcol_01M8P4NH8MPF8HHRGS576JC9F5','pcol_01M8PT6FBVKCDY4FT26R7NVWTK','pcol_01M86P1N6GHTJ2397QHWTRC84J','pcol_01M5HBGP8N19BYE6WND2JTSWGA'], []], // Plomberie & Sanitaire / Outils de plomberie / Type : Clé à griffe / Métier : Plombier / Chauffagiste
     ["Fini le Véhicule Mal Équipé", "وداعاً للسيارة ناقصة التجهيز", 9, ['pcol_01M8CP49T5E1EW2WEF3XSJ4MQP'], []], // Mécanique & Auto
     ["Fini les Traces sur les Murs.", "وداعاً لآثار الطلاء على الجدران.", 9, ['pcol_01M8PT6GEQACMX6ME60XTMNQT1'], []], // Peinture & Droguerie
-    ["L'Artisanat Exige la Perfection.", "الحِرف اليدوية تتطلب الإتقان.", 9, ['pcol_01M5HBNDK869W67FW18KZT9Y0Z'], []], // Métier : Artisan Créateur
+    ["L'Artisanat Exige la Perfection.", "الحِرف اليدوية تتطلب الإتقان.", 9, ['pcol_01M5HBNDK869W67FW18KZT9Y0Z','pcol_01M842QE7MEFYWJYC1CJ5XB1KQ','pcol_01M843AMQF4YC8CZ27ZMV0ZYJS','pcol_01M5HBHC6M6K2SG17FWN6SYR3X'], []], // Métier : Artisan Créateur / Ciseaux et Cutters / Scies à main / Métier : Menuisier
     ["Le Détail qui Change Tout", "التفصيل الذي يغيّر كل شيء", 9, [], []], // pas encore de categorie
     ["Fini la Jungle dans Votre Cour.", "وداعاً لغابة الأعشاب في فناء منزلك.", 9, ['pcol_01M8P6BF8YFEWZQW2MJKEPK2RK','pcol_01M8P4NFTJ8CJS2XW78EKC30J5'], []], // Outillage de jardin / Métier : Jardinier
     ["L'À-Peu-Près Vous Coûte Cher.", "التقريب يكلّفك غالياً.", 9, ['pcol_01M8P4NETKYZ0TB8SYVE5NSBNE'], []], // Mesure et traçage
@@ -46,7 +49,7 @@
     ["Stop aux Coins Sombres", "وداعاً للزوايا المظلمة", 9, ['pcol_01M8PA2S1TG07H03C326GGM0F0'], []], // Électricité
     ["Ne Soudez Plus de Travers.", "لا تلحم بشكل مائل بعد اليوم.", 9, ['pcol_01M8CP46W86HWK16F9MDVVBAK7'], []]  // Consommables de soudure
   ];
-  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, state={prod:0, rows:{}};
+  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
   window.__zmrowState=state;
   function norm(s){ s=String(s||'').toLowerCase(); try{ s=s.normalize('NFKD'); }catch(e){}
     return s.replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[^a-z0-9ء-ي]+/g,''); }
@@ -78,14 +81,21 @@
     ROWS.map(function(r,i){ return [r[3].length ? DATA.filter(function(p){ return p[8] && has(p,r[3]) && !has(p,r[4]); }).length : -1, i]; })
       .filter(function(x){ if(x[0]<0) state.rows[x[1]]='sans categorie'; return x[0]>=0; })
       .sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; })
-      .forEach(function(x){ var i=x[1], r=ROWS[i], pick=[], seen={};
-        r[3].forEach(function(c){
-          DATA.filter(function(p){ return p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]; })
-            .sort(function(a,b){ return hash(a[0]+day)-hash(b[0]+day); })
-            .forEach(function(p){ if(pick.length<r[2] && !seen[p[0]]){ seen[p[0]]=1; pick.push(p); } });
-        });
-        if(pick.length===r[2]){ pick.forEach(function(p){ used[p[0]]=1; }); ASSIGN[i]=pick; state.rows[i]='ok'; }
-        else state.rows[i]='manque '+pick.length+'/'+r[2];
+      .forEach(function(x){ var i=x[1], r=ROWS[i], cand=[], seen={};
+        // candidats : toutes les collections de la rangee (toutes conformes a son titre) ; d'abord les photos
+        // « a la main » (36-zmrow-mains, demande du proprietaire 2026-12-01), puis l'ordre des collections, puis le melange du jour
+        r[3].forEach(function(c,ci){ DATA.forEach(function(p){
+          if(p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]){ seen[p[0]]=1; cand.push([p,ci]); } }); });
+        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hash(a[0][0]+day)-hash(b[0][0]+day); });
+        var pick=cand.slice(0,r[2]).map(function(c){ return c[0]; }), k=pick.length;
+        // une rangee bascule des qu'elle a MIN produits distincts de son theme ; les cases restantes repetent les
+        // premiers (comme les rangees d'origine, qui repetaient deja des cartes)
+        if(k>=Math.min(r[2],MIN)){
+          pick.forEach(function(p){ used[p[0]]=1; });
+          for(var j=k; j<r[2]; j++) pick.push(pick[j-k]);
+          ASSIGN[i]=pick; state.rows[i]='ok'+(k<r[2] ? ' ('+k+' produits)' : '');
+          state.mains+=pick.filter(function(p){ return MAINS[p[0]]; }).length;
+        } else state.rows[i]='manque '+k+'/'+Math.min(r[2],MIN);
       });
   }
   var CSS='.product-card[data-zmrow]{cursor:pointer}.product-card[data-zmrow] .product-img{background:#fff}'+
