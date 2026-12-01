@@ -49,6 +49,12 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   catégorie se remplit. Choix renouvelé chaque jour, un produit par rangée au plus. Catalogue : une requête
   (`limit=500`), gardé 30 min dans `localStorage` (`zmrow-p1`), réutilisé par `28-zmo`.
   État visible dans la console : `__zmrowState` (au 2026-11-30 : 8 rangées sur 30 converties).
+  Depuis le 2026-12-01 : les produits dont la photo principale montre la **main** (rendu Gemini de la chaîne de
+  production) passent en premier, et une rangée bascule dès 6 produits distincts de son thème (cases restantes
+  répétées) : 12 rangées, 96 photos à la main sur 108 cartes.
+- `36-zmrow-mains.js` : liste des produits « à la main », **générée** par `python -I mains.py` à partir du
+  `manifest.csv` de la chaîne de production (statut publie, photo principale, traitement ≠ local). À relancer après
+  chaque publication de la chaîne, puis build, commit + push, `custom_code.py`.
 
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
 zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zs.
