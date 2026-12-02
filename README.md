@@ -56,5 +56,9 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   `manifest.csv` de la chaîne de production (statut publie, photo principale, traitement ≠ local). À relancer après
   chaque publication de la chaîne, puis build, commit + push, `custom_code.py`.
 
+- `37-zmseo` : données structurées « OnlineStore » sur les accueils FR/AR (nom et variantes, logo, Facebook, TikTok,
+  Instagram en `sameAs`, téléphone, zone servie = Algérie). **Aucune adresse ni ville** : règle du propriétaire
+  (2026-12-02), qui vaut pour tout le site (pas de « Au départ de … » ; seules restent les listes de wilayas de destination).
+
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
-zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zs.
+zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zs.
