@@ -1,0 +1,111 @@
+/* 38-zmtheme (2026-12-08) : interface sombre au choix du visiteur (bouton lune/soleil dans l'en-tete, 38-zmtheme.js).
+   Ne changent PAS (demande du proprietaire) : le bandeau orange de l'en-tete, le logo, les boutons et prix orange,
+   les bannieres, le pied de page orange, les photos des produits (gardees sur fond blanc).
+   Toutes les regles sont sous html[data-zmtheme=dark] : sans le bouton, le site reste exactement comme avant. */
+html[data-zmtheme=dark]{--zd-bg:#121214;--zd-s1:#1c1c1f;--zd-s2:#26262b;--zd-bd:#35353c;--zd-tx:#ececf0;--zd-mu:#a9a9b3}
+
+/* bouton (clair et sombre) */
+.zmtheme-btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}
+.zmtheme-btn svg{width:18px;height:18px;display:block}
+.zmtheme-btn.zmt-d{order:3;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;color:#141414;margin-inline-start:4px;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .15s}
+.zmtheme-btn.zmt-d:hover{transform:scale(1.07)}
+.zmtheme-btn.zmt-m{width:30px;height:28px;background:transparent;color:#9a6200;border-inline-start:1px solid rgba(0,0,0,.12);margin-inline-start:2px}
+html[data-zmtheme=dark] .zmtheme-btn.zmt-d{background:#141414;color:#FFC24D}
+html[data-zmtheme=dark] .zmtheme-btn.zmt-m{color:#141414}
+
+/* fond des pages : seuls les blocs blancs deviennent sombres (le pied de page orange ne change pas) */
+html[data-zmtheme=dark] body{background:var(--zd-bg)!important}
+html[data-zmtheme=dark] .block-background[style*="rgb(255, 255, 255)"]{background-color:var(--zd-bg)!important}
+html[data-zmtheme=dark] :is(input,select,textarea){color-scheme:dark}
+
+/* textes natifs Hostinger, seulement dans les blocs a fond blanc */
+html[data-zmtheme=dark] section.block:has(>.block-background[style*="rgb(255, 255, 255)"]) :is(
+  .product-list-item__title,.block-product__title,.block-product__subtitle,.block-product__description,
+  .block-product-list__category,.product-list__total-count,.product-list-sorting__label,.category-list__title,
+  .pagination__button,.text-box h1,.text-box h2,.text-box h3,.text-box h4,.text-box h5,.text-box h6,.text-box p,.text-box li){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] .block-product__description :is(p,li,span,strong,b,em,h2,h3,h4,td,th){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] .zmf-gt{color:var(--zd-mu)!important}
+
+/* champs et boutons natifs */
+html[data-zmtheme=dark] :is(.site-element-search-bar__input,.quantity-picker,.quantity-picker__amount,.quantity-picker__control,.product-list-sorting select){background:var(--zd-s1)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] .site-element-search-bar__input::placeholder{color:var(--zd-mu)!important}
+html[data-zmtheme=dark] .block-product__button-wrapper .grid-button:not(.zmo-buy){background:#2c2c31!important;color:#fff!important;box-shadow:inset 0 0 0 1px #4b4b53!important}
+html[data-zmtheme=dark] .product-carousel__dot{background:#8a8a94!important}
+html[data-zmtheme=dark] :is(.product-carousel__image-wrapper,.product-carousel__image-list-element){border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] .product-list-item__image-wrapper,html[data-zmtheme=dark] .product-list-item img{background:#fff}
+
+/* panier Hostinger (tiroir) */
+html[data-zmtheme=dark] :is(.cart,.cart__content,.cart__header,.cart__footer,.cart__items,.cart__item){background-color:var(--zd-s1)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] .cart :is(p,span,h1,h2,h3,h4,label,div):not([class*=price]):not(.zmo-wa){color:var(--zd-tx)}
+
+/* recherche de l'en-tete (zs) */
+html[data-zmtheme=dark] #zs-pop{background:var(--zd-s1)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] #zs-pop .zs-row{border-bottom-color:var(--zd-bd)!important;color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zs-pop .zs-row:hover{background:var(--zd-s2)!important}
+html[data-zmtheme=dark] #zs-pop :is(.zs-tt,.zs-msg,.zs-more){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zs-pop .zs-row img{background:#fff}
+
+/* zmf : filtres en pastilles (la pastille active orange ne change pas) */
+html[data-zmtheme=dark] :is(.zmf-wrap,.zmf-chips)>a:not([data-zmf=on]){background:var(--zd-s1)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] :is(.zmf-wrap,.zmf-chips)>a:not([data-zmf=on]):hover{background:var(--zd-s2)!important}
+
+/* zmh : accueil (cartes) */
+html[data-zmtheme=dark] #zmh{background:var(--zd-bg)!important}
+html[data-zmtheme=dark] #zmh .zh2-h{color:#fff!important}
+html[data-zmtheme=dark] #zmh :is(.zh2-k,.zh2-t){color:var(--zd-mu)!important}
+html[data-zmtheme=dark] #zmh .zh2-card{background:rgba(34,34,39,.96)!important}
+html[data-zmtheme=dark] #zmh .zh2-card b{color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmh .zh2-card img{background:#fff!important}
+
+/* zmcat : nos categories a l'affiche */
+html[data-zmtheme=dark] #zmcat{background:#18181b!important}
+html[data-zmtheme=dark] #zmcat h2{color:#fff!important}
+html[data-zmtheme=dark] #zmcat a{color:#d9d9df!important}
+html[data-zmtheme=dark] #zmcat .zc-nav button{background:var(--zd-s2)!important;color:var(--zd-tx)!important}
+
+/* zmb : texte sous la banniere de rayon */
+html[data-zmtheme=dark] #zmb-d{color:#cfcfd6!important}
+html[data-zmtheme=dark] #zmb-d.zmb-soon{background:#2a2419!important}
+
+/* zmp : fiche produit (retour, onglets, similaires) */
+html[data-zmtheme=dark] :is(#zmp,#zmp-rel){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmp :is(.zp-tab.on,h3.zp-h,.zp-pane p b,b,td,th,p,li),html[data-zmtheme=dark] #zmp-rel :is(h2,b){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmp .zp-tab:not(.on){color:var(--zd-mu)!important}
+html[data-zmtheme=dark] #zmp td:first-child{background:var(--zd-s2)!important}
+html[data-zmtheme=dark] #zmp td{border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] #zmp :is(.zp-pane p.zp-li i,ul.zp-ok i){background:rgba(255,153,0,.16)!important}
+html[data-zmtheme=dark] :is(#zmp,#zmp-rel) .zp-card{background:var(--zd-s1)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] :is(#zmp,#zmp-rel) .zp-t{color:var(--zd-tx)!important}
+html[data-zmtheme=dark] :is(#zmp,#zmp-rel) .zp-img img{background:#fff!important}
+html[data-zmtheme=dark] #zmp-back{background:var(--zd-s2)!important;color:var(--zd-tx)!important}
+
+/* zmy : fil d'Ariane et barre d'achat du telephone */
+html[data-zmtheme=dark] .zmy-bc a{color:#c3c3cb!important}
+html[data-zmtheme=dark] .zmy-bc .zy-cur{color:#8e8e98!important}
+html[data-zmtheme=dark] #zmy-buy{background:var(--zd-s1)!important;box-shadow:0 -4px 14px rgba(0,0,0,.5)!important}
+html[data-zmtheme=dark] #zmy-buy .zy-p small{color:var(--zd-mu)!important}
+html[data-zmtheme=dark] #zmy-buy .zy-add{background:#34343a!important}
+
+/* zmo : commande WhatsApp et fenetres d'information */
+html[data-zmtheme=dark] #zmo-p{background:var(--zd-s1)!important;color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmo-p :is(input[type=text],input[type=tel],select,textarea){background:var(--zd-s2)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] #zmo-p :is(label,p,b,h3,td,span):not(.zo-h *){color:var(--zd-tx)}
+html[data-zmtheme=dark] #zmo-p .zo-err{background:#3b201e!important;color:#ffb8ae!important}
+
+/* zmdlv : tarifs de livraison */
+html[data-zmtheme=dark] #zmdlv{background:var(--zd-s1)!important}
+html[data-zmtheme=dark] #zmdlv .zd-srch input{background:var(--zd-s2)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] #zmdlv thead th{background:#2b261d!important;color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmdlv tbody td{color:#dcdce2!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] #zmdlv tbody tr:nth-child(even){background:#202024!important}
+html[data-zmtheme=dark] #zmdlv tbody tr:hover{background:#2b261d!important}
+html[data-zmtheme=dark] #zmdlv :is(.zd-n,.zd-p2){color:var(--zd-tx)!important}
+html[data-zmtheme=dark] #zmdlv .zd-ft{background:#2c1f1f!important;color:#f3c1c1!important}
+
+/* zmAcct (.zmx) : suivi de colis / mon espace */
+html[data-zmtheme=dark] .zmx{background:var(--zd-s1)!important;color:var(--zd-tx)!important}
+html[data-zmtheme=dark] .zmx :is(input[type=text],input[type=tel],select){background:var(--zd-s2)!important;color:var(--zd-tx)!important;border-color:var(--zd-bd)!important}
+html[data-zmtheme=dark] .zmx :is(.zx-hint,.zx-l){color:var(--zd-mu)!important}
+html[data-zmtheme=dark] .zmx .zx-ghost{background:var(--zd-s2)!important;color:var(--zd-tx)!important}
+html[data-zmtheme=dark] .zmx :is(.zx-est,.zx-chip){background:#2b261d!important}
+html[data-zmtheme=dark] .zmx .zx-ft{background:#202024!important;color:#c3c3cb!important}
