@@ -2490,7 +2490,10 @@ try{
     b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); toggle(); }); return b; }
   function buttons(){
     var d=document.querySelector('.block-header-layout-desktop');
-    if(d && !d.querySelector('.zmtheme-btn')) d.appendChild(make('zmt-d'));
+    if(d){ var bd=d.querySelector('.zmtheme-btn'); if(!bd){ bd=make('zmt-d'); d.appendChild(bd); }
+      // toujours juste apres la derniere pastille (Suivi colis, Mon espace, Tarifs livraison), meme si elles arrivent apres
+      var acts=d.querySelectorAll('.zm-act'), last=acts[acts.length-1];
+      if(last && last.nextElementSibling!==bd) last.parentNode.insertBefore(bd, last.nextSibling); }
     var m=document.querySelector('.block-header-layout-mobile .zml-lang');
     if(m && !m.querySelector('.zmtheme-btn')) m.appendChild(make('zmt-m'));
     var all=document.querySelectorAll('.zmtheme-btn'); for(var i=0;i<all.length;i++) paint(all[i]);
