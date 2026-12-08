@@ -60,5 +60,12 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   Instagram en `sameAs`, téléphone, zone servie = Algérie). **Aucune adresse ni ville** : règle du propriétaire
   (2026-12-02), qui vaut pour tout le site (pas de « Au départ de … » ; seules restent les listes de wilayas de destination).
 
+- `38-zmtheme` (.css + .js) : interface sombre au choix du visiteur. Bouton lune/soleil dans l'en-tête (ordinateur :
+  après « Tarifs livraison » ; téléphone : dans la pastille FR | AR). Choix gardé dans `localStorage` (`zm-theme`),
+  toutes pages et onglets. Règles sous `html[data-zmtheme=dark]` (sans elles, site inchangé), plus un style injecté
+  dans les cadres (rangées, cartes de confiance, catalogue, barre de recherche). Ne changent pas : en-tête orange,
+  bandeau du haut, bannières, pied de page, boutons/prix orange, photos produit (sur fond blanc).
+  **Nouveau bloc avec un fond blanc ou un texte sombre ? Ajouter sa règle sombre dans 38-zmtheme.css.**
+
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
-zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zs.
+zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zs.
