@@ -16,6 +16,9 @@ html[data-zmtheme=dark] .zmtheme-btn.zmt-m{color:#141414}
 /* fond des pages : seuls les blocs blancs deviennent sombres (le pied de page orange ne change pas) */
 html[data-zmtheme=dark] body{background:var(--zd-bg)!important}
 html[data-zmtheme=dark] .block-background[style*="rgb(255, 255, 255)"]{background-color:var(--zd-bg)!important}
+/* Hostinger fait un fondu de 0,3 s sur le fond des blocs (.transition-with-bg) : sans lui, pas d'eclair blanc au chargement.
+   On garde son astuce de hauteur (height 1ms linear 999s). */
+html[data-zmtheme=dark] .transition-with-bg{transition:height 1ms linear 999s!important}
 html[data-zmtheme=dark] :is(input,select,textarea){color-scheme:dark}
 
 /* textes natifs Hostinger, seulement dans les blocs a fond blanc */
