@@ -23,6 +23,16 @@ vit ici, découpé en petits fichiers dans `src/`.
    Custom code dans Hostinger, Save, Update website (≈ 1 min avant d'être en ligne).
 4. `python -I verifier_live.py` doit afficher « OK ».
 
+Si l'éditeur Hostinger se fige (machine chargée, 2026-12-11), on peut faire l'étape 3 sans l'ouvrir. On utilise ses
+propres appels depuis une page légère du même site (`https://builder.hostinger.com/appVersion.json`) :
+- `GET /api/builder-backend/v3/sites/<id>` pour lire le site ;
+- `POST /api/builder-backend/v3/sites/site` avec `{siteId, data, clientTimestamp, flags}` pour enregistrer (409 = enregistré
+  ailleurs entre-temps). Le commit se change dans `meta.customMeta`, `meta.customHeadElements` et `meta.customBodyElements` ;
+- `POST /api/builder-backend/v3/publish/republish/hostinger` avec `{siteId}` pour publier, puis suivre `sites/astro-publish-status/<id>`.
+
+Fermer d'abord tout onglet de l'éditeur (il enregistre tout seul après chargement), et vérifier par une comparaison
+que seuls les champs voulus changent. Détails : mémoire `hostinger-builder-api-save`.
+
 Retour arrière : remettre dans le Custom code les lignes d'un commit précédent (`python -I custom_code.py <commit>`).
 Une URL avec un commit précis ne change jamais. En dernier recours, `custom-code-inline-2026-11-30.html` est la copie
 exacte de l'ancien Custom code collé (≈ 259 000 caractères).
