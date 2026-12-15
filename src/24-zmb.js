@@ -65,6 +65,9 @@
     'pcol_01M9K2Q6YGPXAX6XZJ9H5GPSCS':['r','1621905251918-48416bd8575a','center','Accessoires de câblage','Connecteurs à visser et connecteurs rapides pour raccorder et isoler vos fils électriques, en lots de 100 pièces.','ملحقات التوصيل','موصلات لولبية وموصلات سريعة لربط الأسلاك الكهربائية وعزلها، في علب من 100 قطعة.'],
     'pcol_01M9K2Q83Z4HGACYKDYHM2C5XM':['r','1564226591723-659ff3852b2a','center','Cordes','Cordes torsadées en polypropylène, de plusieurs diamètres et longueurs, pour attacher, tirer et arrimer.','حبال','حبال مجدولة من البولي بروبيلين بأقطار وأطوال مختلفة للربط والشدّ والتثبيت.'],
     'pcol_01M9K7553DN34330S352AXPKFX':['r','1670645948769-aee9ff92d59f','center','Sculpture, gravure et cuir','Ciseaux à bois à lame tranchante pour la menuiserie et la sculpture, du dégrossissage à la finition.','نحت وحفر وجلد','أزاميل خشب بشفرة حادّة للنجارة والنحت، من التشكيل الأوّلي إلى التشطيب.'],
+    'pcol_01M9Q9JMVW8JT2C5W7KJ3256FM':['r','1564226591723-659ff3852b2a','center','Poulies et accessoires de portail','Poulies doubles pour portails coulissants, en plusieurs diamètres, pour un portail qui glisse facilement sur son rail.','بكرات وملحقات البوابات','بكرات مزدوجة للبوابات المنزلقة بأقطار مختلفة، لبوابة تنزلق بسهولة على سكّتها.'],
+    'pcol_01M9Q9JGMBXSXQTT47T47NPQZK':['r','1770763233593-74dfd0da7bf0','center','Débroussailleuses','Disques, têtes à fil et fils nylon pour débroussailleuse, pour couper les herbes hautes et les broussailles.','آلات قصّ الأعشاب','أقراص ورؤوس خيط وخيوط نايلون لآلات قصّ الأعشاب، لقصّ الأعشاب العالية والأحراش.'],
+    'pcol_01M9Q9JDBPJZJ6XP4FHC0B46K0':['r','1774365294150-5d6051b6c53a','center','Arrosage','Enrouleurs, dévidoirs et tuyaux pour arroser le jardin et nettoyer les extérieurs.','الري','بكرات وخراطيم لسقي الحديقة وتنظيف الفضاءات الخارجية.'],
   };
   window.__zmbC=C; /* lu par zmy (fil d'Ariane) */
   /* rayons a venir: une photo par section du menu (index zmr), le nom vient de l'URL */
