@@ -33,6 +33,12 @@ propres appels depuis une page légère du même site (`https://builder.hostinge
 Fermer d'abord tout onglet de l'éditeur (il enregistre tout seul après chargement), et vérifier par une comparaison
 que seuls les champs voulus changent. Détails : mémoire `hostinger-builder-api-save`.
 
+- **Réponse 401** : la session Hostinger de Chrome a expiré. Ouvrir `https://hpanel.hostinger.com/` dans le même onglet,
+  attendre, puis revenir à la page légère : le 2026-12-15, la session s'est renouvelée ainsi, sans mot de passe. Si une
+  page de connexion s'affiche, c'est au propriétaire de se connecter.
+- **Contrôle du menu Catégories** : le faire dans un vrai onglet Chrome. Dans un panneau de navigateur masqué, les cadres
+  du menu ne se chargent pas, et le menu paraît vide à tort (2026-12-15).
+
 Retour arrière : remettre dans le Custom code les lignes d'un commit précédent (`python -I custom_code.py <commit>`).
 Une URL avec un commit précis ne change jamais. En dernier recours, `custom-code-inline-2026-11-30.html` est la copie
 exacte de l'ancien Custom code collé (≈ 259 000 caractères).
