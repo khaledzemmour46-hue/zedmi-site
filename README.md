@@ -83,5 +83,13 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   bandeau du haut, bannières, pied de page, boutons/prix orange, photos produit (sur fond blanc).
   **Nouveau bloc avec un fond blanc ou un texte sombre ? Ajouter sa règle sombre dans 38-zmtheme.css.**
 
+- `39-zmas` (.css + .js, 2026-12-17) : assistant virtuel. L'avatar `#zma` (bloc 19) ouvre une fenêtre de discussion (`#zmas`) :
+  questions toutes prêtes, recherche dans les 742 produits, prix, livraison par wilaya, suivi, commande, WhatsApp.
+  Les réponses viennent du robot du magasin (`Desktop\Zedmi-Toolz-Auto-Reply`, Cloudflare, gratuit), adresse `POST /site` :
+  **prix et tarifs viennent de la boutique et de la table ZR, jamais de l'IA**. S'il ne répond pas, la fenêtre propose WhatsApp
+  et « Tarifs livraison ». Le produit de la page se lit dans `currentPageId` (la page porte les 742 `productId` : prendre le
+  premier donne un autre produit). Pour l'arrêter sans toucher au site : « إيقاف الموقع » au robot Telegram.
+  La discussion reste dans `sessionStorage` (`zmas-v1`).
+
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
-zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zs.
+zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zmas, zs.
