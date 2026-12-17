@@ -2878,7 +2878,7 @@ try{
     s.appendChild(el('span',null,x[0])); m.innerHTML=MORE; s.appendChild(m); a.innerHTML=x[1];
     (q.plus||[]).forEach(function(p){
       if(p==='rates') a.appendChild(rates());
-      if(p==='track' && window.zmOpenTrack){ var k=button('fq-b',t.track); k.addEventListener('click',function(e){ e.stopPropagation(); leave(); window.zmOpenTrack(window.innerWidth>700?document.querySelector('.zmfaq-btn'):null); }); b.appendChild(k); }
+      if(p==='track' && window.zmOpenTrack){ var k=button('fq-b',t.track); k.addEventListener('click',function(e){ e.stopPropagation(); leave(); var h=[].filter.call(document.querySelectorAll('.zm-act,.zmfaq-btn'),function(x){ return x.getClientRects().length; }); window.zmOpenTrack(h[h.length-1]||{ownerDocument:document, getBoundingClientRect:function(){ return {bottom:70, left:window.innerWidth/2, width:0}; }}); }); b.appendChild(k); }
       if(p==='ask' && window.zmAsk) b.appendChild(ask());
     });
     if(x[2]) b.appendChild(waLink(t.wa,x[2]));

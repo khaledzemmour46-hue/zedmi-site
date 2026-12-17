@@ -80,6 +80,10 @@ html.zmfaq-on{overflow:hidden}
 .block-header-layout-desktop{gap:8px!important}
 .block-header-layout-desktop :is(.zm-act,.zmfaq-btn){padding:9px 10px;font-size:14.5px}
 }
+/* tablettes couchees (1024 px) : sans la pastille l'en-tete tient dans la page ; la FAQ reste dans la bande, le pied de page et l'assistant */
+@media (max-width:1099px){
+.zmfaq-btn{display:none}
+}
 /* bande de l'accueil, sous les quatre cartes de confiance (memes couleurs) */
 .zmfaq-bar{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:calc(100% - 16px);margin:0 8px 18px;padding:12px 16px;border:1px solid #f0e3c8;border-radius:12px;background:#fffaf0;color:#1b1b1b;text-decoration:none;font-family:Arial,Tahoma,sans-serif;text-align:start;transition:border-color .2s}
 .zmfaq-bar:hover{border-color:#FF9900}

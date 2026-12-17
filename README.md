@@ -95,7 +95,7 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   (français, arabe, darija), prix et délai de livraison par wilaya, boutons suivi, assistant et WhatsApp.
   **Tout passe par l'adresse** : `#faq` ouvre la fenêtre, `#faq-livraison` (ou `commander`, `paiement`, `suivi`, `retour`, `produits`)
   l'ouvre sur un thème, Retour la ferme. Un simple lien `href="#faq"` suffit donc partout, et l'adresse peut s'envoyer à un client.
-  Entrées : pastille « FAQ » de l'en-tête (ordinateur), bande sous les cartes de confiance (accueil), pied de page (28-zmo), onglet
+  Entrées : pastille « FAQ » de l'en-tête (écrans ≥ 1100 px), bande sous les cartes de confiance (accueil), pied de page (28-zmo), onglet
   « Livraison & paiement » des fiches (26-zmp), assistant (39-zmas). Les textes sont en haut du fichier, en français et en arabe.
   Les prix viennent de `window.zmRates` (14-zmdlv) ; **les délais sont aussi dans `src/delivery.js` du robot : changer les deux**.
   Le bloc resserre l'en-tête sous 1500 px et enlève ce qui ne tient pas du bandeau : le numéro 0556676694 y était coupé.
