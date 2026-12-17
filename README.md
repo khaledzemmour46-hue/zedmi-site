@@ -91,5 +91,15 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   premier donne un autre produit). Pour l'arrêter sans toucher au site : « إيقاف الموقع » au robot Telegram.
   La discussion reste dans `sessionStorage` (`zmas-v1`).
 
+- `40-zmfaq` (.css + .js, 2026-12-17) : « Questions fréquentes » / « الأسئلة الشائعة ». 20 questions en 6 thèmes, recherche
+  (français, arabe, darija), prix et délai de livraison par wilaya, boutons suivi, assistant et WhatsApp.
+  **Tout passe par l'adresse** : `#faq` ouvre la fenêtre, `#faq-livraison` (ou `commander`, `paiement`, `suivi`, `retour`, `produits`)
+  l'ouvre sur un thème, Retour la ferme. Un simple lien `href="#faq"` suffit donc partout, et l'adresse peut s'envoyer à un client.
+  Entrées : pastille « FAQ » de l'en-tête (ordinateur), bande sous les cartes de confiance (accueil), pied de page (28-zmo), onglet
+  « Livraison & paiement » des fiches (26-zmp), assistant (39-zmas). Les textes sont en haut du fichier, en français et en arabe.
+  Les prix viennent de `window.zmRates` (14-zmdlv) ; **les délais sont aussi dans `src/delivery.js` du robot : changer les deux**.
+  Le bloc resserre l'en-tête sous 1500 px et enlève ce qui ne tient pas du bandeau : le numéro 0556676694 y était coupé.
+
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
-zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zmas, zs.
+zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zmas, zmfaq, zs.
+Fonctions offertes aux autres blocs : `zmEvery`, `zmOpenTrack(bouton)`, `zmOpenAcc(bouton)`, `zmAsk()` (ouvre l'assistant), `zmRates`.

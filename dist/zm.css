@@ -588,3 +588,102 @@ body.zmo-cart :is(#zmas,#zmas-tip){display:none!important}
 body.zmas-open #zma{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){#zmas .as-d i{animation:none;opacity:.6}}
+
+/* ==== 40-zmfaq.css ==== */
+/* 40-zmfaq (2026-12-17) : questions frequentes (40-zmfaq.js) : fenetre #zmfaq, pastille de l'en-tete, bande de l'accueil */
+#zmfaq{--fq-bg:#fff;--fq-tx:#1b1f23;--fq-mu:#5d666f;--fq-bd:#dfe3e7;--fq-in:#f5f6f7;--fq-lk:#a15800;--fq-fo:#03686a}
+html[data-zmtheme=dark] #zmfaq{--fq-bg:var(--zd-s1);--fq-tx:var(--zd-tx);--fq-mu:var(--zd-mu);--fq-bd:var(--zd-bd);--fq-in:var(--zd-s2);--fq-lk:#FFB347;--fq-fo:#FFB347;color-scheme:dark}
+html.zmfaq-on{overflow:hidden}
+#zmfaq{position:fixed;inset:0;width:min(760px,calc(100vw - 48px));height:min(780px,calc(100vh - 48px));max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:var(--fq-bg);color:var(--fq-tx);box-shadow:0 18px 60px rgba(0,0,0,.4);overflow:hidden;font:400 16px/1.6 Lato,Tahoma,Arial,sans-serif;text-align:start;z-index:2147482800}
+#zmfaq[open]{display:flex;flex-direction:column;animation:zmfaq-in .18s ease-out}
+#zmfaq::backdrop{background:rgba(0,0,0,.55)}
+@keyframes zmfaq-in{from{opacity:0;transform:translateY(10px)}}
+#zmfaq *{box-sizing:border-box;font-family:inherit}
+#zmfaq [hidden]{display:none!important}
+#zmfaq .fq-h{flex:none;display:flex;align-items:center;gap:12px;padding:12px;padding-inline-start:22px;background:#FF9900;color:#111}
+#zmfaq h2{flex:1;margin:0;font-size:21px;line-height:1.25;font-weight:800;color:#111;letter-spacing:0;text-transform:none}
+#zmfaq .fq-x{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#zmfaq .fq-x:hover{background:rgba(0,0,0,.12)}
+#zmfaq .fq-x svg{width:22px;height:22px}
+#zmfaq .fq-f{flex:none;padding:16px 22px 0}
+#zmfaq input{display:block;width:100%;height:46px;margin:0;padding:0 16px;border:1.5px solid var(--fq-bd);border-radius:10px;background:var(--fq-bg);color:var(--fq-tx);font-size:16px;outline:0;-webkit-appearance:none;appearance:none}
+#zmfaq input::placeholder{color:var(--fq-mu);opacity:1}
+#zmfaq input:focus{border-color:#FF9900;box-shadow:0 0 0 2px rgba(255,153,0,.35)}
+#zmfaq .fq-c{position:relative;display:flex;gap:8px;overflow-x:auto;margin:0 -22px;padding:12px 22px;border-bottom:1px solid var(--fq-bd);scrollbar-width:none}
+#zmfaq .fq-c::-webkit-scrollbar{display:none}
+#zmfaq .fq-c button{flex:none;min-height:38px;padding:6px 14px;border:1.5px solid var(--fq-bd);border-radius:20px;background:var(--fq-bg);color:var(--fq-tx);font-size:14.5px;font-weight:700;line-height:1.2;cursor:pointer}
+#zmfaq .fq-c button:hover{border-color:#FF9900}
+#zmfaq .fq-c button[aria-pressed=true]{background:#FF9900;border-color:#FF9900;color:#111}
+#zmfaq .fq-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 22px;outline:0}
+#zmfaq h3{margin:20px 0 4px;font-size:17px;line-height:1.3;font-weight:800;color:var(--fq-lk);letter-spacing:0}
+#zmfaq details{border-bottom:1px solid var(--fq-bd)}
+#zmfaq summary{display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 0;cursor:pointer;list-style:none;font-weight:700;line-height:1.4;-webkit-tap-highlight-color:transparent}
+#zmfaq summary::-webkit-details-marker{display:none}
+#zmfaq summary span{flex:1}
+#zmfaq summary i{flex:none;display:flex;color:var(--fq-mu);transition:transform .18s}
+#zmfaq summary i svg{width:20px;height:20px}
+#zmfaq summary:hover span{color:var(--fq-lk)}
+#zmfaq details[open] summary i{transform:rotate(180deg)}
+#zmfaq .fq-a{padding:0 0 18px;max-width:62ch}
+#zmfaq .fq-a p{margin:0 0 8px}
+#zmfaq .fq-a ol{margin:0 0 8px;padding:0;padding-inline-start:22px;list-style:decimal}
+#zmfaq .fq-a li{margin:0 0 6px;padding-inline-start:4px}
+#zmfaq .fq-a a:not(.fq-b){color:var(--fq-lk);font-weight:700}
+#zmfaq .fq-d{display:flex;flex-wrap:wrap;gap:8px}
+#zmfaq .fq-a .fq-d{margin-top:12px}
+#zmfaq .fq-b{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:1.5px solid #FF9900;border-radius:10px;background:var(--fq-bg);color:var(--fq-tx);font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
+#zmfaq .fq-b:hover{background:#FF9900;color:#111}
+#zmfaq .fq-b.wa{background:#0f7a41;border-color:#0f7a41;color:#fff}
+#zmfaq .fq-b.wa:hover{background:#0b6334;border-color:#0b6334;color:#fff}
+#zmfaq .fq-r{margin:10px 0 0;padding:14px;border-radius:12px;background:var(--fq-in)}
+#zmfaq select{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid #FF9900;border-radius:10px;background:var(--fq-bg);color:var(--fq-tx);font-size:16px}
+#zmfaq dl{display:none;margin:12px 0 0}
+#zmfaq .fq-r.on dl{display:block}
+#zmfaq dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--fq-bd)}
+#zmfaq dt{margin:0;font-weight:400}
+#zmfaq dd{margin:0;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
+#zmfaq .fq-a .fq-n{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--fq-mu)}
+#zmfaq .fq-0{margin:26px 0;color:var(--fq-mu)}
+#zmfaq .fq-e{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:12px 22px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--fq-bd);background:var(--fq-in);font-weight:700}
+#zmfaq :is(button,a,select,summary):focus-visible{outline:3px solid var(--fq-fo);outline-offset:2px}
+#zmfaq summary:focus-visible{outline-offset:-3px;border-radius:8px}
+@media (max-width:700px){
+#zmfaq{width:100vw;height:100vh;height:100dvh;border-radius:0}
+#zmfaq .fq-h{padding:6px;padding-inline-start:16px}
+#zmfaq .fq-f{padding:12px 16px 0}
+#zmfaq .fq-c{margin:0 -16px;padding:10px 16px}
+#zmfaq .fq-l{padding:0 16px 20px}
+#zmfaq .fq-e{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px}
+#zmfaq .fq-e span{width:100%;line-height:1.3}
+#zmfaq .fq-e .fq-d{width:100%;flex-wrap:nowrap}
+#zmfaq .fq-e .fq-b{flex:1 1 auto}
+}
+/* pastille de l'en-tete, sœur de « Tarifs livraison » (.zm-act, 01-base.css) */
+.zmfaq-btn{display:none}
+@media (min-width:921px){
+.zmfaq-btn{order:3!important;flex:0 0 auto;display:inline-flex;align-items:center;background:#fff;color:#FF9900!important;font-size:16px;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:99px;white-space:nowrap}
+}
+/* ordinateurs portables : les pastilles se serrent un peu pour laisser le numero de telephone entier */
+@media (min-width:921px) and (max-width:1500px){
+.block-header-layout-desktop{gap:10px!important}
+.block-header-layout-desktop :is(.zm-act,.zmfaq-btn){padding:9px 12px;font-size:15px}
+}
+@media (min-width:921px) and (max-width:1300px){
+.block-header-layout-desktop{gap:8px!important}
+.block-header-layout-desktop :is(.zm-act,.zmfaq-btn){padding:9px 10px;font-size:14.5px}
+}
+/* bande de l'accueil, sous les quatre cartes de confiance (memes couleurs) */
+.zmfaq-bar{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:calc(100% - 16px);margin:0 8px 18px;padding:12px 16px;border:1px solid #f0e3c8;border-radius:12px;background:#fffaf0;color:#1b1b1b;text-decoration:none;font-family:Arial,Tahoma,sans-serif;text-align:start;transition:border-color .2s}
+.zmfaq-bar:hover{border-color:#FF9900}
+.zmfaq-bar:focus-visible{outline:3px solid #03686a;outline-offset:2px}
+.zmfaq-bar i{flex:none;width:34px;height:34px;border-radius:50%;background:#FF9900;color:#111;display:flex;align-items:center;justify-content:center}
+.zmfaq-bar i svg{width:21px;height:21px}
+.zmfaq-bar span{flex:1;min-width:0}
+.zmfaq-bar b{display:block;font-size:15px;line-height:1.35;font-weight:800}
+.zmfaq-bar em{display:block;font-style:normal;font-size:13px;line-height:1.4;color:#5f5a50}
+.zmfaq-bar>svg{flex:none;width:20px;height:20px;transform:rotate(-90deg);color:#8a5200}
+.zmfaq-bar[dir=rtl]>svg{transform:rotate(90deg)}
+html[data-zmtheme=dark] .zmfaq-bar{background:#201c15;border-color:#3d3222;color:#f0f0f3}
+html[data-zmtheme=dark] .zmfaq-bar em{color:#b4b4bd}
+html[data-zmtheme=dark] .zmfaq-bar>svg{color:#FFB347}
+@media (prefers-reduced-motion:reduce){#zmfaq[open]{animation:none}#zmfaq summary i{transition:none}}

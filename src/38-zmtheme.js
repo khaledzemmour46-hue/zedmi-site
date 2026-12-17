@@ -61,8 +61,8 @@
   function buttons(){
     var d=document.querySelector('.block-header-layout-desktop');
     if(d){ var bd=d.querySelector('.zmtheme-btn'); if(!bd){ bd=make('zmt-d'); d.appendChild(bd); }
-      // toujours juste apres la derniere pastille (Suivi colis, Mon espace, Tarifs livraison), meme si elles arrivent apres
-      var acts=d.querySelectorAll('.zm-act'), last=acts[acts.length-1];
+      // toujours juste apres la derniere pastille (Suivi colis, Mon espace, Tarifs livraison, FAQ), meme si elles arrivent apres
+      var acts=d.querySelectorAll('.zm-act,.zmfaq-btn'), last=acts[acts.length-1];
       if(last && last.nextElementSibling!==bd) last.parentNode.insertBefore(bd, last.nextSibling); }
     var m=document.querySelector('.block-header-layout-mobile .zml-lang');
     if(m && !m.querySelector('.zmtheme-btn')) m.appendChild(make('zmt-m'));

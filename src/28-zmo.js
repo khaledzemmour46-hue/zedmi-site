@@ -156,13 +156,11 @@
   var INFO={
     fr:{
       qui:['Qui sommes-nous ?','<p><b>ZED Mi Toolz</b> est une boutique en ligne algérienne d\'outillage pour les professionnels et le bricolage : tournevis, pinces, clés et douilles, outillage à main et électroportatif.</p><p>Nous livrons dans toutes les wilayas desservies par <b>ZR Express</b>, à domicile ou au bureau, avec <b>paiement à la livraison</b>.</p><p>Notre équipe vous répond sur WhatsApp au <a href="https://wa.me/213556676694" target="_blank" rel="noopener">0556 67 66 94</a>, de 8 h à 18 h, 6 jours sur 7.</p>'],
-      ret:['Politique de retour','<p><b>Échange ou retour possible.</b> Si votre produit arrive endommagé, défectueux ou ne correspond pas à votre commande :</p><p>1. Contactez-nous sur <a href="https://wa.me/213556676694" target="_blank" rel="noopener">WhatsApp</a> dès la réception du colis.<br>2. Envoyez une photo du produit et votre numéro de suivi.<br>3. Nous vous indiquons la marche à suivre pour l\'échange ou le retour.</p><p>Gardez le produit et son emballage d\'origine en bon état.</p>'],
-      faq:['Questions fréquentes','<h3>Comment commander ?</h3><p>Ajoutez vos produits au panier, puis « Commander sur WhatsApp ». Votre commande s\'écrit toute seule, il suffit de l\'envoyer. Vous pouvez aussi cliquer sur n\'importe quel produit de la page d\'accueil.</p><h3>Combien coûte la livraison ?</h3><p>Le prix dépend de votre wilaya et du mode (domicile ou bureau ZR Express). Consultez le bouton « Tarifs livraison » en haut du site.</p><h3>Comment payer ?</h3><p>Vous payez à la livraison, à la réception du colis.</p><h3>Comment suivre mon colis ?</h3><p>Utilisez « Suivi colis » en haut du site avec le numéro de suivi ZR Express que nous vous envoyons.</p><h3>Un produit n\'est pas sur le site ?</h3><p>Demandez-le sur <a href="https://wa.me/213556676694" target="_blank" rel="noopener">WhatsApp</a> : nous vous disons s\'il est disponible.</p><h3>Puis-je échanger un produit ?</h3><p>Oui, voir notre politique de retour : contactez-nous sur WhatsApp dès la réception.</p>']
+      ret:['Politique de retour','<p><b>Échange ou retour possible.</b> Si votre produit arrive endommagé, défectueux ou ne correspond pas à votre commande :</p><p>1. Contactez-nous sur <a href="https://wa.me/213556676694" target="_blank" rel="noopener">WhatsApp</a> dès la réception du colis.<br>2. Envoyez une photo du produit et votre numéro de suivi.<br>3. Nous vous indiquons la marche à suivre pour l\'échange ou le retour.</p><p>Gardez le produit et son emballage d\'origine en bon état.</p>']
     },
     ar:{
       qui:['من نحن؟','<p><b>ZED Mi Toolz</b> متجر جزائري على الإنترنت لأدوات المحترفين والأشغال المنزلية: مفكّات، كمّاشات، مفاتيح ولقم، عدّة يدوية وأدوات كهربائية.</p><p>نوصّل إلى كل الولايات التي تخدمها <b>ZR Express</b>، إلى المنزل أو إلى المكتب، و<b>الدفع عند الاستلام</b>.</p><p>فريقنا يرد عليك في واتساب على الرقم <a href="https://wa.me/213556676694" target="_blank" rel="noopener">0556676694</a> من 8 صباحاً إلى 6 مساءً، 6 أيام في الأسبوع.</p>'],
-      ret:['سياسة الإرجاع','<p><b>الاستبدال أو الإرجاع ممكن.</b> إذا وصلك المنتج متضرراً أو معيباً أو غير مطابق لطلبك:</p><p>1. راسلنا على <a href="https://wa.me/213556676694" target="_blank" rel="noopener">واتساب</a> عند استلام الطرد.<br>2. أرسل صورة المنتج ورقم التتبّع.<br>3. نشرح لك خطوات الاستبدال أو الإرجاع.</p><p>احتفظ بالمنتج وتغليفه الأصلي في حالة جيدة.</p>'],
-      faq:['الأسئلة الشائعة','<h3>كيف أطلب؟</h3><p>أضف منتجاتك إلى السلة ثم اضغط «اطلب عبر واتساب». يُكتب طلبك تلقائياً وما عليك إلا إرساله. ويمكنك أيضاً الضغط على أي منتج في الصفحة الرئيسية.</p><h3>كم سعر التوصيل؟</h3><p>السعر حسب ولايتك وطريقة الاستلام (المنزل أو مكتب ZR Express). اطّلع على زر «أسعار التوصيل» أعلى الموقع.</p><h3>كيف أدفع؟</h3><p>الدفع عند الاستلام، عندما يصلك الطرد.</p><h3>كيف أتتبّع طردي؟</h3><p>استعمل «تتبّع الطرد» أعلى الموقع برقم تتبّع ZR Express الذي نرسله لك.</p><h3>منتج غير موجود في الموقع؟</h3><p>اطلبه على <a href="https://wa.me/213556676694" target="_blank" rel="noopener">واتساب</a> ونخبرك إن كان متوفراً.</p><h3>هل يمكن استبدال منتج؟</h3><p>نعم، انظر سياسة الإرجاع: راسلنا على واتساب عند الاستلام.</p>']
+      ret:['سياسة الإرجاع','<p><b>الاستبدال أو الإرجاع ممكن.</b> إذا وصلك المنتج متضرراً أو معيباً أو غير مطابق لطلبك:</p><p>1. راسلنا على <a href="https://wa.me/213556676694" target="_blank" rel="noopener">واتساب</a> عند استلام الطرد.<br>2. أرسل صورة المنتج ورقم التتبّع.<br>3. نشرح لك خطوات الاستبدال أو الإرجاع.</p><p>احتفظ بالمنتج وتغليفه الأصلي في حالة جيدة.</p>']
     }
   };
   function infoKind(a){
@@ -172,12 +170,12 @@
     if(/question|faq|الأسئلة|الاسئلة/.test(h+' '+t)) return 'faq';
     return null;
   }
-  function showInfo(k){ var c=INFO[isAR()?'ar':'fr'][k]; var b=modal(c[0]); var w=el('div','zo-info'); w.innerHTML=c[1]; b.appendChild(w); }
+  function showInfo(k){ if(k==='faq'){ location.hash='faq'; return; } /* 40-zmfaq */ var c=INFO[isAR()?'ar':'fr'][k]; var b=modal(c[0]); var w=el('div','zo-info'); w.innerHTML=c[1]; b.appendChild(w); }
   function hookInfo(doc){
     if(doc.__zmoInfo) return; doc.__zmoInfo=1;
     doc.addEventListener('click',function(e){
       var a=e.target&&e.target.closest&&e.target.closest('a'); if(!a) return;
-      var h=a.getAttribute('href')||''; if(/^https?:\/\/(?!zedmitoolz)/.test(h)) return;
+      var h=a.getAttribute('href')||''; if(/^https?:\/\/(?!zedmitoolz)/.test(h) || /^#./.test(h)) return;
       var k=infoKind(a); if(!k) return;
       if(!(h==='#' || /qui-sommes|politique-de-retour|questions-frequentes|faq/.test(h))) return;
       e.preventDefault(); e.stopPropagation(); showInfo(k);

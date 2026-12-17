@@ -130,13 +130,15 @@
       '<li><i>💵</i><span><b>الدفع عند الاستلام</b>: تدفع عندما يصلك الطرد.</span></li>'+
       '<li><i>📦</i><span><b>تتبّع الطرد</b> برقم التتبّع في أي وقت. <a class="zp-lk" href="#" data-zp="trk">تتبّع طردي</a></span></li>'+
       '<li><i>🔁</i><span><b>الاستبدال والإرجاع ممكن</b>. <a class="zp-lk" href="/ar/politique-de-retour">سياسة الإرجاع</a></span></li>'+
-      '<li><i>💬</i><span><b>سؤال عن هذا المنتج؟</b> <a class="zp-lk" target="_blank" rel="noopener" href="https://wa.me/213556676694?text='+encodeURIComponent('السلام عليكم، عندي سؤال عن: '+p.t)+'">راسلنا على واتساب</a></span></li></ul>'
+      '<li><i>💬</i><span><b>سؤال عن هذا المنتج؟</b> <a class="zp-lk" target="_blank" rel="noopener" href="https://wa.me/213556676694?text='+encodeURIComponent('السلام عليكم، عندي سؤال عن: '+p.t)+'">راسلنا على واتساب</a></span></li>'+
+      '<li><i>❓</i><span><a class="zp-lk" href="#faq">كل الأسئلة الشائعة</a></span></li></ul>'
       :
       '<ul class="zp-ok"><li><i>🚚</i><span><b>Livraison dans toutes les wilayas</b> par ZR Express, à domicile ou au bureau. <a class="zp-lk" href="#" data-zp="dlv">Tarifs par wilaya</a></span></li>'+
       '<li><i>💵</i><span><b>Paiement à la livraison</b> : vous payez à la réception du colis.</span></li>'+
       '<li><i>📦</i><span><b>Suivi du colis</b> avec votre numéro de suivi. <a class="zp-lk" href="#" data-zp="trk">Suivre mon colis</a></span></li>'+
       '<li><i>🔁</i><span><b>Échange et retour possibles</b>. <a class="zp-lk" href="/politique-de-retour">Politique de retour</a></span></li>'+
-      '<li><i>💬</i><span><b>Une question sur ce produit ?</b> <a class="zp-lk" target="_blank" rel="noopener" href="https://wa.me/213556676694?text='+encodeURIComponent('Bonjour ZED Mi Toolz, une question sur : '+p.t)+'">Écrivez-nous sur WhatsApp</a></span></li></ul>';
+      '<li><i>💬</i><span><b>Une question sur ce produit ?</b> <a class="zp-lk" target="_blank" rel="noopener" href="https://wa.me/213556676694?text='+encodeURIComponent('Bonjour ZED Mi Toolz, une question sur : '+p.t)+'">Écrivez-nous sur WhatsApp</a></span></li>'+
+      '<li><i>❓</i><span><a class="zp-lk" href="#faq">Toutes les questions fréquentes</a></span></li></ul>';
     var tabs=[['d',L.d,desc]]; if(spec) tabs.push(['c',L.c,spec]); tabs.push(['l',L.l,liv]);
     var sim=similar(D,p), simH='';
     if(sim.length){

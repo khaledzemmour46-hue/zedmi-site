@@ -10,13 +10,13 @@
     ar:{title:'المساعد الافتراضي', open:'المساعد الافتراضي: اسأل عن منتج أو عن التوصيل', tip:'تحوس على منتج ولا على سعر التوصيل؟ اكتب لي هنا',
       hello:'مرحبا بيك في Zedmi Toolz. اكتب واش راك تحوس، ولا اختار من هنا', page:'مرحبا بيك. إذا عندك سؤال على هذا المنتج اكتبو هنا', ph:'اكتب سؤالك هنا', send:'إرسال', close:'إغلاق',
       wa:'أكمل في واتساب', map:'افتح الخريطة', track:'تتبع الطرد', buy:'اشترِ الآن', wil:'اختر ولايتك', wait:'المساعد يكتب',
-      fail:'ما قدرتش نجاوبك دروك. اكتب لنا في واتساب ونجاوبوك', rates:'أسعار التوصيل', note:'أجوبة آلية من معلومات المحل.', priv:'الخصوصية',
+      fail:'ما قدرتش نجاوبك دروك. اكتب لنا في واتساب ونجاوبوك', rates:'أسعار التوصيل', faq:'الأسئلة الشائعة', note:'أجوبة آلية من معلومات المحل.', priv:'الخصوصية',
       waQ:'السلام عليكم، عندي سؤال من الموقع: ', waP:'المنتج: ', cur:' دج',
       chips:[['livraison','سعر التوصيل'],['commander','كيفاش نطلب'],['payer','كيفاش نخلص'],['suivre','تتبع الطرد'],['retour','التبديل والإرجاع']]},
     fr:{title:'Assistant virtuel', open:'Assistant virtuel : une question sur un produit ou la livraison', tip:'Un produit, un prix de livraison ? Écrivez-moi ici',
       hello:'Bienvenue chez Zedmi Toolz. Écrivez ce que vous cherchez, ou choisissez ici', page:'Bienvenue. Une question sur ce produit ? Écrivez-la ici', ph:'Écrivez votre question', send:'Envoyer', close:'Fermer',
       wa:'Continuer sur WhatsApp', map:'Ouvrir la carte', track:'Suivi colis', buy:'Acheter maintenant', wil:'Choisissez votre wilaya', wait:'L’assistant écrit',
-      fail:'Je n’arrive pas à répondre pour le moment. Écrivez-nous sur WhatsApp', rates:'Tarifs livraison', note:'Réponses automatiques, d’après les informations du magasin.', priv:'Confidentialité',
+      fail:'Je n’arrive pas à répondre pour le moment. Écrivez-nous sur WhatsApp', rates:'Tarifs livraison', faq:'Questions fréquentes', note:'Réponses automatiques, d’après les informations du magasin.', priv:'Confidentialité',
       waQ:'Bonjour, j’ai une question depuis le site : ', waP:'Produit : ', cur:' DA',
       chips:[['livraison','Prix de livraison'],['commander','Comment commander'],['payer','Paiement'],['suivre','Suivi colis'],['retour','Échange et retour']]}
   };
@@ -77,6 +77,7 @@
     var a=el('div','as-a'); t.chips.forEach(function(c){
       var b=button('as-b',c[1]); b.addEventListener('click',function(){ if(!busy) ask(c[1],{topic:c[0]}); }); a.appendChild(b);
     });
+    var f=button('as-b',t.faq); f.addEventListener('click',function(){ location.hash='faq'; }); a.appendChild(f); /* 40-zmfaq */
     m.appendChild(a); L.appendChild(m);
   }
   function show(m){
@@ -151,6 +152,7 @@
     if(on){ fit(); down(); if(!S.log.length) L.scrollTop=0; if(!narrow()) I.focus({preventScroll:true}); }
     else if(a) a.focus({preventScroll:true});
   }
+  window.zmAsk=function(){ toggle(true); };
   /* clavier du telephone : la fenetre reste dans la partie visible de l'ecran */
   function fit(){
     var v=window.visualViewport; if(!v||!P) return;
