@@ -62,7 +62,7 @@
 .zm-social a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:#fff;text-decoration:none;transition:width .25s ease,background-color .25s ease}
 .zm-social a svg{width:18px;height:18px;fill:currentColor;flex:none}
 .zm-social a:hover{width:48px}
-.zm-social .zm-fb{background:#365493}
+.social-icons a[href*="facebook.com"]{display:none!important}
 .zm-social .zm-ms{background:#0084ff}
 .zm-social .zm-wa{background:#25d366}
 .zm-social .zm-tt{background:#010101}
