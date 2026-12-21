@@ -60,3 +60,6 @@ body.zmo-cart :is(#zmas,#zmas-tip){display:none!important}
 body.zmas-open #zma{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){#zmas .as-d i{animation:none;opacity:.6}}
+#zmas .as-o{font-size:12px;font-weight:700;color:#03686a;margin:0 4px -4px}
+html[data-zmtheme=dark] #zmas .as-o{color:#5fd3d5}
+#zmas .owner .as-t{border:1.5px solid #03686a}

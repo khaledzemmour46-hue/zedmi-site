@@ -1,7 +1,9 @@
 /* 39-zmas (2026-12-17) : assistant virtuel. L'avatar #zma (19-zmm.js) ouvre une fenetre de discussion.
    Les reponses viennent du robot du magasin (projet Zedmi-Toolz-Auto-Reply sur Cloudflare, POST /site) : prix de la boutique,
    tarifs de livraison, texte du produit affiche. Rien n'est envoye avant que le visiteur ecrive ou choisisse une question.
-   La discussion reste dans sessionStorage (zmas-v1) : elle suit le visiteur de page en page et disparait avec l'onglet. */
+   La discussion reste dans sessionStorage (zmas-v1) : elle suit le visiteur de page en page et disparait avec l'onglet.
+   2026-12-21 : ce que l'assistant ne sait pas va au proprietaire (salle des operations du robot), plus vers WhatsApp ;
+   sa reponse revient dans cette fenetre (POST /site/replies, toutes les 15 s tant qu'une question attend, 3 h au plus). */
 (function(){
   if(window.__zmas) return; window.__zmas=1;
   var BOT='https://zedmi-auto-reply.zedmi-auto-reply.workers.dev', WA='213556676694', KEY='zmas-v1', CDN='https://cdn.zyrosite.com/';
@@ -10,13 +12,13 @@
     ar:{title:'المساعد الافتراضي', open:'المساعد الافتراضي: اسأل عن منتج أو عن التوصيل', tip:'تحوس على منتج ولا على سعر التوصيل؟ اكتب لي هنا',
       hello:'مرحبا بيك في Zedmi Toolz. اكتب واش راك تحوس، ولا اختار من هنا', page:'مرحبا بيك. إذا عندك سؤال على هذا المنتج اكتبو هنا', ph:'اكتب سؤالك هنا', send:'إرسال', close:'إغلاق',
       wa:'أكمل في واتساب', map:'افتح الخريطة', track:'تتبع الطرد', buy:'اشترِ الآن', wil:'اختر ولايتك', wait:'المساعد يكتب',
-      fail:'ما قدرتش نجاوبك دروك. اكتب لنا في واتساب ونجاوبوك', rates:'أسعار التوصيل', faq:'الأسئلة الشائعة', note:'أجوبة آلية من معلومات المحل.', priv:'الخصوصية',
+      fail:'ما قدرتش نجاوبك دروك، عاود جرّب بعد شوية', owner:'صاحب المحل', got:'وصلك رد من صاحب المحل', rates:'أسعار التوصيل', faq:'الأسئلة الشائعة', note:'أجوبة آلية من معلومات المحل.', priv:'الخصوصية',
       waQ:'السلام عليكم، عندي سؤال من الموقع: ', waP:'المنتج: ', cur:' دج',
       chips:[['livraison','سعر التوصيل'],['commander','كيفاش نطلب'],['payer','كيفاش نخلص'],['suivre','تتبع الطرد'],['retour','التبديل والإرجاع']]},
     fr:{title:'Assistant virtuel', open:'Assistant virtuel : une question sur un produit ou la livraison', tip:'Un produit, un prix de livraison ? Écrivez-moi ici',
       hello:'Bienvenue chez Zedmi Toolz. Écrivez ce que vous cherchez, ou choisissez ici', page:'Bienvenue. Une question sur ce produit ? Écrivez-la ici', ph:'Écrivez votre question', send:'Envoyer', close:'Fermer',
       wa:'Continuer sur WhatsApp', map:'Ouvrir la carte', track:'Suivi colis', buy:'Acheter maintenant', wil:'Choisissez votre wilaya', wait:'L’assistant écrit',
-      fail:'Je n’arrive pas à répondre pour le moment. Écrivez-nous sur WhatsApp', rates:'Tarifs livraison', faq:'Questions fréquentes', note:'Réponses automatiques, d’après les informations du magasin.', priv:'Confidentialité',
+      fail:'Je n’arrive pas à répondre pour le moment, réessayez dans un instant', owner:'Le magasin', got:'Le magasin vous a répondu', rates:'Tarifs livraison', faq:'Questions fréquentes', note:'Réponses automatiques, d’après les informations du magasin.', priv:'Confidentialité',
       waQ:'Bonjour, j’ai une question depuis le site : ', waP:'Produit : ', cur:' DA',
       chips:[['livraison','Prix de livraison'],['commander','Comment commander'],['payer','Paiement'],['suivre','Suivi colis'],['retour','Échange et retour']]}
   };
@@ -81,7 +83,8 @@
     m.appendChild(a); L.appendChild(m);
   }
   function show(m){
-    var t=T(), box=el('div','as-m'+(m.me?' me':''));
+    var t=T(), box=el('div','as-m'+(m.me?' me':'')+(m.owner?' owner':''));
+    if(m.owner) box.appendChild(el('small','as-o',t.owner));
     if(m.text){ var p=el('p','as-t',m.text); p.dir='auto'; box.appendChild(p); }
     if(m.me) return box;
     (m.products||[]).forEach(function(c){
@@ -133,13 +136,39 @@
       if(a.off) throw new Error('off');
       if(a.wilaya) S.wilaya=a.wilaya;
       return a;
-    }).catch(function(){ return {text:T().fail, actions:what.topic==='livraison'?['rates','wa']:['wa']}; }).then(function(a){
+    }).catch(function(){ return {text:T().fail, actions:what.topic==='livraison'?['rates']:[]}; }).then(function(a){
       clearTimeout(timer); busy=false; B.disabled=false; wait.remove();
+      if(a.human){ S.wait=Date.now(); save(); }
       var b=add({text:a.text, products:a.products, actions:a.actions, map:a.map, q:label, at:location.pathname});
       /* une longue reponse se lit depuis son debut */
       if(b.offsetHeight>L.clientHeight*.7) L.scrollTop=b.offsetTop-L.offsetTop-8; else down();
       if(!narrow() && S.open) I.focus({preventScroll:true});
     });
+  }
+
+  /* ---- les reponses du magasin : demandees tant qu'une question attend (3 h au plus) ---- */
+  var polling=false;
+  function poll(){
+    if(polling || !S.wait || document.hidden) return;
+    if(Date.now()-S.wait>3*3600e3){ S.wait=0; save(); return; }
+    polling=true;
+    fetch(BOT+'/site/replies',{method:'POST',body:JSON.stringify({visit:S.visit, after:S.after||0})}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(a){
+      var got=(a.replies||[]); if(!got.length) return;
+      got.forEach(function(x){
+        S.after=Math.max(S.after||0, x.id); var m={text:x.text, owner:1}; S.log.push(m);
+        if(P && P.isConnected) L.appendChild(show(m));
+      });
+      save();
+      if(P && P.isConnected && P.classList.contains('on')) down(); else notice();
+    }).catch(function(){}).then(function(){ polling=false; });
+  }
+  /* la reponse arrive fenetre fermee : une bulle qui l'ouvre */
+  function notice(){
+    if(!document.getElementById('zma')) return;
+    tip(false);
+    var t=T(); Q=el('div','on'); Q.id='zmas-tip'; Q.dir=isAR()?'rtl':'ltr';
+    var b=button('',t.got), x=button('as-x',t.close,X); b.addEventListener('click',function(){ toggle(true); }); x.addEventListener('click',function(){ tip(false); });
+    Q.appendChild(b); Q.appendChild(x); document.body.appendChild(Q);
   }
 
   /* ---- ouvrir, fermer ---- */
@@ -182,5 +211,5 @@
     }
     if(a.getAttribute('aria-label')!==T().open){ a.setAttribute('aria-label',T().open); a.title=T().title; }
   }
-  if(window.zmEvery) zmEvery(wire,600); else setInterval(wire,1500);
+  if(window.zmEvery){ zmEvery(wire,600); zmEvery(poll,15000); } else { setInterval(wire,1500); setInterval(poll,15000); }
 })();
