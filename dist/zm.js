@@ -66,6 +66,120 @@ try{
 })();
 }catch(e){ if(window.console) console.warn("zm bundle: 000-early.js", e); }
 
+/* ==== 001-zmdata.js ==== */
+try{
+// 001-zmdata (2026-12-23) : UN seul telechargement du catalogue de la boutique, partage par tous les blocs
+// (zmc, zmlien, zmp, zmy, zmo, zmrow, zmh). Avant : chaque bloc telechargeait le catalogue entier (1 712 produits,
+// ≈ 1,35 Mo compresses, ≈ 8 Mo de JSON) pendant que la page s'affichait, souvent 2 ou 3 fois : sur telephone, la photo
+// principale arrivait apres 11 s (mesure du 23/12 avec vitesse_site.py, demande du proprietaire via la session Methodologie).
+// Maintenant :
+//  - le telechargement part APRES l'affichage : la page Hostinger (Astro) dessine ses produits apres l'evenement
+//    « load » (hydratation des astro-island, appels a la boutique, puis images, parfois 3 s plus tard). On attend donc :
+//    « load » + plus aucune astro-island[ssr] + toutes les images visibles chargees + 2,5 s sans nouvelle image, feuille
+//    de style, script ni « plus grand element affiche » (au plus 20 s). Exception : un bloc qui en a besoin tout de
+//    suite (zmCatalogue(cb, true) : rangees de l'accueil qui arrivent a l'ecran) ;
+//  - un seul telechargement a la fois, fait dans un Worker : la lecture des 8 Mo de JSON ne bloque plus la page ;
+//  - garde 30 min dans localStorage (« zm-cat-v2 », toutes pages et onglets), en format compact SANS descriptions
+//    (la fiche produit lit sa propre description a part, un seul petit appel).
+// Usage : zmCatalogue(function(D){ ... }) ; D.p = [{id,t,st,s,m(prix DA),th,i[],c[],sku,ok}], D.c = {collection: titre},
+//         D.members() = {collection: [ids]}, D.bySlug(slug). zmCatalogue.peek() rend D s'il est deja la (sinon null).
+// Controle : window.__zmCatSrc = 'cache' | 'worker' | 'direct' (origine des donnees de la page), __zmCatT = arrivee (ms).
+(function(){
+  if(window.zmCatalogue) return;
+  var API='https://api-ecommerce.hostinger.com/store/scha_01M3931K9MMVP784KCNSDE98X3/';
+  var KEY='zm-cat-v2', TTL=1800000, PRE='https://cdn.zyrosite.com/cdn-ecommerce/';
+  var D=null, running=false, waiters=[], tries=0, late=false, lu=false;
+  // anciennes copies (une par bloc) : on libere la place
+  try{ ['zmp-v1','zmo-p1','zmc-data-v1','zmh-v1'].forEach(function(k){ sessionStorage.removeItem(k); }); localStorage.removeItem('zmrow-p1'); }catch(e){}
+
+  // Telechargement + lecture + compactage. Fonction autonome : envoyee telle quelle dans le Worker.
+  // Enregistrement compact : [id, titre, sous-titre (arabe), slug, prix DA, image, 2e image, collections, sku, affichable]
+  function work(API, PRE, done){
+    function short(u){ u=u||''; return u.indexOf(PRE)===0 ? u.slice(PRE.length) : u; }
+    function rec(p){
+      var v=(p.variants||[])[0]||{}, pr=(v.prices||[])[0]||{}, a=(pr.sale_amount!=null ? pr.sale_amount : pr.amount)||0;
+      var ims=(p.images||[]).map(function(x){ return x.url; }), th=p.thumbnail||ims[0]||'', i2='';
+      for(var k=0;k<ims.length;k++){ if(ims[k]!==th){ i2=ims[k]; break; } }
+      return [p.id, p.title||'', p.subtitle||'', p.slug||(p.seo_settings&&p.seo_settings.slug)||'', Math.round(a/100), short(th), short(i2),
+        (p.product_collections||[]).map(function(c){ return c.collection_id; }), v.sku||'', (p.is_available && p.purchasable!==false && th && a>0) ? 1 : 0];
+    }
+    function get(u){ return fetch(API+u).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+    var Q='&limit=500&exclude_types=subscription';
+    Promise.all([get('products?offset=0'+Q), get('collections')]).then(function(r){
+      var first=r[0].products||[], total=r[0].count||first.length, step=first.length, offs=[], all=first.map(rec);
+      for(var o=step; step && o<total; o+=step) offs.push(o);
+      return Promise.all(offs.map(function(o){ return get('products?offset='+o+Q).then(function(j){ return (j.products||[]).map(rec); }); }))
+        .then(function(rs){
+          rs.forEach(function(x){ all=all.concat(x); });
+          var cl=Array.isArray(r[1]) ? r[1] : ((r[1]&&r[1].collections)||[]), cols={};
+          cl.forEach(function(x){ cols[x.id]=x.title; });
+          done(JSON.stringify({v:2, t:Date.now(), c:cols, p:all}));
+        });
+    }).catch(function(){ done(''); });
+  }
+
+  function full(u){ return !u ? '' : (/^https?:/.test(u) ? u : PRE+u); }
+  function build(raw){
+    var p=raw.p.map(function(a){ var th=full(a[5]), i2=full(a[6]);
+      return {id:a[0], t:a[1], st:a[2], s:a[3], m:a[4], th:th, i:i2 ? [th,i2] : (th ? [th] : []), c:a[7], sku:a[8], ok:!!a[9]}; });
+    var d={t:raw.t, p:p, c:raw.c}, mem=null, slugs=null;
+    d.members=function(){ if(!mem){ mem={}; Object.keys(raw.c).forEach(function(id){ mem[id]=[]; });
+      p.forEach(function(x){ x.c.forEach(function(id){ (mem[id]=mem[id]||[]).push(x.id); }); }); } return mem; };
+    d.bySlug=function(s){ if(!slugs){ slugs={}; p.forEach(function(x){ slugs[x.s]=x; }); } return slugs[s]||null; };
+    return d;
+  }
+  // copie gardee (lue seulement quand un bloc la demande)
+  function cache(){
+    if(D || lu) return D; lu=true;
+    try{ var c=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(c && c.v===2 && c.p && c.p.length && Date.now()-c.t<TTL){ D=build(c); window.__zmCatSrc='cache'; window.__zmCatT=performance.now(); } }catch(e){}
+    return D;
+  }
+  function fin(s, src){
+    running=false; var raw=null; try{ raw=s ? JSON.parse(s) : null; }catch(e){}
+    if(!raw || !raw.p || !raw.p.length){ if(++tries<3) setTimeout(start, 15000*tries); return; }
+    try{ localStorage.setItem(KEY, s); }catch(e){}
+    D=build(raw); window.__zmCatSrc=src; window.__zmCatT=performance.now();
+    // un bloc par tache : pas de long blocage quand tous les blocs travaillent en meme temps
+    var w=waiters; waiters=[]; w.forEach(function(cb){ setTimeout(function(){ try{ cb(D); }catch(e){} }, 0); });
+  }
+  function start(){
+    if(cache() || running) return; running=true;
+    var wk=null;
+    try{ wk=new Worker(URL.createObjectURL(new Blob(['var work='+work+';onmessage=function(e){work(e.data[0],e.data[1],function(s){postMessage(s);});};'],
+      {type:'text/javascript'}))); }catch(e){ wk=null; }
+    if(!wk){ work(API, PRE, function(s){ fin(s,'direct'); }); return; }
+    var fait=false;
+    wk.onmessage=function(e){ if(fait) return; fait=true; try{ wk.terminate(); }catch(x){} fin(e.data,'worker'); };
+    wk.onerror=function(){ if(fait) return; fait=true; try{ wk.terminate(); }catch(x){} work(API, PRE, function(s){ fin(s,'direct'); }); };
+    wk.postMessage([API, PRE]);
+  }
+  // depart differe (voir en tete) : on regarde toutes les 300 ms si la page a fini de s'afficher
+  var t0=Date.now(), bouge=Date.now();
+  try{ new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){
+    if(/^(img|image|css|link|script)$/.test(e.initiatorType)) bouge=Date.now(); }); }).observe({type:'resource'}); }catch(e){}
+  try{ new PerformanceObserver(function(){ bouge=Date.now(); }).observe({type:'largest-contentful-paint', buffered:true}); }catch(e){}
+  function affichee(){
+    if(document.readyState!=='complete' || document.querySelector('astro-island[ssr]')) return false;
+    var ims=document.images, vh=window.innerHeight||800, vw=window.innerWidth||400;
+    for(var i=0;i<ims.length;i++){ var m=ims[i]; if(m.complete) continue;     // image a l'ecran pas encore arrivee
+      var r=m.getBoundingClientRect(); if(r.width && r.bottom>0 && r.top<vh && r.right>0 && r.left<vw) return false; }
+    return true;
+  }
+  (function guet(){
+    if((Date.now()-bouge>=2500 && affichee()) || Date.now()-t0>20000){ late=true; if(waiters.length) start(); return; }
+    setTimeout(guet, 300);
+  })();
+
+  window.zmCatalogue=function(cb, now){
+    if(cache()){ try{ cb(D); }catch(e){} return; }
+    waiters.push(cb);
+    if(now || late) start();
+  };
+  window.zmCatalogue.peek=function(){ return cache(); };
+})();
+}catch(e){ if(window.console) console.warn("zm bundle: 001-zmdata.js", e); }
+
 /* ==== 03-social.js ==== */
 try{
 // source: Custom code Hostinger, snapshot 2026-11-30, element 3
@@ -694,27 +808,11 @@ try{
 (function(){
   if (window.__zmc) return; window.__zmc = 1;
   var API = 'https://api-ecommerce.hostinger.com/store/scha_01M3931K9MMVP784KCNSDE98X3';
-  var CACHE = 'zmc-data-v1', SEC = 'zmc-section', D = null, busy = false;
+  var SEC = 'zmc-section', D = null, busy = false;
 
+  // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
   function charger() {
-    try { var c = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
-          if (c && Date.now() - c.t < 600000) { D = c; return Promise.resolve(); } } catch (e) {}
-    var prods = [];
-    function page(off) {
-      return fetch(API + '/products?offset=' + off + '&limit=200&exclude_types=subscription')
-        .then(function (r) { return r.json(); })
-        .then(function (j) { prods = prods.concat(j.products || []);
-          if ((j.products || []).length === 200 && off < 5000) return page(off + 200); });
-    }
-    return Promise.all([page(0), fetch(API + '/collections').then(function (r) { return r.json(); })])
-      .then(function (res) {
-        var m = {}, t = {};
-        (res[1].collections || []).forEach(function (c) { t[c.id] = c.title; m[c.id] = []; });
-        prods.forEach(function (p) { (p.product_collections || []).forEach(function (pc) {
-          (m[pc.collection_id] = m[pc.collection_id] || []).push(p.id); }); });
-        D = { t: Date.now(), m: m, title: t };
-        try { sessionStorage.setItem(CACHE, JSON.stringify(D)); } catch (e) {}
-      });
+    return new Promise(function (res) { window.zmCatalogue(function (C) { D = { t: C.t, m: C.members(), title: C.c }; res(); }); });
   }
 
   function catDe(a) { try { return new URL(a.href, location.href).searchParams.get('category'); } catch (e) { return null; } }
@@ -982,8 +1080,6 @@ try{
       return Math.round(a).toLocaleString('fr-FR').replace(/ | /g,' ')+(AR?' دج':' DA'); }catch(e){ return ''; }
   }
   function cards(el){
-    var K='zmh-v1', d=null;
-    try{ d=JSON.parse(sessionStorage.getItem(K)||'null'); if(d && Date.now()-d.t>600000) d=null; }catch(e){}
     var go=function(d){
       el.querySelectorAll('.zh2-s').forEach(function(sl){
         var list=(d.c[sl.getAttribute('data-cat')]||[]); if(!list.length) return;
@@ -994,18 +1090,18 @@ try{
         a.classList.add('ok');
       });
     };
-    if(d){ go(d); return; }
-    fetch(API+'/products'+q()+'offset=0&limit=200&exclude_types=subscription').then(function(r){ return r.json(); }).then(function(j){
+    // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
+    window.zmCatalogue(function(C){
       var c={}; S.forEach(function(s){ c[s.cat]=[]; });
-      (j.products||[]).forEach(function(p){
-        if(!p.thumbnail || p.is_available===false) return;
-        (p.product_collections||[]).forEach(function(pc){
-          if(c[pc.collection_id]) c[pc.collection_id].push({id:p.id,t:p.title,pr:price(p),img:'https://cdn.zyrosite.com/cdn-cgi/image/format=auto,w=300,h=300,fit=contain/'+p.thumbnail.replace(/^https:\/\/[^/]+\//,'')});
+      C.p.forEach(function(p){
+        if(!p.ok) return;
+        p.c.forEach(function(id){
+          if(c[id]) c[id].push({id:p.id, t:p.t, pr:Math.round(p.m).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+(AR?' دج':' DA'),
+            img:'https://cdn.zyrosite.com/cdn-cgi/image/format=auto,w=300,h=300,fit=contain/'+p.th.replace(/^https:\/\/[^/]+\//,'')});
         });
       });
-      d={t:Date.now(),c:c}; try{ sessionStorage.setItem(K,JSON.stringify(d)); }catch(e){}
-      go(d);
-    }).catch(function(){});
+      go({c:c});
+    });
   }
   function play(el){
     var sl=el.querySelectorAll('.zh2-s'), dots=el.querySelectorAll('.zh2-dots button'), i=0, t=null;
@@ -1125,6 +1221,11 @@ try{
       return {i:i, t:t}; }catch(e){ return null; }
   }
   var ban=null, desc=null, shown=null;
+  // 2026-12-23 : la place de la banniere est gardee en CSS des le premier affichage (telephone, 23-zmb.css) ; on dit
+  // tout de suite s'il n'y en aura pas (categorie sans banniere) ou si c'est une page « bientot », avant l'arrivee des produits.
+  function etat(){ var de=document.documentElement, sp=soonParams();
+    de.classList.toggle('zmb-soon-on', !!sp); de.classList.toggle('zmb-non', !sp && !C[cat()]); }
+  try{ etat(); }catch(e){}
   function render(id,c){
     var K=AR?KA:KF, name=AR?c[5]:c[3], d=AR?c[6]:c[4];
     if(!ban){ ban=document.createElement('div'); ban.id='zmb'; if(AR) ban.className='rtl'; desc=document.createElement('p'); desc.id='zmb-d'; if(AR) desc.className='rtl'; }
@@ -1160,7 +1261,15 @@ try{
     var w=box.parentElement, cl=w&&w.querySelector('.category-list');
     if(cl){ cl.style.setProperty('display','none','important'); zmCaches.push(cl); }
   }
+  // filet de 23-zmb.css : si la liste des categories (telephone) n'est pas la 8 s apres l'en-tete de la liste, on rend sa place
+  var t0Liste=0, finListe=0;
+  function liste(){ if(finListe) return; var L='.block-product-list--with-categories ';
+    if(document.querySelector(L+'.category-list__mobile')){ finListe=1; return; }
+    if(!document.querySelector(L+'.product-list__header-item')) return;
+    if(!t0Liste) t0Liste=Date.now();
+    else if(Date.now()-t0Liste>8000){ finListe=1; document.documentElement.classList.add('zm-liste-fin'); } }
   function tick(){
+    try{ etat(); liste(); }catch(e){}
     var box=document.querySelector('.block-product-list__content-container');
     var h=box && box.querySelector('.block-product-list__category');
     if(!box || !h){ return; }
@@ -1210,35 +1319,26 @@ try{
   function langAR(){ if(isAR()) return true; try{ return sessionStorage.getItem('zm-lang')==='ar'; }catch(e){ return false; } }
   function img(u,w){ if(!u) return ''; return u.indexOf(CDN)===0 ? CDN+'cdn-cgi/image/format=auto,w='+w+',h='+w+',fit=scale-down/'+u.slice(CDN.length) : u; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function money(p){ var v=p.variants&&p.variants[0], pr=v&&v.prices&&v.prices[0]; if(!pr) return '';
-    var a=(pr.sale_amount!=null?pr.sale_amount:pr.amount)/Math.pow(10,(pr.currency&&pr.currency.decimal_digits)||2);
-    var s=a.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); return langAR()? s+' دج' : s+' DA'; }
 
-  /* ---- donnees boutique (cache 10 min) ---- */
+  /* ---- donnees boutique (catalogue partage 001-zmdata) ---- */
   var DATA=null, loading=false;
+  // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page.
+  // Il ne contient pas les descriptions : celle du produit affiche est lue a part (desc()).
+  function fmt(n){ var s=Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); return langAR()? s+' دج' : s+' DA'; }
   function load(cb){
     if(DATA) return cb(DATA);
-    try{ var c=JSON.parse(sessionStorage.getItem('zmp-v1')||'null'); if(c && Date.now()-c.t<600000){ DATA=c.d; return cb(DATA); } }catch(e){}
     if(loading) return; loading=true;
-    var all=[];
-    function page(off){
-      fetch(API+'products?offset='+off+'&limit=200&exclude_types=subscription').then(function(r){return r.json();}).then(function(j){
-        var ps=j.products||[]; all=all.concat(ps);
-        if(ps.length===200) return page(off+200);
-        return fetch(API+'collections').then(function(r){return r.json();}).then(function(c){
-          var cols={}; (c.collections||c||[]).forEach(function(x){ cols[x.id]=x.title; });
-          var P=all.map(function(p){ var v=p.variants&&p.variants[0];
-            return {id:p.id, s:p.slug||(p.seo_settings&&p.seo_settings.slug)||'', t:p.title, st:p.subtitle||'', d:p.description||'',
-              i:(p.images||[]).map(function(x){return x.url;}), c:(p.product_collections||[]).map(function(x){return x.collection_id;}),
-              m:money(p), pr:p.variants, sku:(v&&v.sku)||''}; });
-          P.forEach(function(p){ delete p.pr; });
-          DATA={p:P, c:cols};
-          try{ sessionStorage.setItem('zmp-v1', JSON.stringify({t:Date.now(), d:DATA})); }catch(e){}
-          loading=false; cb(DATA);
-        });
-      }).catch(function(){ loading=false; });
-    }
-    page(0);
+    window.zmCatalogue(function(C){
+      DATA={p:C.p.map(function(x){ return {id:x.id, s:x.s, t:x.t, st:x.st, d:'', i:x.i, c:x.c, m:fmt(x.m), sku:x.sku}; }), c:C.c};
+      loading=false; cb(DATA);
+    });
+  }
+  var DESC={};   // description du produit affiche : un petit appel (≈ 3 Ko) au lieu de tout le catalogue
+  function desc(p, cb){
+    if(DESC[p.id]!=null){ p.d=DESC[p.id]; return cb(); }
+    fetch(API+'products/'+encodeURIComponent(p.s)+'?field=slug').then(function(r){ return r.json(); })
+      .then(function(j){ var x=(j&&j.product)||j||{}; DESC[p.id]=x.description||''; p.d=DESC[p.id]; cb(); })
+      .catch(function(){ DESC[p.id]=''; cb(); });
   }
   /* le prix est calcule avant le cache : recalcule la devise selon la langue courante */
   function price(p){ return langAR()? p.m.replace(/ DA$/,' دج') : p.m.replace(/ دج$/,' DA'); }
@@ -1393,6 +1493,8 @@ try{
     var p=null; D.p.forEach(function(x){ if(x.s===s) p=x; }); if(!p) return;
     var blk=w; while(blk.parentElement && !blk.parentElement.classList.contains('page__blocks')) blk=blk.parentElement;
     if(!blk.parentElement) return;
+    if(p.d==='' && DESC[p.id]==null){ if(!p.__dl){ p.__dl=1; desc(p, function(){ productPage(D); }); } return; }
+    if(document.getElementById('zmp')) return;
     var el=build(D,p); blk.parentElement.insertBefore(el, blk.nextSibling);
     var tr=el.querySelector('.zp-track'); if(tr) setTimeout(function(){ marquee(tr); },300);
   }
@@ -1416,7 +1518,9 @@ try{
 
   function tick(){
     try{ backBtn(); }catch(e){}
-    var need=document.querySelector('a.product-list__link') || document.querySelector('.block-product-wrapper') || document.getElementById('zmp');
+    // la 2e photo au survol n'existe que sur un ecran avec souris : sur telephone, les listes n'ont pas besoin du catalogue
+    var hover=!window.matchMedia || matchMedia('(hover: hover)').matches;
+    var need=(hover && document.querySelector('a.product-list__link')) || document.querySelector('.block-product-wrapper') || document.getElementById('zmp');
     if(!need) return;
     load(function(D){ try{ cards(D); }catch(e){} try{ productPage(D); }catch(e){} try{ related(); }catch(e){} });
   }
@@ -1545,16 +1649,12 @@ try{
   var PROD=null, plo=false;
   function prods(cb){
     if(PROD) return cb(PROD);
-    /* accueil : 36-zmrow telecharge deja tous les produits (cache localStorage 30 min) : on reutilise ses donnees */
-    if(window.__zmrowData){ PROD=window.__zmrowData.map(function(p){ return [p[0], (p[1]||'').toLowerCase(), (p[7]||'').toUpperCase()]; }); return cb(PROD); }
-    if(window.__zmrowReady && !window.__zmrowFailed){ if(!plo){ plo=true; window.__zmrowReady.then(function(ok){ plo=false; if(!ok) window.__zmrowFailed=1; prods(cb); }); } return; }
-    try{ var c=JSON.parse(sessionStorage.getItem('zmo-p1')||'null'); if(c&&Date.now()-c.t<600000){ PROD=c.d; return cb(PROD); } }catch(e){}
-    if(plo) return; plo=true; var all=[];
-    (function pg(off){ fetch(API+'products?offset='+off+'&limit=200&exclude_types=subscription').then(function(r){return r.json();}).then(function(j){
-      var ps=j.products||[]; all=all.concat(ps.map(function(p){ var v=p.variants&&p.variants[0]; return [p.id, (p.title||'').toLowerCase(), ((v&&v.sku)||'').toUpperCase()]; }));
-      if(ps.length===200) return pg(off+200);
-      PROD=all; try{ sessionStorage.setItem('zmo-p1',JSON.stringify({t:Date.now(),d:all})); }catch(e){} cb(PROD);
-    }).catch(function(){ plo=false; }); })(0);
+    /* 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois pour tous les blocs */
+    if(plo) return; plo=true;
+    window.zmCatalogue(function(C){
+      PROD=C.p.map(function(p){ return [p.id, (p.t||'').toLowerCase(), (p.sku||'').toUpperCase()]; });
+      plo=false; cb(PROD);
+    });
   }
   function match(title){
     var toks=(title.toUpperCase().match(/[A-Z0-9-]*\d[A-Z0-9-]*/g)||[]).filter(function(t){ return t.length>=4 && /[0-9]/.test(t); });
@@ -2010,20 +2110,9 @@ try{
  var EXCL=["4|Boulonneuses", "4|Carotteuses", "4|Cloueurs et agrafeuses", "4|Compresseurs", "4|Débroussailleuses", "4|Décapeurs thermiques", "4|Défonceuses", "4|Groupes électrogènes", "4|Lamelleuses", "4|Meuleuses", "4|Motopompes", "4|Mélangeurs", "4|Nettoyeurs haute pression", "4|Outils multi-fonctions", "4|Perceuses", "4|Perforateurs", "4|Pistolets à peinture", "4|Ponceuses", "4|Postes à souder", "4|Raboteuses murales", "4|Rabots", "4|Rainureuses", "4|Scies circulaires", "4|Scies sabres", "4|Scies sauteuses", "4|Scies à chaîne", "4|Soudeuses PPR", "4|Tondeuses à gazon", "4|Visseuses", "4|آلات الكاروتاج", "4|آلات المسامير والدبابيس", "4|آلات جزّ العشب", "4|آلات حفر الأخاديد", "4|آلات ربط", "4|آلات قصّ الأعشاب", "4|أدوات متعددة الوظائف", "4|خلاطات", "4|صنفرة", "4|ضواغط", "4|فرّاسة", "4|ماكينات لحام PPR", "4|مثاقيب", "4|مثقّبات", "4|مجالخ", "4|محطات لحام", "4|مسدس حراري", "4|مسدسات دهان", "4|مضخات بمحرك", "4|مفكّات براغي", "4|مكاشط جدران", "4|منشار ترددية", "4|منشار جيكسو", "4|منشار دائرية", "4|منشار سلسلة", "4|منظّفات ضغط عالي", "4|مولّدات كهربائية"];
  var D=null, NOM=null;
  function norm(s){ return String(s||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase(); }
+ // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
  function charger(){
-  try{ var c=JSON.parse(sessionStorage.getItem(CACHE)||'null');
-       if(c&&c.m&&c.title&&Date.now()-c.t<600000){ D=c; return Promise.resolve(); } }catch(e){}
-  var prods=[];
-  function page(off){ return fetch(API+'/products?offset='+off+'&limit=200&exclude_types=subscription')
-    .then(function(r){return r.json();}).then(function(j){ prods=prods.concat(j.products||[]);
-      if((j.products||[]).length===200&&off<5000) return page(off+200); }); }
-  return Promise.all([page(0), fetch(API+'/collections').then(function(r){return r.json();})]).then(function(res){
-   var m={}, t={};
-   (res[1].collections||[]).forEach(function(c){ t[c.id]=c.title; m[c.id]=[]; });
-   prods.forEach(function(p){ (p.product_collections||[]).forEach(function(pc){ (m[pc.collection_id]=m[pc.collection_id]||[]).push(p.id); }); });
-   D={t:Date.now(), m:m, title:t};
-   try{ sessionStorage.setItem(CACHE, JSON.stringify(D)); }catch(e){}
-  });
+  return new Promise(function(res){ window.zmCatalogue(function(C){ D={t:C.t, m:C.members(), title:C.c}; res(); }); });
  }
  function cible(href){
   try{
@@ -2128,10 +2217,11 @@ try{
     if(!title){ if(ex) ex.remove(); var j0=document.getElementById('zmy-bcld'); if(j0) j0.remove(); return; }
     var path=location.pathname;
     if(ex && ex.getAttribute('data-path')===path && ex.nextElementSibling===title) return;
-    var D=null; try{ var c=JSON.parse(sessionStorage.getItem('zmp-v1')||'null'); D=c&&c.d; }catch(e){}
+    // 2026-12-23 : catalogue partage (001-zmdata) ; s'il n'est pas encore la, le fil d'Ariane attend le prochain passage
+    var D=window.zmCatalogue && window.zmCatalogue.peek();
     if(!D) return;
-    var slug=decodeURIComponent(path.replace(/^\/+|\/+$/g,'').split('/').pop()), p=null;
-    D.p.forEach(function(x){ if(x.s===slug) p=x; }); if(!p) return;
+    var slug=decodeURIComponent(path.replace(/^\/+|\/+$/g,'').split('/').pop()), p=D.bySlug(slug);
+    if(!p) return;
     var size={}; D.p.forEach(function(x){ x.c.forEach(function(id){ size[id]=(size[id]||0)+1; }); });
     var cats=p.c.filter(function(id){ var t=D.c[id]||''; return t && t.indexOf(' : ')<0; }).sort(function(a,b){ return size[b]-size[a]; });
     var chain=cats.length>1 ? [cats[0], cats[cats.length-1]] : cats.slice(0,1);
@@ -2153,6 +2243,19 @@ try{
   var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line:nth-of-type(n+3){display:none!important}.top-bar>.line:nth-of-type(-n+2){display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
   var ZT='@media (max-width:560px){.zmt{grid-template-columns:1fr 1fr!important;gap:8px!important;padding:6px 8px 4px!important}.zmt-i{min-height:0!important;padding:8px!important;gap:6px!important;align-items:flex-start!important}.zmt-ic{width:26px!important;height:26px!important;font-size:15px!important;flex:none}.zmt-t{font-size:12.5px!important;line-height:1.25!important}.zmt-a{font-size:11px!important;line-height:1.3!important}}';
   function inject(d,id,css){ if(!d || !d.head || d.getElementById(id)) return; var s=d.createElement('style'); s.id=id; s.textContent=css; d.head.appendChild(s); }
+  // 2026-12-23 : la meme CSS est mise dans le HTML de l'embed DES SA CREATION (interception srcdoc de 35-zmimg,
+  // window.__zmSrcdoc) : le bandeau et les cartes s'affichent deja compacts, au lieu de retrecir 8 s plus tard en
+  // faisant remonter toute la page (sauts mesures sur l'accueil telephone). inject() reste pour les embeds deja crees.
+  // A la FIN du document : elle doit passer apres la CSS que 12-topbar ajoute dans <head> (cartes en 1 colonne sous 460 px).
+  function avecCss(h,id,css){ if(h.indexOf('id="'+id+'"')>=0) return h; var st='<style id="'+id+'" data-zm="creation">'+css+'</style>';
+    window.__zmyCree=(window.__zmyCree||0)+1;
+    var i=h.search(/<\/body>/i); if(i<0) i=h.search(/<\/html>/i);
+    return i<0 ? h+st : h.slice(0,i)+st+h.slice(i); }
+  (window.__zmSrcdoc=window.__zmSrcdoc||[]).push(function(h){
+    if(!home()) return h;
+    if(/class=["'][^"']*\btop-bar\b/.test(h) && h.indexOf('actions-row')>=0) h=avecCss(h,'zmy-tb',TB);
+    if(/class=["'][^"']*\bzmt\b/.test(h)) h=avecCss(h,'zmy-zt',ZT);
+    return h; });
 
   /* ---- 6. bandeau d'accueil : version FR en francais, version AR sans les morceaux en francais ---- */
   var FR={
@@ -2211,6 +2314,14 @@ try{
 })();
 }catch(e){ if(window.console) console.warn("zm bundle: 34-zmy.js", e); }
 
+/* ==== 35-zmimg-liste.js ==== */
+try{
+// genere par images_rangees.py (2026-12-23) : copies legeres (WebP 360 px) des images postimg / ibb des rangees de l'accueil,
+// servies par jsDelivr depuis le commit a53a62f. 35-zmimg les utilise a la place des originaux (repli : l'original).
+window.__zmImgBase='https://cdn.jsdelivr.net/gh/khaledzemmour46-hue/zedmi-site@a53a62f38f41eb8fd4990d14aaeaa26db25c4ecc/img/r/';
+window.__zmImgSet='02cKpMb5 02vGx6zC 0NTgQmjF 0yz0p50w 13dHrYfT 158zKBh5 15TtvcQp 1RvxV09Z 1Xk7h7dP 1tcLwfrp 25N1PsQf 26mBBsyT 28KxsS9j 28bNxg5M 2pZw740 2yS6K0yB 2ytt2SmY 3JJHjC6m 3RKzwqnx 3RXXKKf0 3xDLLhwN 44SjJYg0 4dKqtGvp 4dykxdGq 4xyjQwh2 5NjNZgd 63PpcCq2 65kXXqqq 66kr0g68 6RttP5cq 6pPPQVWN 7Y74d326 7ZvfSwpF 7hzNw7fw 856tcxyR 85DTHDhj 8CzHrfYg 8cJVLyFY 8zn9mdS9 8zqNJkP8 90b3Qh9L 9MPpHLy5 9QRL0250 9X6VLRK8 9fzkW7qq B5CMz4hQ B6NVFwCs BQcXkTY5 BQv2Wscg Bb0p6fMy Bv4bwNQ9 Bvg8T82q C1JBjCm7 C1bGTK5X C5KSKGpG CLxYBNgJ CsBndWYq Csvc7Tq1 CxLhDvM9 D0c5SW6h D0gg4bXh DzHY7srF FFL2y5J1 FHZSrcHX FHn5Mw44 FK19mWCD FKC2Cphk G3Zjv5GL GhTzmXWR GhkjfkW2 GpryGVhv GtdJTyyF HLH1rNb3 HW7kW3TG Hs7PjcNk HsWpfsLV HxLw5b98 J0XW8DRJ J0jG1ZR9 J0sfwCW4 J4Q6stwq J7SNM55p JhCCz8vN JnLhwMsL KY4j1dZW KYRFSjz0 KpSXxVF1 KzYzmzMv KzZCYWQq L5Cjmw5F LDdqZFtx LXLqsVB6 LXhNGgkw LhHsn5cm Ls4pbhL2 Ls7WSZCj MDHHcRnH MGCLmXgL MGq4p4p3 My6dtnLZ MyJkP5zC N0Wgp9TY N0kJhPSX NFX1Ys2z NFnMbSsW NFyYKs3P Nj3Kj8Jx Nj8n75v9 NjDksQGN NjdQs1tH PJm2441v PZjLdh91 PfyvQwJM PrdD9B7y QCV4sV2B QFTybcXg QMXqhH7v QMvfCCmz QdYKYCdh R00YSs51 RCWMm38S RCYwzyPK RVf43k4d RZjJt8Wv SQ1HyD9t SQDbhMMq T1NwMnWX T1b88xp8 TPg0G0Hk V6CVkL2c VNdyRpCM Vk8XbsTj Vv9nYc1d W1Q6DBnr W4qq0jDN WbZt3ZSZ Wz0N63yr Wz7xXHnK WzYs9FCP WzxQTY2n XNC5SzZL XvZNjdL4 Y2y7dbwx YCCDmxT1 YCvWYN3z YCx1nMPb YS9mdgYm YSTgPjch YSw2yptD Z5dhmn7K ZKTfyhQf ZR7N696y ZRcnHGTM ZRgfVJH9 ZRh3dgwL ZY21xXST ZYNGTVhQ Zn3TJRFK ZnvpXysH brD9v6C7 brLbwTjg bvDHcktN bvK77R4D cCTBcrzF cJkTLdV2 cSS2SgfD d03xPFxj d07Z0q3d d0RK3wBt d1P6QMdx dtVRS3CD fLP6FB3g fLR4K02f fRQhMB1k fRrGysH8 fT5Zwx7K fTX3RqqT fTrfdPMs fYrtYj5h fy6P5dbP fyJJfLz1 fyL6rRS9 fyVW3Cc3 fyhjPsR1 g2N0BCB8 g2zqpb6Z gbCB877g gjfwJBTK gkVbK4Sn gkfjMPMF h4X7Q1PC h4m8JLPm hPPrt1zW hjBGKQG2 hxnf3t9H j5BJ5pzP jd1BvmY2 jkvFNSZ2 k4wRNV38 k5LbXV3T k5t1DmSK k5tZk4sh kGQ4j32H kXHWZ0LT kXz4r0Q4 kgpVfV4b kvLXLkK m2NQjT9P m2mmrpJh mCMMV0rr mD8J1S53 mDkWnZgT mk2ynq3Q mrP41t8j mrcTXYKm nV7nfz19 ncKkQ4yG ncgqrQ1t ncp8X0n4 nhBTCNky nhwbkx28 nzwwThY2 pB389HNB pXyrQc3q pd0j7fd0 pdF81vgg q7V30vNF qRCcByc6 qRS3BpyN qRXhYtGZ qq1tJ9SK rFzkhQ5J rmgBjrmn rsLs2t0j sXVF5cVX sXYcvn4y sXz7Pgy4 sfk6WDvR sgLK8GgJ tCDR7zWm tJGmZGHh tTbmkLjR tgVDHR1R v8VYgBWw vTMb3XMM vTcCdVHL vTyp7sW6 vZ3Mh7vp vm7Dt1F2 wx7ZJG2L x12Jf2Lt x1zwpMc4 x8zkw6bj xCM6Spbj xTY49Q5V y8CLkw4h yYPBVwCK ydkW97BJ yx0XkZhd yx4cnDLN yxg6JWV7 zB6YvjM8 zBk9jfq1 zDj4WqLB zGNScHdm zGd01q2S zT0LvW3P zfr994rq';
+}catch(e){ if(window.console) console.warn("zm bundle: 35-zmimg-liste.js", e); }
+
 /* ==== 35-zmimg.js ==== */
 try{
 // 35-zmimg (2026-11-30) : les ≈ 268 images des rangees de l'accueil (postimg / ibb) ne sont plus telechargees d'un coup.
@@ -2220,32 +2331,45 @@ try{
 // donc le defilement automatique des cartes ne montre pas de trous. La hauteur des images est fixe (.product-img
 // 110 px, 150 px sur ordinateur) : rien ne bouge a l'affichage. Le bloc des logos (.logo-track) n'est pas touche
 // (13-marques-logos lit les src pour dedoublonner).
-// Controle : window.__zmimgN = images differees, window.__zmimgLate = rangees rechargees en retard ; iframe reveillee : f.__zmimgOn.
+// 2026-12-23 : chaque image postimg / ibb qui a une copie legere (WebP 360 px, liste 35-zmimg-liste.js, faite par
+// images_rangees.py, servie par jsDelivr) est remplacee par cette copie : 16,7 Mo -> 3,0 Mo pour les 268 images.
+// Si la copie ne charge pas, l'image d'origine (gardee dans data-zorig) la remplace.
+// Controle : window.__zmimgN = images differees, __zmImgOk = images servies en copie legere,
+// window.__zmimgLate = rangees rechargees en retard ; iframe reveillee : f.__zmimgOn.
 (function(){
   if(window.__zmimg) return; window.__zmimg=1;
   var P=window.HTMLIFrameElement && HTMLIFrameElement.prototype, D=P && Object.getOwnPropertyDescriptor(P,'srcdoc');
   if(!D || !D.set || !D.configurable || !window.IntersectionObserver) return;
   var RE=/<img\b([^>]*?)\ssrc=(["'])(https?:\/\/[^"'<>]+)\2/gi;
-  window.__zmimgN=0;
+  window.__zmimgN=0; window.__zmImgOk=0;
+  var LB=window.__zmImgBase||'', LS=' '+(window.__zmImgSet||'')+' ', LRE=/^https?:\/\/i\.(?:postimg\.cc|ibb\.co)\/([A-Za-z0-9]+)\//;
+  function leger(u){ var m=LB && LRE.exec(u); return (m && LS.indexOf(' '+m[1]+' ')>=0) ? LB+m[1]+'.webp' : ''; }
   function tx(h){
     if(typeof h!=='string' || h.indexOf('product-card')<0 || h.indexOf('logo-track')>=0) return h;
-    return h.replace(RE, function(m,a,q,u){ window.__zmimgN++; return '<img'+a+' data-zsrc='+q+u+q; });
+    return h.replace(RE, function(m,a,q,u){ window.__zmimgN++; var l=leger(u);
+      if(l){ window.__zmImgOk++; return '<img'+a+' data-zsrc='+q+l+q+' data-zorig='+q+u+q; }
+      return '<img'+a+' data-zsrc='+q+u+q; });
   }
+  function repli(){ var o=this.getAttribute('data-zorig'); if(o){ this.removeAttribute('data-zorig'); this.src=o; } }
   // 36-zmrow (vrais produits de la boutique) remplace d'abord les cartes de la rangee si sa categorie est assez remplie.
   function fill(f){ try{ var d=f.contentDocument; if(!d || d.readyState==='loading') return;
     if(window.__zmrowApply) window.__zmrowApply(d);
     var im=d.querySelectorAll('img[data-zsrc]');
-    for(var i=0;i<im.length;i++){ var m=im[i]; if(!m.getAttribute('src')) m.setAttribute('src', m.getAttribute('data-zsrc')); m.removeAttribute('data-zsrc'); } }catch(e){} }
-  // Reveil : on attend les produits de la boutique (36-zmrow) au plus 3 s, pour ne pas telecharger pour rien les
-  // images d'origine d'une rangee qui va etre convertie.
+    for(var i=0;i<im.length;i++){ var m=im[i]; if(m.getAttribute('data-zorig')) m.onerror=repli;
+      if(!m.getAttribute('src')) m.setAttribute('src', m.getAttribute('data-zsrc')); m.removeAttribute('data-zsrc'); } }catch(e){} }
+  // Reveil : on attend les produits de la boutique (36-zmrow) au plus 6 s, pour ne pas telecharger pour rien les
+  // images d'origine d'une rangee qui va etre convertie. 2026-12-23 : c'est aussi le reveil de la premiere rangee qui
+  // lance le telechargement du catalogue partage (001-zmdata), sinon differe apres l'affichage de la page.
   function wake(f){ if(f.__zmimgOn) return; f.__zmimgOn=1;
     var parti=false, go=function(){ if(parti) return; parti=true; fill(f);
       f.addEventListener('load', function(){ fill(f); setTimeout(function(){ fill(f); }, 1500); });
       setTimeout(function(){ fill(f); }, 4000); };
-    var R=window.__zmrowReady; if(R && R.then){ R.then(go, go); setTimeout(go, 3000); } else go(); }
+    var R=window.__zmrowReady; if(R && R.then){ if(window.zmCatalogue) window.zmCatalogue(function(){}, true); R.then(go, go); setTimeout(go, 6000); } else go(); }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); wake(e.target); } }); }, {rootMargin:'700px 0px'});
   try{
     Object.defineProperty(P,'srcdoc',{configurable:true, enumerable:D.enumerable, get:D.get, set:function(v){
+      // autres blocs : retouches du HTML d'un embed avant sa creation (34-zmy : CSS compacte du bandeau et des cartes)
+      var H=window.__zmSrcdoc; if(H && typeof v==='string') for(var k=0;k<H.length;k++){ try{ v=H[k](v); }catch(e){} }
       if(this.__zmimgOn) return D.set.call(this, v);
       var t=tx(v); if(t!==v && !this.__zmimgObs){ this.__zmimgObs=1; try{ io.observe(this); }catch(e){} }
       return D.set.call(this, t); }});
@@ -2282,7 +2406,7 @@ try{
 // Une rangee bascule des qu'elle a MIN (6) produits distincts de son theme ; les cases restantes repetent les premiers.
 // Le choix des produits change chaque jour (melange stable sur la date) ; un produit n'apparait que dans une rangee ;
 // les rangees aux plus petites categories choisissent en premier.
-// Donnees : un seul telechargement de la boutique, garde 30 min dans localStorage (zmrow-p1), partage avec 28-zmo.
+// Donnees : catalogue partage par tous les blocs (001-zmdata, un seul telechargement, garde 30 min).
 // Changer la categorie d'une rangee : modifier ROWS (titre FR, titre AR, nombre de cartes, collections, exclusions).
 // Controle : window.__zmrowState = { prod: nb de produits, rows: { n° de rangee: 'ok' | 'manque x/y' | 'sans categorie' } }.
 (function(){
@@ -2323,35 +2447,27 @@ try{
     ["Stop aux Coins Sombres", "وداعاً للزوايا المظلمة", 9, ['pcol_01M8PA2S1TG07H03C326GGM0F0'], []], // Électricité
     ["Ne Soudez Plus de Travers.", "لا تلحم بشكل مائل بعد اليوم.", 9, ['pcol_01M8CP46W86HWK16F9MDVVBAK7'], []]  // Consommables de soudure
   ];
-  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
+  var DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
   window.__zmrowState=state;
   function norm(s){ s=String(s||'').toLowerCase(); try{ s=s.normalize('NFKD'); }catch(e){}
     return s.replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[^a-z0-9ء-ي]+/g,''); }
   var IDX={}; ROWS.forEach(function(r,i){ IDX[norm(r[0])]=i; IDX[norm(r[1])]=i; });
   function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }
   function has(p,cols){ for(var k=0;k<cols.length;k++) if(p[6].indexOf(cols[k])>=0) return true; return false; }
-  // [id, titre, sous-titre (arabe), slug, prix DA, image, collections, sku, affichable]
-  function rec(p){ var v=(p.variants||[])[0]||{}, pr=(v.prices||[])[0]||{}, a=pr.sale_amount||pr.amount||0;
-    return [p.id, p.title||'', p.subtitle||'', p.slug||(p.seo_settings&&p.seo_settings.slug)||'', Math.round(a/100), p.thumbnail||'',
-      (p.product_collections||[]).map(function(c){ return c.collection_id; }), v.sku||'', !!(p.is_available && p.purchasable!==false && p.thumbnail && a>0)]; }
+  // DATA : [id, titre, sous-titre (arabe), slug, prix DA, image, collections, sku, affichable] (depuis 001-zmdata)
+  // 2026-12-23 : catalogue partage (001-zmdata). Il part quand la premiere rangee approche de l'ecran (35-zmimg
+  // appelle zmCatalogue(..., true)), sinon apres l'affichage de la page ; garde 30 min, un seul telechargement.
   var ready=new Promise(function(res){
-    try{ var c=JSON.parse(localStorage.getItem(KEY)||'null'); if(c && Date.now()-c.t<TTL && c.d && c.d.length){ DATA=c.d; window.__zmrowData=DATA; return res(true); } }catch(e){}
-    // une seule requete (limit=500 renvoie tout le catalogue, ≈ 260 Ko compresses) ; si le catalogue depasse une page,
-    // les pages suivantes partent en parallele grace au total « count » renvoye par l'API
-    function get(off){ return fetch(API+'products?offset='+off+'&limit=500&exclude_types=subscription').then(function(r){ return r.json(); }); }
-    get(0).then(function(j){
-      var all=(j.products||[]).map(function(p){ return rec(p); }), total=j.count||all.length, step=all.length, offs=[];
-      for(var o=step; step && o<total; o+=step) offs.push(o);
-      return Promise.all(offs.map(get)).then(function(js){ js.forEach(function(k){ (k.products||[]).forEach(function(p){ all.push(rec(p)); }); }); return all; });
-    }).then(function(all){
-      DATA=all; window.__zmrowData=DATA; try{ localStorage.setItem(KEY, JSON.stringify({t:Date.now(), d:all})); }catch(e){}
-      res(true);
-    }).catch(function(){ res(false); });
+    window.zmCatalogue(function(C){
+      DATA=C.p.map(function(x){ return [x.id, x.t, x.st, x.s, x.m, x.th, x.c, x.sku, x.ok]; });
+      window.__zmrowData=DATA; res(true);
+    });
   });
   window.__zmrowReady=ready;
   function assign(){
     if(ASSIGN || !DATA) return; ASSIGN={}; state.prod=DATA.length;
-    var day=new Date().toISOString().slice(0,10), used={};
+    var day=new Date().toISOString().slice(0,10), used={}, hk={};
+    DATA.forEach(function(p){ hk[p[0]]=hash(p[0]+day); });
     ROWS.map(function(r,i){ return [r[3].length ? DATA.filter(function(p){ return p[8] && has(p,r[3]) && !has(p,r[4]); }).length : -1, i]; })
       .filter(function(x){ if(x[0]<0) state.rows[x[1]]='sans categorie'; return x[0]>=0; })
       .sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; })
@@ -2360,7 +2476,7 @@ try{
         // « a la main » (36-zmrow-mains, demande du proprietaire 2026-12-01), puis l'ordre des collections, puis le melange du jour
         r[3].forEach(function(c,ci){ DATA.forEach(function(p){
           if(p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]){ seen[p[0]]=1; cand.push([p,ci]); } }); });
-        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hash(a[0][0]+day)-hash(b[0][0]+day); });
+        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hk[a[0][0]]-hk[b[0][0]]; });
         var pick=cand.slice(0,r[2]).map(function(c){ return c[0]; }), k=pick.length;
         // une rangee bascule des qu'elle a MIN produits distincts de son theme ; les cases restantes repetent les
         // premiers (comme les rangees d'origine, qui repetaient deja des cartes)

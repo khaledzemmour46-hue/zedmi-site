@@ -50,8 +50,6 @@
       return Math.round(a).toLocaleString('fr-FR').replace(/ | /g,' ')+(AR?' دج':' DA'); }catch(e){ return ''; }
   }
   function cards(el){
-    var K='zmh-v1', d=null;
-    try{ d=JSON.parse(sessionStorage.getItem(K)||'null'); if(d && Date.now()-d.t>600000) d=null; }catch(e){}
     var go=function(d){
       el.querySelectorAll('.zh2-s').forEach(function(sl){
         var list=(d.c[sl.getAttribute('data-cat')]||[]); if(!list.length) return;
@@ -62,18 +60,18 @@
         a.classList.add('ok');
       });
     };
-    if(d){ go(d); return; }
-    fetch(API+'/products'+q()+'offset=0&limit=200&exclude_types=subscription').then(function(r){ return r.json(); }).then(function(j){
+    // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
+    window.zmCatalogue(function(C){
       var c={}; S.forEach(function(s){ c[s.cat]=[]; });
-      (j.products||[]).forEach(function(p){
-        if(!p.thumbnail || p.is_available===false) return;
-        (p.product_collections||[]).forEach(function(pc){
-          if(c[pc.collection_id]) c[pc.collection_id].push({id:p.id,t:p.title,pr:price(p),img:'https://cdn.zyrosite.com/cdn-cgi/image/format=auto,w=300,h=300,fit=contain/'+p.thumbnail.replace(/^https:\/\/[^/]+\//,'')});
+      C.p.forEach(function(p){
+        if(!p.ok) return;
+        p.c.forEach(function(id){
+          if(c[id]) c[id].push({id:p.id, t:p.t, pr:Math.round(p.m).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+(AR?' دج':' DA'),
+            img:'https://cdn.zyrosite.com/cdn-cgi/image/format=auto,w=300,h=300,fit=contain/'+p.th.replace(/^https:\/\/[^/]+\//,'')});
         });
       });
-      d={t:Date.now(),c:c}; try{ sessionStorage.setItem(K,JSON.stringify(d)); }catch(e){}
-      go(d);
-    }).catch(function(){});
+      go({c:c});
+    });
   }
   function play(el){
     var sl=el.querySelectorAll('.zh2-s'), dots=el.querySelectorAll('.zh2-dots button'), i=0, t=null;

@@ -48,6 +48,15 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
 - `000-early.js` / `99-early-end.js` : filet de sécurité. Les blocs attendent l'événement « load », qui peut arriver
   30 à 60 s après l'affichage sur ordinateur. Si « load » n'est pas arrivé 3,5 s après l'affichage, leurs écouteurs
   « load » sont lancés quand même (une seule fois chacun).
+- `001-zmdata.js` (2026-12-23) : **le catalogue de la boutique, une seule fois pour tous les blocs** (zmc, zmlien, zmp,
+  zmy, zmo, zmrow, zmh). Avant, chaque bloc téléchargeait les 1 712 produits (≈ 1,35 Mo compressés, ≈ 8 Mo de JSON),
+  souvent 2 ou 3 fois, pendant l'affichage : sur téléphone, la photo principale arrivait 1,7 s plus tard.
+  `zmCatalogue(function(D){…})` ; `D.p` = produits compacts `{id,t,st,s,m,th,i,c,sku,ok}` (sans descriptions),
+  `D.c` = titres des catégories, `D.members()`, `D.bySlug()`, `zmCatalogue.peek()`. Téléchargement et lecture dans un
+  Worker (la page ne se fige plus), gardé 30 min dans `localStorage` (`zm-cat-v2`). Il ne part qu'**après l'affichage** :
+  « load », plus d'`astro-island[ssr]`, images visibles chargées et 2,5 s sans nouvelle image (au plus 20 s), sauf
+  `zmCatalogue(cb, true)` (rangées de l'accueil qui approchent de l'écran). La fiche produit lit sa description à part
+  (`products/<slug>?field=slug`, ≈ 2 Ko). Contrôle : `__zmCatSrc` (cache / worker / direct), `__zmCatT`.
 - `00-scheduler.js` : `zmEvery(fn, ms)`, l'ordonnanceur commun. Les tâches tournent quand la page change
   (DOM, iframe chargée, navigation, redimensionnement), au plus une fois par `ms`, avec un passage lent de sécurité,
   et s'arrêtent quand l'onglet est caché. **À utiliser à la place de `setInterval`.**
@@ -57,13 +66,19 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
   + JSON-LD BreadcrumbList, accueil compact sur téléphone, bandeau d'accueil en français sur la version FR.
 - `35-zmimg` : les images des rangées de l'accueil (≈ 270, postimg / ibb) ne sont téléchargées que quand la rangée
   approche de l'écran (interception de `iframe.srcdoc` + IntersectionObserver). Le bloc des logos (`.logo-track`)
-  n'est pas touché. Avant de charger une rangée, il attend les produits de `36-zmrow` (3 s au plus).
+  n'est pas touché. Avant de charger une rangée, il attend les produits de `36-zmrow` (6 s au plus ; ce réveil lance le
+  catalogue partagé). Depuis le 2026-12-23, chaque image postimg / ibb est remplacée par sa **copie légère** (WebP
+  360 px, `img/r/<id>.webp`, servie par jsDelivr) : 268 images, 16,7 Mo → 3,0 Mo ; repli sur l'original si la copie
+  ne charge pas (`data-zorig`). Copies et liste : `python -I images_rangees.py` (copies → commit + push de `img/`),
+  puis `python -I images_rangees.py --liste <commit des copies>` (écrit `35-zmimg-liste.js`) → build, commit, push.
+  À relancer quand des images sont ajoutées aux rangées (sinon elles restent en taille d'origine).
+  `window.__zmSrcdoc` : liste de retouches du HTML d'un embed **avant** sa création (34-zmy y met la CSS compacte du
+  bandeau orange et des cartes de confiance : plus de saut de page sur l'accueil téléphone).
 - `36-zmrow` : chaque rangée de l'accueil est liée à une ou plusieurs catégories de la boutique (tableau `ROWS`).
   Quand la catégorie contient assez de produits disponibles (autant que de cartes dans la rangée), la rangée montre
   les vrais produits : photo Hostinger redimensionnée, prix réel, titre arabe (`subtitle`) sur /ar, clic → fiche,
   « Voir plus » → `/tournevis?category=…`. Sinon elle garde ses cartes d'origine et bascule toute seule quand la
-  catégorie se remplit. Choix renouvelé chaque jour, un produit par rangée au plus. Catalogue : une requête
-  (`limit=500`), gardé 30 min dans `localStorage` (`zmrow-p1`), réutilisé par `28-zmo`.
+  catégorie se remplit. Choix renouvelé chaque jour, un produit par rangée au plus. Catalogue : `001-zmdata`.
   État visible dans la console : `__zmrowState` (au 2026-11-30 : 8 rangées sur 30 converties).
   Depuis le 2026-12-01 : les produits dont la photo principale montre la **main** (rendu Gemini de la chaîne de
   production) passent en premier, et une rangée bascule dès 6 produits distincts de son thème (cases restantes
@@ -103,3 +118,16 @@ exacte de l'ancien Custom code collé (≈ 259 000 caractères).
 Préfixes déjà utilisés (ne pas réutiliser) : zmf, zmar, zmar2, zmar3, zmdlv, zmAcct (classes `.zmx`, id `zmx-css`),
 zmc, zmm, zmh, zmb, zmp, zmo, zmcat, zmsb, zmlien, zmy, zmimg, zmrow, zmseo, zmtheme, zmas, zmfaq, zs.
 Fonctions offertes aux autres blocs : `zmEvery`, `zmOpenTrack(bouton)`, `zmOpenAcc(bouton)`, `zmAsk()` (ouvre l'assistant), `zmRates`.
+
+## Mesurer et essayer avant de publier (2026-12-23)
+
+- `python -I mesure_locale.py [--local | --sans-code] [--pages accueil,section,produit] [--json f]` : vitesse sur
+  téléphone, mêmes conditions que `vitesse_site.py` de la chaîne de production (412×823, 4G faible, sans cache), plus
+  l'origine des sauts de page, les blocages, les appels au catalogue (Workers compris), les images et scripts lourds.
+  `--local` : la page charge `dist/` de ce dossier au lieu du commit publié (mesurer **avant** de publier) ;
+  `--sans-code` : zm.js et zm.css vides, pour voir la part d'Hostinger seul.
+- `python -I essai_local.py --captures <dossier>` : ouvre accueil FR/AR, section, filtre, fiche FR/AR en téléphone et
+  ordinateur avec `dist/` local, vérifie chaque bloc (rangées, images légères, bannière, filtres, description, fil
+  d'Ariane, similaires, menu) et enregistre une capture par page.
+- Sauts de page (CLS) des pages boutique : `23-zmb.css` garde la place de la liste (1 écran) et de la bannière +
+  description (249 px, téléphone) ; `34-zmy.css` celle du fil d'Ariane (51 px, téléphone).

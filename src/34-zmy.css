@@ -19,3 +19,9 @@ body.zmy-sbon{padding-bottom:70px}
 body.zmy-sbon #zma{bottom:84px!important}
 body.zmo-cart #zmy-buy{display:none!important}
 @media (min-width:768px){#zmy-buy{display:none!important}body.zmy-sbon{padding-bottom:0}}
+/* 2026-12-23 : telephone, le fil d'Ariane (insere quand le catalogue arrive, parfois 15 s apres l'ouverture) a sa place
+   gardee des le premier affichage, et une hauteur fixe de 2 lignes : le titre du produit ne saute plus. */
+@media (max-width:920px){
+.zmy-bc{height:41px;overflow:hidden;align-content:flex-start}
+.block-product__price-data-wrapper:not(:has(.zmy-bc))::before{content:"";display:block;flex:none;height:41px;margin-bottom:10px}
+}

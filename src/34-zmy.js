@@ -66,10 +66,11 @@
     if(!title){ if(ex) ex.remove(); var j0=document.getElementById('zmy-bcld'); if(j0) j0.remove(); return; }
     var path=location.pathname;
     if(ex && ex.getAttribute('data-path')===path && ex.nextElementSibling===title) return;
-    var D=null; try{ var c=JSON.parse(sessionStorage.getItem('zmp-v1')||'null'); D=c&&c.d; }catch(e){}
+    // 2026-12-23 : catalogue partage (001-zmdata) ; s'il n'est pas encore la, le fil d'Ariane attend le prochain passage
+    var D=window.zmCatalogue && window.zmCatalogue.peek();
     if(!D) return;
-    var slug=decodeURIComponent(path.replace(/^\/+|\/+$/g,'').split('/').pop()), p=null;
-    D.p.forEach(function(x){ if(x.s===slug) p=x; }); if(!p) return;
+    var slug=decodeURIComponent(path.replace(/^\/+|\/+$/g,'').split('/').pop()), p=D.bySlug(slug);
+    if(!p) return;
     var size={}; D.p.forEach(function(x){ x.c.forEach(function(id){ size[id]=(size[id]||0)+1; }); });
     var cats=p.c.filter(function(id){ var t=D.c[id]||''; return t && t.indexOf(' : ')<0; }).sort(function(a,b){ return size[b]-size[a]; });
     var chain=cats.length>1 ? [cats[0], cats[cats.length-1]] : cats.slice(0,1);
@@ -91,6 +92,19 @@
   var TB='@media (max-width:560px){.top-bar{padding:7px 10px 8px!important;text-align:center}.top-bar>.line:nth-of-type(n+3){display:none!important}.top-bar>.line:nth-of-type(-n+2){display:inline-block!important;width:auto!important;font-size:12px!important;margin:0 3px 6px!important;white-space:nowrap;vertical-align:middle}.top-bar>.line span,.top-bar>.line .icon{margin:0 1px!important;padding:0!important}.top-bar>.line .icon{font-size:12px!important}.top-bar>.line .green-dot{margin:0 4px!important}.actions-row{margin-top:2px!important;gap:6px!important}}';
   var ZT='@media (max-width:560px){.zmt{grid-template-columns:1fr 1fr!important;gap:8px!important;padding:6px 8px 4px!important}.zmt-i{min-height:0!important;padding:8px!important;gap:6px!important;align-items:flex-start!important}.zmt-ic{width:26px!important;height:26px!important;font-size:15px!important;flex:none}.zmt-t{font-size:12.5px!important;line-height:1.25!important}.zmt-a{font-size:11px!important;line-height:1.3!important}}';
   function inject(d,id,css){ if(!d || !d.head || d.getElementById(id)) return; var s=d.createElement('style'); s.id=id; s.textContent=css; d.head.appendChild(s); }
+  // 2026-12-23 : la meme CSS est mise dans le HTML de l'embed DES SA CREATION (interception srcdoc de 35-zmimg,
+  // window.__zmSrcdoc) : le bandeau et les cartes s'affichent deja compacts, au lieu de retrecir 8 s plus tard en
+  // faisant remonter toute la page (sauts mesures sur l'accueil telephone). inject() reste pour les embeds deja crees.
+  // A la FIN du document : elle doit passer apres la CSS que 12-topbar ajoute dans <head> (cartes en 1 colonne sous 460 px).
+  function avecCss(h,id,css){ if(h.indexOf('id="'+id+'"')>=0) return h; var st='<style id="'+id+'" data-zm="creation">'+css+'</style>';
+    window.__zmyCree=(window.__zmyCree||0)+1;
+    var i=h.search(/<\/body>/i); if(i<0) i=h.search(/<\/html>/i);
+    return i<0 ? h+st : h.slice(0,i)+st+h.slice(i); }
+  (window.__zmSrcdoc=window.__zmSrcdoc||[]).push(function(h){
+    if(!home()) return h;
+    if(/class=["'][^"']*\btop-bar\b/.test(h) && h.indexOf('actions-row')>=0) h=avecCss(h,'zmy-tb',TB);
+    if(/class=["'][^"']*\bzmt\b/.test(h)) h=avecCss(h,'zmy-zt',ZT);
+    return h; });
 
   /* ---- 6. bandeau d'accueil : version FR en francais, version AR sans les morceaux en francais ---- */
   var FR={

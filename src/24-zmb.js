@@ -86,6 +86,11 @@
       return {i:i, t:t}; }catch(e){ return null; }
   }
   var ban=null, desc=null, shown=null;
+  // 2026-12-23 : la place de la banniere est gardee en CSS des le premier affichage (telephone, 23-zmb.css) ; on dit
+  // tout de suite s'il n'y en aura pas (categorie sans banniere) ou si c'est une page « bientot », avant l'arrivee des produits.
+  function etat(){ var de=document.documentElement, sp=soonParams();
+    de.classList.toggle('zmb-soon-on', !!sp); de.classList.toggle('zmb-non', !sp && !C[cat()]); }
+  try{ etat(); }catch(e){}
   function render(id,c){
     var K=AR?KA:KF, name=AR?c[5]:c[3], d=AR?c[6]:c[4];
     if(!ban){ ban=document.createElement('div'); ban.id='zmb'; if(AR) ban.className='rtl'; desc=document.createElement('p'); desc.id='zmb-d'; if(AR) desc.className='rtl'; }
@@ -121,7 +126,15 @@
     var w=box.parentElement, cl=w&&w.querySelector('.category-list');
     if(cl){ cl.style.setProperty('display','none','important'); zmCaches.push(cl); }
   }
+  // filet de 23-zmb.css : si la liste des categories (telephone) n'est pas la 8 s apres l'en-tete de la liste, on rend sa place
+  var t0Liste=0, finListe=0;
+  function liste(){ if(finListe) return; var L='.block-product-list--with-categories ';
+    if(document.querySelector(L+'.category-list__mobile')){ finListe=1; return; }
+    if(!document.querySelector(L+'.product-list__header-item')) return;
+    if(!t0Liste) t0Liste=Date.now();
+    else if(Date.now()-t0Liste>8000){ finListe=1; document.documentElement.classList.add('zm-liste-fin'); } }
   function tick(){
+    try{ etat(); liste(); }catch(e){}
     var box=document.querySelector('.block-product-list__content-container');
     var h=box && box.querySelector('.block-product-list__category');
     if(!box || !h){ return; }

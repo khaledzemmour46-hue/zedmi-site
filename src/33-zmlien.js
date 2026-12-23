@@ -6,20 +6,9 @@
  var EXCL=["4|Boulonneuses", "4|Carotteuses", "4|Cloueurs et agrafeuses", "4|Compresseurs", "4|Débroussailleuses", "4|Décapeurs thermiques", "4|Défonceuses", "4|Groupes électrogènes", "4|Lamelleuses", "4|Meuleuses", "4|Motopompes", "4|Mélangeurs", "4|Nettoyeurs haute pression", "4|Outils multi-fonctions", "4|Perceuses", "4|Perforateurs", "4|Pistolets à peinture", "4|Ponceuses", "4|Postes à souder", "4|Raboteuses murales", "4|Rabots", "4|Rainureuses", "4|Scies circulaires", "4|Scies sabres", "4|Scies sauteuses", "4|Scies à chaîne", "4|Soudeuses PPR", "4|Tondeuses à gazon", "4|Visseuses", "4|آلات الكاروتاج", "4|آلات المسامير والدبابيس", "4|آلات جزّ العشب", "4|آلات حفر الأخاديد", "4|آلات ربط", "4|آلات قصّ الأعشاب", "4|أدوات متعددة الوظائف", "4|خلاطات", "4|صنفرة", "4|ضواغط", "4|فرّاسة", "4|ماكينات لحام PPR", "4|مثاقيب", "4|مثقّبات", "4|مجالخ", "4|محطات لحام", "4|مسدس حراري", "4|مسدسات دهان", "4|مضخات بمحرك", "4|مفكّات براغي", "4|مكاشط جدران", "4|منشار ترددية", "4|منشار جيكسو", "4|منشار دائرية", "4|منشار سلسلة", "4|منظّفات ضغط عالي", "4|مولّدات كهربائية"];
  var D=null, NOM=null;
  function norm(s){ return String(s||'').normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase(); }
+ // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
  function charger(){
-  try{ var c=JSON.parse(sessionStorage.getItem(CACHE)||'null');
-       if(c&&c.m&&c.title&&Date.now()-c.t<600000){ D=c; return Promise.resolve(); } }catch(e){}
-  var prods=[];
-  function page(off){ return fetch(API+'/products?offset='+off+'&limit=200&exclude_types=subscription')
-    .then(function(r){return r.json();}).then(function(j){ prods=prods.concat(j.products||[]);
-      if((j.products||[]).length===200&&off<5000) return page(off+200); }); }
-  return Promise.all([page(0), fetch(API+'/collections').then(function(r){return r.json();})]).then(function(res){
-   var m={}, t={};
-   (res[1].collections||[]).forEach(function(c){ t[c.id]=c.title; m[c.id]=[]; });
-   prods.forEach(function(p){ (p.product_collections||[]).forEach(function(pc){ (m[pc.collection_id]=m[pc.collection_id]||[]).push(p.id); }); });
-   D={t:Date.now(), m:m, title:t};
-   try{ sessionStorage.setItem(CACHE, JSON.stringify(D)); }catch(e){}
-  });
+  return new Promise(function(res){ window.zmCatalogue(function(C){ D={t:C.t, m:C.members(), title:C.c}; res(); }); });
  }
  function cible(href){
   try{

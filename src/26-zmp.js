@@ -8,35 +8,26 @@
   function langAR(){ if(isAR()) return true; try{ return sessionStorage.getItem('zm-lang')==='ar'; }catch(e){ return false; } }
   function img(u,w){ if(!u) return ''; return u.indexOf(CDN)===0 ? CDN+'cdn-cgi/image/format=auto,w='+w+',h='+w+',fit=scale-down/'+u.slice(CDN.length) : u; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function money(p){ var v=p.variants&&p.variants[0], pr=v&&v.prices&&v.prices[0]; if(!pr) return '';
-    var a=(pr.sale_amount!=null?pr.sale_amount:pr.amount)/Math.pow(10,(pr.currency&&pr.currency.decimal_digits)||2);
-    var s=a.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); return langAR()? s+' دج' : s+' DA'; }
 
-  /* ---- donnees boutique (cache 10 min) ---- */
+  /* ---- donnees boutique (catalogue partage 001-zmdata) ---- */
   var DATA=null, loading=false;
+  // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page.
+  // Il ne contient pas les descriptions : celle du produit affiche est lue a part (desc()).
+  function fmt(n){ var s=Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); return langAR()? s+' دج' : s+' DA'; }
   function load(cb){
     if(DATA) return cb(DATA);
-    try{ var c=JSON.parse(sessionStorage.getItem('zmp-v1')||'null'); if(c && Date.now()-c.t<600000){ DATA=c.d; return cb(DATA); } }catch(e){}
     if(loading) return; loading=true;
-    var all=[];
-    function page(off){
-      fetch(API+'products?offset='+off+'&limit=200&exclude_types=subscription').then(function(r){return r.json();}).then(function(j){
-        var ps=j.products||[]; all=all.concat(ps);
-        if(ps.length===200) return page(off+200);
-        return fetch(API+'collections').then(function(r){return r.json();}).then(function(c){
-          var cols={}; (c.collections||c||[]).forEach(function(x){ cols[x.id]=x.title; });
-          var P=all.map(function(p){ var v=p.variants&&p.variants[0];
-            return {id:p.id, s:p.slug||(p.seo_settings&&p.seo_settings.slug)||'', t:p.title, st:p.subtitle||'', d:p.description||'',
-              i:(p.images||[]).map(function(x){return x.url;}), c:(p.product_collections||[]).map(function(x){return x.collection_id;}),
-              m:money(p), pr:p.variants, sku:(v&&v.sku)||''}; });
-          P.forEach(function(p){ delete p.pr; });
-          DATA={p:P, c:cols};
-          try{ sessionStorage.setItem('zmp-v1', JSON.stringify({t:Date.now(), d:DATA})); }catch(e){}
-          loading=false; cb(DATA);
-        });
-      }).catch(function(){ loading=false; });
-    }
-    page(0);
+    window.zmCatalogue(function(C){
+      DATA={p:C.p.map(function(x){ return {id:x.id, s:x.s, t:x.t, st:x.st, d:'', i:x.i, c:x.c, m:fmt(x.m), sku:x.sku}; }), c:C.c};
+      loading=false; cb(DATA);
+    });
+  }
+  var DESC={};   // description du produit affiche : un petit appel (≈ 3 Ko) au lieu de tout le catalogue
+  function desc(p, cb){
+    if(DESC[p.id]!=null){ p.d=DESC[p.id]; return cb(); }
+    fetch(API+'products/'+encodeURIComponent(p.s)+'?field=slug').then(function(r){ return r.json(); })
+      .then(function(j){ var x=(j&&j.product)||j||{}; DESC[p.id]=x.description||''; p.d=DESC[p.id]; cb(); })
+      .catch(function(){ DESC[p.id]=''; cb(); });
   }
   /* le prix est calcule avant le cache : recalcule la devise selon la langue courante */
   function price(p){ return langAR()? p.m.replace(/ DA$/,' دج') : p.m.replace(/ دج$/,' DA'); }
@@ -191,6 +182,8 @@
     var p=null; D.p.forEach(function(x){ if(x.s===s) p=x; }); if(!p) return;
     var blk=w; while(blk.parentElement && !blk.parentElement.classList.contains('page__blocks')) blk=blk.parentElement;
     if(!blk.parentElement) return;
+    if(p.d==='' && DESC[p.id]==null){ if(!p.__dl){ p.__dl=1; desc(p, function(){ productPage(D); }); } return; }
+    if(document.getElementById('zmp')) return;
     var el=build(D,p); blk.parentElement.insertBefore(el, blk.nextSibling);
     var tr=el.querySelector('.zp-track'); if(tr) setTimeout(function(){ marquee(tr); },300);
   }
@@ -214,7 +207,9 @@
 
   function tick(){
     try{ backBtn(); }catch(e){}
-    var need=document.querySelector('a.product-list__link') || document.querySelector('.block-product-wrapper') || document.getElementById('zmp');
+    // la 2e photo au survol n'existe que sur un ecran avec souris : sur telephone, les listes n'ont pas besoin du catalogue
+    var hover=!window.matchMedia || matchMedia('(hover: hover)').matches;
+    var need=(hover && document.querySelector('a.product-list__link')) || document.querySelector('.block-product-wrapper') || document.getElementById('zmp');
     if(!need) return;
     load(function(D){ try{ cards(D); }catch(e){} try{ productPage(D); }catch(e){} try{ related(); }catch(e){} });
   }

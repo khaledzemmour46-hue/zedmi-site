@@ -2,27 +2,11 @@
 (function(){
   if (window.__zmc) return; window.__zmc = 1;
   var API = 'https://api-ecommerce.hostinger.com/store/scha_01M3931K9MMVP784KCNSDE98X3';
-  var CACHE = 'zmc-data-v1', SEC = 'zmc-section', D = null, busy = false;
+  var SEC = 'zmc-section', D = null, busy = false;
 
+  // 2026-12-23 : catalogue partage (001-zmdata), telecharge une seule fois, apres l'affichage de la page
   function charger() {
-    try { var c = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
-          if (c && Date.now() - c.t < 600000) { D = c; return Promise.resolve(); } } catch (e) {}
-    var prods = [];
-    function page(off) {
-      return fetch(API + '/products?offset=' + off + '&limit=200&exclude_types=subscription')
-        .then(function (r) { return r.json(); })
-        .then(function (j) { prods = prods.concat(j.products || []);
-          if ((j.products || []).length === 200 && off < 5000) return page(off + 200); });
-    }
-    return Promise.all([page(0), fetch(API + '/collections').then(function (r) { return r.json(); })])
-      .then(function (res) {
-        var m = {}, t = {};
-        (res[1].collections || []).forEach(function (c) { t[c.id] = c.title; m[c.id] = []; });
-        prods.forEach(function (p) { (p.product_collections || []).forEach(function (pc) {
-          (m[pc.collection_id] = m[pc.collection_id] || []).push(p.id); }); });
-        D = { t: Date.now(), m: m, title: t };
-        try { sessionStorage.setItem(CACHE, JSON.stringify(D)); } catch (e) {}
-      });
+    return new Promise(function (res) { window.zmCatalogue(function (C) { D = { t: C.t, m: C.members(), title: C.c }; res(); }); });
   }
 
   function catDe(a) { try { return new URL(a.href, location.href).searchParams.get('category'); } catch (e) { return null; } }

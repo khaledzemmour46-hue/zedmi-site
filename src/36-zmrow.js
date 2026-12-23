@@ -8,7 +8,7 @@
 // Une rangee bascule des qu'elle a MIN (6) produits distincts de son theme ; les cases restantes repetent les premiers.
 // Le choix des produits change chaque jour (melange stable sur la date) ; un produit n'apparait que dans une rangee ;
 // les rangees aux plus petites categories choisissent en premier.
-// Donnees : un seul telechargement de la boutique, garde 30 min dans localStorage (zmrow-p1), partage avec 28-zmo.
+// Donnees : catalogue partage par tous les blocs (001-zmdata, un seul telechargement, garde 30 min).
 // Changer la categorie d'une rangee : modifier ROWS (titre FR, titre AR, nombre de cartes, collections, exclusions).
 // Controle : window.__zmrowState = { prod: nb de produits, rows: { n° de rangee: 'ok' | 'manque x/y' | 'sans categorie' } }.
 (function(){
@@ -49,35 +49,27 @@
     ["Stop aux Coins Sombres", "وداعاً للزوايا المظلمة", 9, ['pcol_01M8PA2S1TG07H03C326GGM0F0'], []], // Électricité
     ["Ne Soudez Plus de Travers.", "لا تلحم بشكل مائل بعد اليوم.", 9, ['pcol_01M8CP46W86HWK16F9MDVVBAK7'], []]  // Consommables de soudure
   ];
-  var KEY='zmrow-p1', TTL=1800000, DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
+  var DATA=null, ASSIGN=null, MIN=6, MAINS=window.__zmMains||{}, state={prod:0, mains:0, rows:{}};
   window.__zmrowState=state;
   function norm(s){ s=String(s||'').toLowerCase(); try{ s=s.normalize('NFKD'); }catch(e){}
     return s.replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[^a-z0-9ء-ي]+/g,''); }
   var IDX={}; ROWS.forEach(function(r,i){ IDX[norm(r[0])]=i; IDX[norm(r[1])]=i; });
   function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }
   function has(p,cols){ for(var k=0;k<cols.length;k++) if(p[6].indexOf(cols[k])>=0) return true; return false; }
-  // [id, titre, sous-titre (arabe), slug, prix DA, image, collections, sku, affichable]
-  function rec(p){ var v=(p.variants||[])[0]||{}, pr=(v.prices||[])[0]||{}, a=pr.sale_amount||pr.amount||0;
-    return [p.id, p.title||'', p.subtitle||'', p.slug||(p.seo_settings&&p.seo_settings.slug)||'', Math.round(a/100), p.thumbnail||'',
-      (p.product_collections||[]).map(function(c){ return c.collection_id; }), v.sku||'', !!(p.is_available && p.purchasable!==false && p.thumbnail && a>0)]; }
+  // DATA : [id, titre, sous-titre (arabe), slug, prix DA, image, collections, sku, affichable] (depuis 001-zmdata)
+  // 2026-12-23 : catalogue partage (001-zmdata). Il part quand la premiere rangee approche de l'ecran (35-zmimg
+  // appelle zmCatalogue(..., true)), sinon apres l'affichage de la page ; garde 30 min, un seul telechargement.
   var ready=new Promise(function(res){
-    try{ var c=JSON.parse(localStorage.getItem(KEY)||'null'); if(c && Date.now()-c.t<TTL && c.d && c.d.length){ DATA=c.d; window.__zmrowData=DATA; return res(true); } }catch(e){}
-    // une seule requete (limit=500 renvoie tout le catalogue, ≈ 260 Ko compresses) ; si le catalogue depasse une page,
-    // les pages suivantes partent en parallele grace au total « count » renvoye par l'API
-    function get(off){ return fetch(API+'products?offset='+off+'&limit=500&exclude_types=subscription').then(function(r){ return r.json(); }); }
-    get(0).then(function(j){
-      var all=(j.products||[]).map(function(p){ return rec(p); }), total=j.count||all.length, step=all.length, offs=[];
-      for(var o=step; step && o<total; o+=step) offs.push(o);
-      return Promise.all(offs.map(get)).then(function(js){ js.forEach(function(k){ (k.products||[]).forEach(function(p){ all.push(rec(p)); }); }); return all; });
-    }).then(function(all){
-      DATA=all; window.__zmrowData=DATA; try{ localStorage.setItem(KEY, JSON.stringify({t:Date.now(), d:all})); }catch(e){}
-      res(true);
-    }).catch(function(){ res(false); });
+    window.zmCatalogue(function(C){
+      DATA=C.p.map(function(x){ return [x.id, x.t, x.st, x.s, x.m, x.th, x.c, x.sku, x.ok]; });
+      window.__zmrowData=DATA; res(true);
+    });
   });
   window.__zmrowReady=ready;
   function assign(){
     if(ASSIGN || !DATA) return; ASSIGN={}; state.prod=DATA.length;
-    var day=new Date().toISOString().slice(0,10), used={};
+    var day=new Date().toISOString().slice(0,10), used={}, hk={};
+    DATA.forEach(function(p){ hk[p[0]]=hash(p[0]+day); });
     ROWS.map(function(r,i){ return [r[3].length ? DATA.filter(function(p){ return p[8] && has(p,r[3]) && !has(p,r[4]); }).length : -1, i]; })
       .filter(function(x){ if(x[0]<0) state.rows[x[1]]='sans categorie'; return x[0]>=0; })
       .sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; })
@@ -86,7 +78,7 @@
         // « a la main » (36-zmrow-mains, demande du proprietaire 2026-12-01), puis l'ordre des collections, puis le melange du jour
         r[3].forEach(function(c,ci){ DATA.forEach(function(p){
           if(p[8] && p[6].indexOf(c)>=0 && !has(p,r[4]) && !used[p[0]] && !seen[p[0]]){ seen[p[0]]=1; cand.push([p,ci]); } }); });
-        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hash(a[0][0]+day)-hash(b[0][0]+day); });
+        cand.sort(function(a,b){ return (MAINS[a[0][0]]?0:1)-(MAINS[b[0][0]]?0:1) || a[1]-b[1] || hk[a[0][0]]-hk[b[0][0]]; });
         var pick=cand.slice(0,r[2]).map(function(c){ return c[0]; }), k=pick.length;
         // une rangee bascule des qu'elle a MIN produits distincts de son theme ; les cases restantes repetent les
         // premiers (comme les rangees d'origine, qui repetaient deja des cartes)

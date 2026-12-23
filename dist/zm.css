@@ -238,6 +238,29 @@ html[lang="ar"] .zmf-wrap>a[data-zmc="up"]::before{content:"\203a\00a0"}
 #zmb .zb-w{font-size:11px}
 #zmb-d{font-size:13.5px}
 }
+/* 2026-12-23 : sauts de page (CLS) des pages de la boutique, telephone surtout (mesures vitesse_site / mesure_locale).
+   1) La liste des produits prend au moins la hauteur d'un ecran des le premier affichage : avant, le bloc place sous la
+      liste etait visible tant que les produits n'etaient pas arrives, puis chasse hors de l'ecran a leur arrivee
+      (0,66 de CLS, cause Hostinger). Pas dans les « produits similaires » des fiches, ni sur une page « bientot ».
+   2) Telephone : la place de la banniere (150 + 12 px) et de sa description (3 lignes, 67 + 20 px) est gardee avant son
+      arrivee (0,22 de CLS) ; 24-zmb met html.zmb-non des son chargement si la categorie n'a pas de banniere. */
+.block-product-list__content-container{min-height:100vh}
+.block-product__related-products .block-product-list__content-container,html.zmb-soon-on .block-product-list__content-container{min-height:0}
+@media (max-width:920px){
+.block-product-list__wrapper--full-width:not(:has(#zmb))::before{content:"";display:block;flex:none;height:249px}
+/* meme :not(:has(#zmb)) que la regle du dessus : sans lui, l'id dans :has() la rendait plus forte et la place restait gardee */
+html.zmb-non .block-product-list__wrapper--full-width:not(:has(#zmb))::before,.block-product__related-products .block-product-list__wrapper--full-width:not(:has(#zmb))::before{display:none}
+#zmb-d:not(.zmb-soon){height:67px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+}
+/* 2026-12-23 : telephone, Hostinger remplit apres l'hydratation 3 emplacements vides au-dessus de la liste : en-tete
+   Trier / Filtres (64 + 24 px) avec le nombre de produits (16 + 16 px), puis la liste des categories (70 px). Leur place
+   est gardee au-dessus de la liste jusqu'a leur arrivee (sinon la liste saute de 120 puis de 70 px : 0,11 a 0,17 de CLS).
+   24-zmb met html.zm-liste-fin si la liste des categories n'arrive pas (filet). */
+@media (max-width:920px){
+html:not(.zmb-soon-on):not(.zm-liste-fin) .block-product-list--with-categories>.block-product-list__wrapper--full-width:not(:has(.product-list__header-item))>.block-product-list__content-container{margin-top:120px}
+html:not(.zmb-soon-on):not(.zm-liste-fin) .block-product-list--with-categories>.block-product-list__wrapper--full-width:not(:has(.category-list__mobile))>.block-product-list__content-container{margin-top:70px}
+html:not(.zmb-soon-on):not(.zm-liste-fin) .block-product-list--with-categories>.block-product-list__wrapper--full-width:not(:has(.product-list__header-item)):not(:has(.category-list__mobile))>.block-product-list__content-container{margin-top:190px}
+}
 
 /* ==== 25-zmp.css ==== */
 /* source: Custom code Hostinger, snapshot 2026-11-30, element 25 */
@@ -408,6 +431,12 @@ body.zmy-sbon{padding-bottom:70px}
 body.zmy-sbon #zma{bottom:84px!important}
 body.zmo-cart #zmy-buy{display:none!important}
 @media (min-width:768px){#zmy-buy{display:none!important}body.zmy-sbon{padding-bottom:0}}
+/* 2026-12-23 : telephone, le fil d'Ariane (insere quand le catalogue arrive, parfois 15 s apres l'ouverture) a sa place
+   gardee des le premier affichage, et une hauteur fixe de 2 lignes : le titre du produit ne saute plus. */
+@media (max-width:920px){
+.zmy-bc{height:41px;overflow:hidden;align-content:flex-start}
+.block-product__price-data-wrapper:not(:has(.zmy-bc))::before{content:"";display:block;flex:none;height:41px;margin-bottom:10px}
+}
 
 /* ==== 38-zmtheme.css ==== */
 /* 38-zmtheme (2026-12-08) : interface sombre au choix du visiteur (bouton lune/soleil dans l'en-tete, 38-zmtheme.js).
